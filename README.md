@@ -134,6 +134,8 @@ The pictures go to `documents/SC-001/` and onwards. They are not in git, because
 
 **For assessors:** [docs/policy-checks-reference.pdf](docs/policy-checks-reference.pdf) explains all 12 clauses, the lanes and the amount on three printed pages. It is made from the policy file and the rules engine. After the policy changes, make it again with `.venv/bin/python -m tools.make_policy_reference`.
 
+**Life insurance:** `data/life` holds an invented life policy with 25 clauses and 20 worked claims, and `app/life.py` applies it. No screen uses it yet. [docs/referensi-polis-jiwa.md](docs/referensi-polis-jiwa.md) explains it in Indonesian.
+
 ## Read the claims with AI
 
 Everything here can be tested for free. Only the last two commands cost money, so buy API credits when you get to them.

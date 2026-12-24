@@ -1,0 +1,411 @@
+{
+  "name": "Care Jiwa Terpadu. Invented for this demo.",
+  "note": "The numbers are examples. An actuary, an underwriter and a lawyer must approve the real ones.",
+  "plans": {
+    "Jiwa Berjangka": {
+      "kind": "term",
+      "entry_age": [
+        18,
+        60
+      ],
+      "cover_until_age": 70,
+      "cash_value": false,
+      "automatic_premium_loan": false,
+      "maturity_benefit": false
+    },
+    "Jiwa Seumur Hidup": {
+      "kind": "whole_life",
+      "entry_age": [
+        0,
+        60
+      ],
+      "cover_until_age": 99,
+      "cash_value": true,
+      "automatic_premium_loan": true,
+      "maturity_benefit": false
+    },
+    "Jiwa Dwiguna": {
+      "kind": "endowment",
+      "entry_age": [
+        18,
+        55
+      ],
+      "cover_until_age": 75,
+      "cash_value": true,
+      "automatic_premium_loan": true,
+      "maturity_benefit": true
+    }
+  },
+  "limits": {
+    "grace_days": 45,
+    "illness_waiting_days": 90,
+    "contestable_months": 24,
+    "suicide_months": 24,
+    "reinstatement_months": 24,
+    "free_look_days": 14,
+    "loan_interest_percent": 8,
+    "loan_max_percent_of_cash_value": 80,
+    "adult_age": 18,
+    "accident_death_within_days": 90,
+    "accident_max_age": 65,
+    "public_transport_multiplier": 2,
+    "accident_cap_per_life": 2000000000,
+    "critical_waiting_days": 90,
+    "critical_survival_days": 14,
+    "critical_early_percent": 25,
+    "critical_early_cap": 500000000,
+    "claim_within_days": 90,
+    "pay_within_days": 14,
+    "regulation_pay_within_days": 30,
+    "retention_per_life": 1000000000,
+    "income_multiple": 15,
+    "many_policies": 3
+  },
+  "child_benefit_percent": {
+    "0": 20,
+    "1": 40,
+    "2": 60,
+    "3": 80
+  },
+  "annual_rate_per_million": [
+    {
+      "age": [
+        0,
+        29
+      ],
+      "non_smoker": 2000,
+      "smoker": 3200
+    },
+    {
+      "age": [
+        30,
+        34
+      ],
+      "non_smoker": 2400,
+      "smoker": 4000
+    },
+    {
+      "age": [
+        35,
+        39
+      ],
+      "non_smoker": 3000,
+      "smoker": 5200
+    },
+    {
+      "age": [
+        40,
+        44
+      ],
+      "non_smoker": 4200,
+      "smoker": 7500
+    },
+    {
+      "age": [
+        45,
+        49
+      ],
+      "non_smoker": 6300,
+      "smoker": 11400
+    },
+    {
+      "age": [
+        50,
+        54
+      ],
+      "non_smoker": 9600,
+      "smoker": 17300
+    },
+    {
+      "age": [
+        55,
+        60
+      ],
+      "non_smoker": 14800,
+      "smoker": 26000
+    }
+  ],
+  "critical_illnesses": {
+    "I21": {
+      "name": "Acute heart attack",
+      "name_id": "Serangan jantung akut",
+      "stage": "major"
+    },
+    "I63": {
+      "name": "Stroke",
+      "name_id": "Stroke",
+      "stage": "major"
+    },
+    "C50": {
+      "name": "Breast cancer, invasive",
+      "name_id": "Kanker payudara invasif",
+      "stage": "major"
+    },
+    "C34": {
+      "name": "Lung cancer",
+      "name_id": "Kanker paru",
+      "stage": "major"
+    },
+    "N18.5": {
+      "name": "End-stage kidney disease",
+      "name_id": "Gagal ginjal tahap akhir",
+      "stage": "major"
+    },
+    "D05": {
+      "name": "Breast cancer in situ",
+      "name_id": "Kanker payudara in situ",
+      "stage": "early"
+    },
+    "D06": {
+      "name": "Cervical cancer in situ",
+      "name_id": "Kanker serviks in situ",
+      "stage": "early"
+    }
+  },
+  "accident_exclusions": {
+    "alcohol_or_drugs": "Di bawah pengaruh alkohol atau narkotika",
+    "racing": "Balapan",
+    "hazardous_sport": "Olahraga berbahaya",
+    "no_licence": "Mengemudi tanpa SIM yang berlaku"
+  },
+  "documents": {
+    "always": [
+      "claim_form",
+      "policy",
+      "insured_id",
+      "family_card"
+    ],
+    "death": [
+      "death_certificate",
+      "doctor_statement",
+      "beneficiary_id"
+    ],
+    "unnatural_death": [
+      "police_report"
+    ],
+    "death_abroad": [
+      "embassy_letter"
+    ],
+    "critical_illness": [
+      "doctor_statement",
+      "lab_results"
+    ],
+    "maturity": []
+  },
+  "approvals": [
+    {
+      "up_to": 100000000,
+      "people": 1
+    },
+    {
+      "up_to": 1000000000,
+      "people": 2
+    },
+    {
+      "up_to": null,
+      "people": 3
+    }
+  ],
+  "clauses": [
+    {
+      "id": "10.1",
+      "title": "Policy in force",
+      "title_id": "Polis aktif dan masa leluasa",
+      "text": "Benefits are paid when the policy is in force on the date of the event. Cover continues for 45 days after an unpaid premium date.",
+      "text_id": "Manfaat dibayar jika polis aktif pada tanggal kejadian. Pertanggungan tetap berlaku selama 45 hari sejak tanggal premi jatuh tempo yang belum dibayar.",
+      "basis": "Common in Indonesian life policies"
+    },
+    {
+      "id": "10.2",
+      "title": "Automatic premium loan",
+      "title_id": "Pinjaman premi otomatis",
+      "text": "When the grace period ends on a policy with cash value, the net cash value pays the premiums due for as long as it is enough.",
+      "text_id": "Jika masa leluasa berakhir pada polis yang memiliki nilai tunai, nilai tunai bersih membayar premi yang jatuh tempo selama masih mencukupi.",
+      "basis": "Common in policies with cash value; invented numbers"
+    },
+    {
+      "id": "10.3",
+      "title": "Reinstatement",
+      "title_id": "Pemulihan polis",
+      "text": "A lapsed policy can be reinstated within 24 months. The waiting, contestable and suicide periods start again on that date.",
+      "text_id": "Polis yang berakhir dapat dipulihkan dalam 24 bulan. Masa tunggu, masa uji dan masa pengecualian bunuh diri dihitung ulang sejak tanggal pemulihan.",
+      "basis": "Common in Indonesian life policies"
+    },
+    {
+      "id": "11.1",
+      "title": "Death benefit",
+      "title_id": "Manfaat meninggal dunia",
+      "text": "The sum assured is paid when the insured dies, less any critical illness benefit already paid.",
+      "text_id": "Uang pertanggungan dibayar jika tertanggung meninggal dunia, dikurangi manfaat penyakit kritis yang sudah dibayar.",
+      "basis": "Common in Indonesian life policies"
+    },
+    {
+      "id": "11.2",
+      "title": "Death of a young child",
+      "title_id": "Meninggal pada usia anak",
+      "text": "Unless the death is accidental, the benefit before age 1, 2, 3 and 4 is 20%, 40%, 60% and 80%.",
+      "text_id": "Kecuali karena kecelakaan, manfaat sebelum usia 1, 2, 3 dan 4 tahun adalah 20%, 40%, 60% dan 80%.",
+      "basis": "Common in Indonesian life policies"
+    },
+    {
+      "id": "11.3",
+      "title": "Maturity benefit",
+      "title_id": "Manfaat akhir kontrak",
+      "text": "On an endowment policy, the sum assured is paid to the policyholder at the end of the term, less any critical illness benefit already paid.",
+      "text_id": "Pada polis dwiguna, uang pertanggungan dibayar kepada pemegang polis pada akhir masa kontrak, dikurangi manfaat penyakit kritis yang sudah dibayar.",
+      "basis": "Common in Indonesian life policies"
+    },
+    {
+      "id": "12.1",
+      "title": "Waiting period for illness",
+      "title_id": "Masa tunggu penyakit",
+      "text": "Death from illness in the first 90 days returns the premiums. It pays no sum assured.",
+      "text_id": "Meninggal karena penyakit dalam 90 hari pertama hanya mengembalikan premi, tanpa uang pertanggungan.",
+      "basis": "Invented for this demo; varies by product"
+    },
+    {
+      "id": "12.2",
+      "title": "Suicide",
+      "title_id": "Bunuh diri",
+      "text": "Suicide in the first 24 months returns the premiums. After that, the death benefit is paid.",
+      "text_id": "Bunuh diri dalam 24 bulan pertama hanya mengembalikan premi. Setelah itu, manfaat meninggal dunia dibayar.",
+      "basis": "Common in Indonesian life policies"
+    },
+    {
+      "id": "12.3",
+      "title": "General exclusions",
+      "title_id": "Pengecualian umum",
+      "text": "Death from a crime committed by the insured, or from war, pays only the net cash value.",
+      "text_id": "Meninggal karena tindak pidana yang dilakukan tertanggung, atau karena perang, hanya membayar nilai tunai bersih.",
+      "basis": "Common in Indonesian life policies"
+    },
+    {
+      "id": "12.4",
+      "title": "Death caused by a beneficiary",
+      "title_id": "Kematian disebabkan penerima manfaat",
+      "text": "A beneficiary who caused the death receives nothing. Their share goes to the others.",
+      "text_id": "Penerima manfaat yang menyebabkan kematian tidak menerima apa pun. Bagiannya dialihkan kepada penerima manfaat lain.",
+      "basis": "Common in Indonesian life policies"
+    },
+    {
+      "id": "13.1",
+      "title": "Undisclosed facts",
+      "title_id": "Data yang tidak diungkapkan",
+      "text": "A health fact that was not disclosed is reviewed when the event is in the first 24 months. The app never cancels a policy.",
+      "text_id": "Fakta kesehatan yang tidak diungkapkan ditinjau jika kejadian dalam 24 bulan pertama. Sistem tidak pernah membatalkan polis.",
+      "basis": "Constitutional Court ruling 83/PUU-XXII/2024 on article 251 KUHD"
+    },
+    {
+      "id": "13.2",
+      "title": "Wrong age or smoking status",
+      "title_id": "Salah usia atau status merokok",
+      "text": "The benefit becomes what the paid premium would have bought at the right rate. It never rises above the sum assured.",
+      "text_id": "Manfaat disesuaikan menjadi jumlah yang dapat dibeli oleh premi yang dibayar dengan tarif yang benar, dan tidak pernah melebihi uang pertanggungan.",
+      "basis": "Common in Indonesian life policies"
+    },
+    {
+      "id": "14.1",
+      "title": "Accident rider",
+      "title_id": "Rider kecelakaan",
+      "text": "Accidental death within 90 days of the accident and up to age 65 pays the rider as well. It pays double in public transport.",
+      "text_id": "Meninggal karena kecelakaan dalam 90 hari sejak kecelakaan dan sampai usia 65 tahun juga membayar rider. Manfaatnya dua kali lipat di angkutan umum.",
+      "basis": "Common in Indonesian life policies"
+    },
+    {
+      "id": "14.2",
+      "title": "Accident exclusions",
+      "title_id": "Pengecualian kecelakaan",
+      "text": "The rider pays nothing for alcohol or drugs, racing, hazardous sport or driving without a licence. The death benefit is still paid.",
+      "text_id": "Rider tidak dibayar untuk alkohol atau narkotika, balapan, olahraga berbahaya, atau mengemudi tanpa SIM. Manfaat meninggal dunia tetap dibayar.",
+      "basis": "Common in Indonesian life policies"
+    },
+    {
+      "id": "14.3",
+      "title": "Accident limit per life",
+      "title_id": "Batas kecelakaan per jiwa",
+      "text": "All accident riders on one person together pay at most Rp 2,000,000,000.",
+      "text_id": "Seluruh rider kecelakaan atas satu orang membayar paling banyak Rp 2.000.000.000.",
+      "basis": "Common in Indonesian life policies"
+    },
+    {
+      "id": "15.1",
+      "title": "Critical illness rider",
+      "title_id": "Rider penyakit kritis",
+      "text": "A major illness pays the full rider. An early stage pays 25%, up to Rp 500,000,000. Both are taken from the death benefit.",
+      "text_id": "Penyakit kritis mayor membayar seluruh rider. Tahap awal membayar 25%, paling banyak Rp 500.000.000. Keduanya mengurangi manfaat meninggal dunia.",
+      "basis": "Common in Indonesian life policies"
+    },
+    {
+      "id": "15.2",
+      "title": "Critical illness waiting and survival",
+      "title_id": "Masa tunggu dan masa bertahan hidup",
+      "text": "Nothing is paid for a diagnosis in the first 90 days, or when the insured dies within 14 days of it.",
+      "text_id": "Tidak dibayar jika diagnosis dalam 90 hari pertama, atau jika tertanggung meninggal dalam 14 hari sejak diagnosis.",
+      "basis": "Common in Indonesian life policies"
+    },
+    {
+      "id": "16.1",
+      "title": "Debts on the policy",
+      "title_id": "Kewajiban pada polis",
+      "text": "Unpaid premiums, policy loans and 8% yearly interest come off the benefit.",
+      "text_id": "Premi terutang, pinjaman polis dan bunga 8% per tahun dipotong dari manfaat.",
+      "basis": "Common in Indonesian life policies"
+    },
+    {
+      "id": "16.2",
+      "title": "Premiums paid in advance",
+      "title_id": "Premi dibayar di muka",
+      "text": "Premiums for whole periods after the event are returned.",
+      "text_id": "Premi untuk periode penuh setelah kejadian dikembalikan.",
+      "basis": "Common in Indonesian life policies"
+    },
+    {
+      "id": "17.1",
+      "title": "Shares of the beneficiaries",
+      "title_id": "Pembagian penerima manfaat",
+      "text": "The benefit is split by share. The share of a beneficiary who died earlier goes to the others in proportion.",
+      "text_id": "Manfaat dibagi menurut persentase. Bagian penerima manfaat yang sudah meninggal dialihkan kepada yang lain secara proporsional.",
+      "basis": "Common in Indonesian life policies"
+    },
+    {
+      "id": "17.2",
+      "title": "Beneficiary under 18",
+      "title_id": "Penerima manfaat di bawah umur",
+      "text": "The share of a beneficiary under 18 is paid to their guardian.",
+      "text_id": "Bagian penerima manfaat di bawah 18 tahun dibayarkan kepada walinya.",
+      "basis": "Common in Indonesian life policies"
+    },
+    {
+      "id": "18.1",
+      "title": "Documents and deadline",
+      "title_id": "Dokumen dan batas waktu",
+      "text": "A claim is sent within 90 days with all documents. A late claim is reviewed, not refused.",
+      "text_id": "Klaim diajukan dalam 90 hari dengan dokumen lengkap. Klaim yang terlambat ditinjau, tidak langsung ditolak.",
+      "basis": "Common in Indonesian life policies"
+    },
+    {
+      "id": "18.2",
+      "title": "Reinsurance",
+      "title_id": "Reasuransi",
+      "text": "The insurer keeps Rp 1,000,000,000 of risk on one life. The reinsurer pays the rest and must be told first.",
+      "text_id": "Perusahaan menahan risiko Rp 1.000.000.000 per jiwa. Selebihnya ditanggung reasuradur, yang harus diberi tahu terlebih dahulu.",
+      "basis": "Common in Indonesian life policies"
+    },
+    {
+      "id": "18.3",
+      "title": "Time to pay",
+      "title_id": "Jangka waktu pembayaran",
+      "text": "The benefit is paid within 14 days of the agreed amount, and never later than the 30 days of the regulation.",
+      "text_id": "Manfaat dibayar dalam 14 hari sejak jumlahnya disepakati, dan tidak pernah melewati 30 hari menurut peraturan.",
+      "basis": "POJK 36/2024, article 40(1)"
+    },
+    {
+      "id": "19.1",
+      "title": "Signs of fraud",
+      "title_id": "Indikasi kecurangan",
+      "text": "A claim in the first 24 months is reviewed when the cover is over 15 times the yearly income, or when three or more policies were bought within 180 days.",
+      "text_id": "Klaim dalam 24 bulan pertama ditinjau jika pertanggungan melebihi 15 kali penghasilan setahun, atau jika tiga polis atau lebih dibeli dalam 180 hari.",
+      "basis": "Invented for this demo"
+    }
+  ]
+}

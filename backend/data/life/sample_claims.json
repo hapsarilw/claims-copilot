@@ -1,0 +1,1058 @@
+[
+  {
+    "id": "LJ-01",
+    "shows": "Klaim bersih, dua penerima manfaat",
+    "facts": {
+      "plan": "Jiwa Berjangka",
+      "sum_assured": 500000000,
+      "start": "2021-03-01",
+      "born": "1980-05-10",
+      "premium": 450000,
+      "premium_every_months": 1,
+      "paid_to": "2026-12-01",
+      "event": "death",
+      "event_on": "2026-11-12",
+      "reported_on": "2026-11-12",
+      "documents": [
+        "claim_form",
+        "policy",
+        "insured_id",
+        "family_card",
+        "death_certificate",
+        "doctor_statement",
+        "beneficiary_id"
+      ],
+      "cause": "illness",
+      "beneficiaries": [
+        {
+          "name": "Sari",
+          "relation": "istri",
+          "share": 60,
+          "born": "1983-01-02"
+        },
+        {
+          "name": "Raka",
+          "relation": "anak",
+          "share": 40,
+          "born": "2003-06-01"
+        }
+      ]
+    },
+    "expected": {
+      "payable": 500000000,
+      "parts": {
+        "death_benefit": 500000000
+      },
+      "lane": "Ready",
+      "escalate": [],
+      "flagged": {},
+      "payees": {
+        "Sari": 300000000,
+        "Raka": 200000000
+      },
+      "reinsurer_share": 0,
+      "approvals": 2
+    }
+  },
+  {
+    "id": "LJ-02",
+    "shows": "Meninggal dalam masa leluasa, satu premi terutang",
+    "facts": {
+      "plan": "Jiwa Berjangka",
+      "sum_assured": 300000000,
+      "start": "2020-09-15",
+      "born": "1975-04-04",
+      "premium": 1200000,
+      "premium_every_months": 3,
+      "paid_to": "2026-09-15",
+      "event": "death",
+      "event_on": "2026-10-20",
+      "reported_on": "2026-10-20",
+      "documents": [
+        "claim_form",
+        "policy",
+        "insured_id",
+        "family_card",
+        "death_certificate",
+        "doctor_statement",
+        "beneficiary_id"
+      ],
+      "cause": "illness",
+      "beneficiaries": [
+        {
+          "name": "Dina",
+          "relation": "istri",
+          "share": 100,
+          "born": "1978-02-02"
+        }
+      ]
+    },
+    "expected": {
+      "payable": 298800000,
+      "parts": {
+        "death_benefit": 300000000,
+        "premiums_due": -1200000
+      },
+      "lane": "Ready",
+      "escalate": [],
+      "flagged": {},
+      "payees": {
+        "Dina": 298800000
+      },
+      "reinsurer_share": 0,
+      "approvals": 2
+    }
+  },
+  {
+    "id": "LJ-03",
+    "shows": "Polis berakhir, tanpa nilai tunai",
+    "facts": {
+      "plan": "Jiwa Berjangka",
+      "sum_assured": 300000000,
+      "start": "2020-06-01",
+      "born": "1975-04-04",
+      "premium": 400000,
+      "premium_every_months": 1,
+      "paid_to": "2026-06-01",
+      "event": "death",
+      "event_on": "2026-10-20",
+      "reported_on": "2026-10-20",
+      "documents": [
+        "claim_form",
+        "policy",
+        "insured_id",
+        "family_card",
+        "death_certificate",
+        "doctor_statement",
+        "beneficiary_id"
+      ],
+      "cause": "illness",
+      "beneficiaries": [
+        {
+          "name": "Dina",
+          "relation": "istri",
+          "share": 100,
+          "born": "1978-02-02"
+        }
+      ]
+    },
+    "expected": {
+      "payable": 0,
+      "parts": {},
+      "lane": "Check",
+      "escalate": [],
+      "flagged": {
+        "10.1": "fail"
+      },
+      "payees": {},
+      "reinsurer_share": 0,
+      "approvals": 1
+    }
+  },
+  {
+    "id": "LJ-04",
+    "shows": "Pinjaman premi otomatis, pinjaman polis dan bunganya",
+    "facts": {
+      "plan": "Jiwa Seumur Hidup",
+      "sum_assured": 1000000000,
+      "start": "2014-01-01",
+      "born": "1970-08-08",
+      "premium": 9000000,
+      "premium_every_months": 6,
+      "paid_to": "2026-01-01",
+      "event": "death",
+      "event_on": "2026-11-10",
+      "reported_on": "2026-11-10",
+      "documents": [
+        "claim_form",
+        "policy",
+        "insured_id",
+        "family_card",
+        "death_certificate",
+        "doctor_statement",
+        "beneficiary_id"
+      ],
+      "cause": "illness",
+      "cash_value": 60000000,
+      "loan": 20000000,
+      "loan_since": "2025-11-10",
+      "beneficiaries": [
+        {
+          "name": "Tono",
+          "relation": "anak",
+          "share": 100,
+          "born": "1998-03-03"
+        }
+      ]
+    },
+    "expected": {
+      "payable": 960400000,
+      "parts": {
+        "death_benefit": 1000000000,
+        "premiums_due": -18000000,
+        "loan": -20000000,
+        "loan_interest": -1600000
+      },
+      "lane": "Ready",
+      "escalate": [],
+      "flagged": {},
+      "payees": {
+        "Tono": 960400000
+      },
+      "reinsurer_share": 0,
+      "approvals": 2
+    }
+  },
+  {
+    "id": "LJ-05",
+    "shows": "Bunuh diri 13 bulan setelah pemulihan polis",
+    "facts": {
+      "plan": "Jiwa Berjangka",
+      "sum_assured": 400000000,
+      "start": "2019-02-01",
+      "born": "1988-07-07",
+      "premium": 600000,
+      "premium_every_months": 1,
+      "paid_to": "2026-10-01",
+      "event": "death",
+      "event_on": "2026-09-05",
+      "reported_on": "2026-09-05",
+      "documents": [
+        "claim_form",
+        "policy",
+        "insured_id",
+        "family_card",
+        "death_certificate",
+        "doctor_statement",
+        "beneficiary_id",
+        "police_report"
+      ],
+      "cause": "suicide",
+      "reinstated_on": "2025-08-01",
+      "premiums_paid": 7800000,
+      "beneficiaries": [
+        {
+          "name": "Wati",
+          "relation": "ibu",
+          "share": 100,
+          "born": "1960-01-01"
+        }
+      ]
+    },
+    "expected": {
+      "payable": 7800000,
+      "parts": {
+        "premiums_returned": 7800000
+      },
+      "lane": "Check",
+      "escalate": [],
+      "flagged": {
+        "12.2": "fail"
+      },
+      "payees": {
+        "Wati": 7800000
+      },
+      "reinsurer_share": 0,
+      "approvals": 1
+    }
+  },
+  {
+    "id": "LJ-06",
+    "shows": "Kecelakaan angkutan umum, batas per jiwa, reasuransi",
+    "facts": {
+      "plan": "Jiwa Seumur Hidup",
+      "sum_assured": 750000000,
+      "start": "2018-01-01",
+      "born": "1985-05-05",
+      "premium": 24000000,
+      "premium_every_months": 12,
+      "paid_to": "2027-01-01",
+      "event": "death",
+      "event_on": "2026-08-20",
+      "reported_on": "2026-08-20",
+      "documents": [
+        "claim_form",
+        "policy",
+        "insured_id",
+        "family_card",
+        "death_certificate",
+        "doctor_statement",
+        "beneficiary_id",
+        "police_report"
+      ],
+      "cause": "accident",
+      "accident_on": "2026-08-01",
+      "public_transport": true,
+      "accident_rider": 1000000000,
+      "other_accident_cover": 500000000,
+      "beneficiaries": [
+        {
+          "name": "Rini",
+          "relation": "istri",
+          "share": 50,
+          "born": "1987-01-01"
+        },
+        {
+          "name": "Aminah",
+          "relation": "ibu",
+          "share": 50,
+          "born": "1958-01-01"
+        }
+      ]
+    },
+    "expected": {
+      "payable": 2250000000,
+      "parts": {
+        "death_benefit": 750000000,
+        "accident_benefit": 1500000000
+      },
+      "lane": "Check",
+      "escalate": [
+        "reinsurance"
+      ],
+      "flagged": {
+        "14.3": "fail"
+      },
+      "payees": {
+        "Rini": 1125000000,
+        "Aminah": 1125000000
+      },
+      "reinsurer_share": 1250000000,
+      "approvals": 3
+    }
+  },
+  {
+    "id": "LJ-07",
+    "shows": "Mengemudi di bawah pengaruh alkohol: rider gugur, manfaat dasar tetap",
+    "facts": {
+      "plan": "Jiwa Berjangka",
+      "sum_assured": 600000000,
+      "start": "2019-05-01",
+      "born": "1990-10-10",
+      "premium": 700000,
+      "premium_every_months": 1,
+      "paid_to": "2026-11-01",
+      "event": "death",
+      "event_on": "2026-10-12",
+      "reported_on": "2026-10-12",
+      "documents": [
+        "claim_form",
+        "policy",
+        "insured_id",
+        "family_card",
+        "death_certificate",
+        "doctor_statement",
+        "beneficiary_id",
+        "police_report"
+      ],
+      "cause": "accident",
+      "accident_on": "2026-10-12",
+      "accident_rider": 600000000,
+      "accident_exclusions": [
+        "alcohol_or_drugs"
+      ],
+      "beneficiaries": [
+        {
+          "name": "Lia",
+          "relation": "istri",
+          "share": 100,
+          "born": "1992-01-01"
+        }
+      ]
+    },
+    "expected": {
+      "payable": 600000000,
+      "parts": {
+        "death_benefit": 600000000
+      },
+      "lane": "Check",
+      "escalate": [],
+      "flagged": {
+        "14.2": "fail"
+      },
+      "payees": {
+        "Lia": 600000000
+      },
+      "reinsurer_share": 0,
+      "approvals": 2
+    }
+  },
+  {
+    "id": "LJ-08",
+    "shows": "Penyakit tidak diungkapkan, dalam masa uji",
+    "facts": {
+      "plan": "Jiwa Berjangka",
+      "sum_assured": 800000000,
+      "start": "2025-10-01",
+      "born": "1978-03-03",
+      "premium": 1500000,
+      "premium_every_months": 1,
+      "paid_to": "2026-08-01",
+      "event": "death",
+      "event_on": "2026-07-15",
+      "reported_on": "2026-07-15",
+      "documents": [
+        "claim_form",
+        "policy",
+        "insured_id",
+        "family_card",
+        "death_certificate",
+        "doctor_statement",
+        "beneficiary_id"
+      ],
+      "cause": "illness",
+      "undisclosed": [
+        "Diabetes melitus sejak 2021"
+      ],
+      "yearly_income": 240000000,
+      "beneficiaries": [
+        {
+          "name": "Yuni",
+          "relation": "istri",
+          "share": 100,
+          "born": "1980-01-01"
+        }
+      ]
+    },
+    "expected": {
+      "payable": 800000000,
+      "parts": {
+        "death_benefit": 800000000
+      },
+      "lane": "Refer",
+      "escalate": [
+        "underwriting"
+      ],
+      "flagged": {
+        "13.1": "unclear"
+      },
+      "payees": {
+        "Yuni": 800000000
+      },
+      "reinsurer_share": 0,
+      "approvals": 2
+    }
+  },
+  {
+    "id": "LJ-09",
+    "shows": "Penyakit tidak diungkapkan, setelah masa uji",
+    "facts": {
+      "plan": "Jiwa Berjangka",
+      "sum_assured": 350000000,
+      "start": "2022-01-01",
+      "born": "1978-03-03",
+      "premium": 800000,
+      "premium_every_months": 1,
+      "paid_to": "2026-08-01",
+      "event": "death",
+      "event_on": "2026-07-15",
+      "reported_on": "2026-07-15",
+      "documents": [
+        "claim_form",
+        "policy",
+        "insured_id",
+        "family_card",
+        "death_certificate",
+        "doctor_statement",
+        "beneficiary_id"
+      ],
+      "cause": "illness",
+      "undisclosed": [
+        "Hipertensi sejak 2019"
+      ],
+      "beneficiaries": [
+        {
+          "name": "Yuni",
+          "relation": "istri",
+          "share": 100,
+          "born": "1980-01-01"
+        }
+      ]
+    },
+    "expected": {
+      "payable": 350000000,
+      "parts": {
+        "death_benefit": 350000000
+      },
+      "lane": "Ready",
+      "escalate": [],
+      "flagged": {},
+      "payees": {
+        "Yuni": 350000000
+      },
+      "reinsurer_share": 0,
+      "approvals": 2
+    }
+  },
+  {
+    "id": "LJ-10",
+    "shows": "Usia di polis dua tahun lebih muda dari usia sebenarnya",
+    "facts": {
+      "plan": "Jiwa Berjangka",
+      "sum_assured": 420000000,
+      "start": "2020-04-01",
+      "born": "1979-02-10",
+      "premium": 105000,
+      "premium_every_months": 1,
+      "paid_to": "2026-10-01",
+      "event": "death",
+      "event_on": "2026-09-15",
+      "reported_on": "2026-09-15",
+      "documents": [
+        "claim_form",
+        "policy",
+        "insured_id",
+        "family_card",
+        "death_certificate",
+        "doctor_statement",
+        "beneficiary_id"
+      ],
+      "cause": "illness",
+      "stated_born": "1981-02-10",
+      "beneficiaries": [
+        {
+          "name": "Hadi",
+          "relation": "suami",
+          "share": 100,
+          "born": "1976-01-01"
+        }
+      ]
+    },
+    "expected": {
+      "payable": 300000000,
+      "parts": {
+        "death_benefit": 300000000
+      },
+      "lane": "Check",
+      "escalate": [],
+      "flagged": {
+        "13.2": "fail"
+      },
+      "payees": {
+        "Hadi": 300000000
+      },
+      "reinsurer_share": 0,
+      "approvals": 2
+    }
+  },
+  {
+    "id": "LJ-11",
+    "shows": "Anak usia 2 tahun: 60% dari uang pertanggungan",
+    "facts": {
+      "plan": "Jiwa Seumur Hidup",
+      "sum_assured": 200000000,
+      "start": "2024-12-01",
+      "born": "2024-09-20",
+      "premium": 300000,
+      "premium_every_months": 1,
+      "paid_to": "2026-11-01",
+      "event": "death",
+      "event_on": "2026-10-02",
+      "reported_on": "2026-10-02",
+      "documents": [
+        "claim_form",
+        "policy",
+        "insured_id",
+        "family_card",
+        "death_certificate",
+        "doctor_statement",
+        "beneficiary_id"
+      ],
+      "cause": "illness",
+      "beneficiaries": [
+        {
+          "name": "Nina",
+          "relation": "ibu",
+          "share": 100,
+          "born": "1994-01-01"
+        }
+      ]
+    },
+    "expected": {
+      "payable": 120000000,
+      "parts": {
+        "death_benefit": 120000000
+      },
+      "lane": "Ready",
+      "escalate": [],
+      "flagged": {
+        "11.2": "fail"
+      },
+      "payees": {
+        "Nina": 120000000
+      },
+      "reinsurer_share": 0,
+      "approvals": 2
+    }
+  },
+  {
+    "id": "LJ-12",
+    "shows": "Penyakit kritis mayor setelah klaim tahap awal",
+    "facts": {
+      "plan": "Jiwa Seumur Hidup",
+      "sum_assured": 1000000000,
+      "start": "2019-07-01",
+      "born": "1982-02-02",
+      "premium": 10000000,
+      "premium_every_months": 6,
+      "paid_to": "2027-01-01",
+      "event": "critical_illness",
+      "event_on": "2026-09-01",
+      "reported_on": "2026-09-30",
+      "documents": [
+        "claim_form",
+        "policy",
+        "insured_id",
+        "family_card",
+        "doctor_statement",
+        "lab_results"
+      ],
+      "critical_rider": 500000000,
+      "critical_paid": 125000000,
+      "diagnosis_code": "C50.9",
+      "policyholder": "Maya"
+    },
+    "expected": {
+      "payable": 375000000,
+      "parts": {
+        "critical_benefit": 375000000
+      },
+      "lane": "Ready",
+      "escalate": [],
+      "flagged": {},
+      "payees": {
+        "Maya": 375000000
+      },
+      "reinsurer_share": 0,
+      "approvals": 2
+    }
+  },
+  {
+    "id": "LJ-13",
+    "shows": "Meninggal setelah klaim kritis; satu penerima sudah wafat, satu di bawah umur",
+    "facts": {
+      "plan": "Jiwa Seumur Hidup",
+      "sum_assured": 1000000000,
+      "start": "2016-07-01",
+      "born": "1976-02-02",
+      "premium": 10000000,
+      "premium_every_months": 6,
+      "paid_to": "2027-01-01",
+      "event": "death",
+      "event_on": "2026-11-20",
+      "reported_on": "2026-11-20",
+      "documents": [
+        "claim_form",
+        "policy",
+        "insured_id",
+        "family_card",
+        "death_certificate",
+        "doctor_statement",
+        "beneficiary_id"
+      ],
+      "cause": "illness",
+      "critical_paid": 500000000,
+      "beneficiaries": [
+        {
+          "name": "Ani",
+          "relation": "istri",
+          "share": 50,
+          "born": "1978-01-01",
+          "alive": false
+        },
+        {
+          "name": "Bayu",
+          "relation": "anak",
+          "share": 30,
+          "born": "2000-01-01"
+        },
+        {
+          "name": "Citra",
+          "relation": "anak",
+          "share": 20,
+          "born": "2012-05-05"
+        }
+      ]
+    },
+    "expected": {
+      "payable": 500000000,
+      "parts": {
+        "death_benefit": 500000000
+      },
+      "lane": "Check",
+      "escalate": [],
+      "flagged": {
+        "17.2": "unclear"
+      },
+      "payees": {
+        "Bayu": 300000000,
+        "Citra": 200000000
+      },
+      "reinsurer_share": 0,
+      "approvals": 2
+    }
+  },
+  {
+    "id": "LJ-14",
+    "shows": "Penerima manfaat diduga menyebabkan kematian",
+    "facts": {
+      "plan": "Jiwa Berjangka",
+      "sum_assured": 250000000,
+      "start": "2017-03-01",
+      "born": "1984-09-09",
+      "premium": 350000,
+      "premium_every_months": 1,
+      "paid_to": "2026-07-01",
+      "event": "death",
+      "event_on": "2026-06-18",
+      "reported_on": "2026-06-18",
+      "documents": [
+        "claim_form",
+        "policy",
+        "insured_id",
+        "family_card",
+        "death_certificate",
+        "doctor_statement",
+        "beneficiary_id",
+        "police_report"
+      ],
+      "cause": "homicide",
+      "beneficiaries": [
+        {
+          "name": "Mira",
+          "relation": "istri",
+          "share": 70,
+          "born": "1986-01-01",
+          "caused_death": true
+        },
+        {
+          "name": "Dodi",
+          "relation": "saudara",
+          "share": 30,
+          "born": "1989-01-01"
+        }
+      ]
+    },
+    "expected": {
+      "payable": 250000000,
+      "parts": {
+        "death_benefit": 250000000
+      },
+      "lane": "Check",
+      "escalate": [
+        "legal"
+      ],
+      "flagged": {
+        "12.4": "fail"
+      },
+      "payees": {
+        "Dodi": 250000000
+      },
+      "reinsurer_share": 0,
+      "approvals": 2
+    }
+  },
+  {
+    "id": "LJ-15",
+    "shows": "Penyakit kritis 60 hari setelah polis mulai",
+    "facts": {
+      "plan": "Jiwa Seumur Hidup",
+      "sum_assured": 500000000,
+      "start": "2026-05-01",
+      "born": "1986-02-02",
+      "premium": 6000000,
+      "premium_every_months": 6,
+      "paid_to": "2026-11-01",
+      "event": "critical_illness",
+      "event_on": "2026-06-30",
+      "reported_on": "2026-07-20",
+      "documents": [
+        "claim_form",
+        "policy",
+        "insured_id",
+        "family_card",
+        "doctor_statement",
+        "lab_results"
+      ],
+      "critical_rider": 250000000,
+      "diagnosis_code": "I63.9",
+      "policyholder": "Joni"
+    },
+    "expected": {
+      "payable": 0,
+      "parts": {},
+      "lane": "Check",
+      "escalate": [],
+      "flagged": {
+        "15.2": "fail"
+      },
+      "payees": {},
+      "reinsurer_share": 0,
+      "approvals": 1
+    }
+  },
+  {
+    "id": "LJ-16",
+    "shows": "Akhir kontrak dwiguna dengan pinjaman polis",
+    "facts": {
+      "plan": "Jiwa Dwiguna",
+      "sum_assured": 300000000,
+      "start": "2016-11-01",
+      "born": "1985-01-01",
+      "premium": 2000000,
+      "premium_every_months": 1,
+      "paid_to": "2026-11-01",
+      "event": "maturity",
+      "event_on": "2026-11-01",
+      "reported_on": "2026-11-01",
+      "documents": [
+        "claim_form",
+        "policy",
+        "insured_id",
+        "family_card"
+      ],
+      "matures_on": "2026-11-01",
+      "cash_value": 290000000,
+      "loan": 50000000,
+      "loan_since": "2026-03-15",
+      "policyholder": "Fitri"
+    },
+    "expected": {
+      "payable": 247468494,
+      "parts": {
+        "maturity_benefit": 300000000,
+        "loan": -50000000,
+        "loan_interest": -2531506
+      },
+      "lane": "Ready",
+      "escalate": [],
+      "flagged": {},
+      "payees": {
+        "Fitri": 247468494
+      },
+      "reinsurer_share": 0,
+      "approvals": 2
+    }
+  },
+  {
+    "id": "LJ-17",
+    "shows": "Indikasi kecurangan, laporan polisi belum ada, terlambat lapor, reasuransi",
+    "facts": {
+      "plan": "Jiwa Berjangka",
+      "sum_assured": 3000000000,
+      "start": "2026-03-01",
+      "born": "1991-01-01",
+      "premium": 4000000,
+      "premium_every_months": 1,
+      "paid_to": "2026-10-01",
+      "event": "death",
+      "event_on": "2026-09-10",
+      "reported_on": "2026-12-20",
+      "documents": [
+        "claim_form",
+        "policy",
+        "insured_id",
+        "family_card",
+        "death_certificate",
+        "doctor_statement",
+        "beneficiary_id"
+      ],
+      "cause": "accident",
+      "accident_on": "2026-09-10",
+      "yearly_income": 120000000,
+      "policies_in_180_days": 3,
+      "beneficiaries": [
+        {
+          "name": "Rudi",
+          "relation": "saudara",
+          "share": 100,
+          "born": "1993-01-01"
+        }
+      ]
+    },
+    "expected": {
+      "payable": 3000000000,
+      "parts": {
+        "death_benefit": 3000000000
+      },
+      "lane": "Check",
+      "escalate": [
+        "fraud",
+        "reinsurance"
+      ],
+      "flagged": {
+        "18.1": "unclear",
+        "19.1": "unclear"
+      },
+      "payees": {
+        "Rudi": 3000000000
+      },
+      "reinsurer_share": 2000000000,
+      "approvals": 3
+    }
+  },
+  {
+    "id": "LJ-18",
+    "shows": "Meninggal karena penyakit dalam masa tunggu",
+    "facts": {
+      "plan": "Jiwa Berjangka",
+      "sum_assured": 200000000,
+      "start": "2026-06-01",
+      "born": "1989-01-01",
+      "premium": 250000,
+      "premium_every_months": 1,
+      "paid_to": "2026-08-01",
+      "event": "death",
+      "event_on": "2026-07-20",
+      "reported_on": "2026-07-20",
+      "documents": [
+        "claim_form",
+        "policy",
+        "insured_id",
+        "family_card",
+        "death_certificate",
+        "doctor_statement",
+        "beneficiary_id"
+      ],
+      "cause": "illness",
+      "premiums_paid": 500000,
+      "yearly_income": 100000000,
+      "beneficiaries": [
+        {
+          "name": "Eka",
+          "relation": "istri",
+          "share": 100,
+          "born": "1990-01-01"
+        }
+      ]
+    },
+    "expected": {
+      "payable": 500000,
+      "parts": {
+        "premiums_returned": 500000
+      },
+      "lane": "Check",
+      "escalate": [],
+      "flagged": {
+        "12.1": "fail"
+      },
+      "payees": {
+        "Eka": 500000
+      },
+      "reinsurer_share": 0,
+      "approvals": 1
+    }
+  },
+  {
+    "id": "LJ-19",
+    "shows": "Tiga penerima manfaat, sisa pembulatan Rp 1",
+    "facts": {
+      "plan": "Jiwa Berjangka",
+      "sum_assured": 100000000,
+      "start": "2018-08-15",
+      "born": "1972-01-01",
+      "premium": 333333,
+      "premium_every_months": 1,
+      "paid_to": "2026-09-15",
+      "event": "death",
+      "event_on": "2026-09-30",
+      "reported_on": "2026-09-30",
+      "documents": [
+        "claim_form",
+        "policy",
+        "insured_id",
+        "family_card",
+        "death_certificate",
+        "doctor_statement",
+        "beneficiary_id"
+      ],
+      "cause": "illness",
+      "beneficiaries": [
+        {
+          "name": "Ari",
+          "relation": "anak",
+          "share": 33,
+          "born": "1996-01-01"
+        },
+        {
+          "name": "Beni",
+          "relation": "anak",
+          "share": 33,
+          "born": "1998-01-01"
+        },
+        {
+          "name": "Cici",
+          "relation": "istri",
+          "share": 34,
+          "born": "1974-01-01"
+        }
+      ]
+    },
+    "expected": {
+      "payable": 99666667,
+      "parts": {
+        "death_benefit": 100000000,
+        "premiums_due": -333333
+      },
+      "lane": "Ready",
+      "escalate": [],
+      "flagged": {},
+      "payees": {
+        "Ari": 32890000,
+        "Beni": 32890000,
+        "Cici": 33886667
+      },
+      "reinsurer_share": 0,
+      "approvals": 1
+    }
+  },
+  {
+    "id": "LJ-20",
+    "shows": "Premi sudah dibayar lima bulan di muka",
+    "facts": {
+      "plan": "Jiwa Berjangka",
+      "sum_assured": 500000000,
+      "start": "2015-06-01",
+      "born": "1977-01-01",
+      "premium": 500000,
+      "premium_every_months": 1,
+      "paid_to": "2027-06-01",
+      "event": "death",
+      "event_on": "2026-12-10",
+      "reported_on": "2026-12-10",
+      "documents": [
+        "claim_form",
+        "policy",
+        "insured_id",
+        "family_card",
+        "death_certificate",
+        "doctor_statement",
+        "beneficiary_id"
+      ],
+      "cause": "illness",
+      "beneficiaries": [
+        {
+          "name": "Gita",
+          "relation": "istri",
+          "share": 100,
+          "born": "1979-01-01"
+        }
+      ]
+    },
+    "expected": {
+      "payable": 502500000,
+      "parts": {
+        "death_benefit": 500000000,
+        "premiums_returned": 2500000
+      },
+      "lane": "Ready",
+      "escalate": [],
+      "flagged": {},
+      "payees": {
+        "Gita": 502500000
+      },
+      "reinsurer_share": 0,
+      "approvals": 2
+    }
+  }
+]
