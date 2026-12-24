@@ -130,6 +130,8 @@ cd backend
 
 The pictures go to `documents/SC-001/` and onwards. They are not in git, because the second command draws them again in a few seconds. Playwright uses the Chrome on your computer; without Chrome, run `.venv/bin/python -m playwright install chromium` first.
 
+**For assessors:** [docs/policy-checks-reference.pdf](docs/policy-checks-reference.pdf) explains all 12 clauses, the lanes and the amount on three printed pages. It is made from the policy file and the rules engine. After the policy changes, make it again with `.venv/bin/python -m tools.make_policy_reference`.
+
 ## Read the claims with AI
 
 Everything here can be tested for free. Only the last two commands cost money, so buy API credits when you get to them.
