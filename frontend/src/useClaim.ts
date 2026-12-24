@@ -40,5 +40,6 @@ export function useClaim(claimId: string) {
     busy,
     confirm: (name: string, value: string) => run(() => confirmField(claimId, name, value)),
     decide: (decision: Decision) => run(() => sendDecision(claimId, decision)),
+    dismiss: () => setError(undefined),
   };
 }

@@ -1,10 +1,44 @@
 import type { Claim } from "../api/client";
 import { rupiah } from "../format";
+import { useCountUp } from "../useCountUp";
+import { Icon } from "./Icon";
 
 export function AmountPanel({ amount }: { amount: Claim["amount"] }) {
+  const payable = useCountUp(amount.payable);
+  // Each part of the bill as a share of the whole, for the bar.
+  const share = (part: number) => `${amount.billed ? (part / amount.billed) * 100 : 0}%`;
+
   return (
-    <section>
-      <h2>Amount payable</h2>
+    <section className="card rise payout">
+      <div className="card-head">
+        <h2>
+          <Icon name="wallet" />
+          Amount payable
+        </h2>
+      </div>
+
+      <p className="big-number" aria-label={rupiah(amount.payable)}>
+        <small>Rp</small>
+        {payable.toLocaleString("en-US")}
+      </p>
+      <p className="muted small">Pay the member, after exclusions and co-payment</p>
+
+      <div className="bar" aria-hidden="true">
+        {(
+          [
+            ["pay", amount.payable],
+            ["copay", amount.copay],
+            ["out", amount.not_covered],
+            ["unclear", amount.unclear],
+            ["limit", amount.over_limit],
+          ] as const
+        )
+          .filter(([, part]) => part > 0)
+          .map(([name, part]) => (
+            <span key={name} className={`bar-${name}`} style={{ width: share(part) }} />
+          ))}
+      </div>
+
       <table className="amount">
         <tbody>
           <tr>
@@ -12,22 +46,52 @@ export function AmountPanel({ amount }: { amount: Claim["amount"] }) {
             <td>{amount.billed.toLocaleString("en-US")}</td>
           </tr>
           <tr>
-            <th scope="row">Not covered</th>
+            <th scope="row">
+              <span className="dot dot-out" />
+              Not covered
+            </th>
             <td>-{amount.not_covered.toLocaleString("en-US")}</td>
           </tr>
+          {amount.unclear > 0 && (
+            <tr>
+              <th scope="row">
+                <span className="dot dot-unclear" />
+                No clause fits, held
+              </th>
+              <td>-{amount.unclear.toLocaleString("en-US")}</td>
+            </tr>
+          )}
           <tr>
-            <th scope="row">Co-payment, {amount.copay_percent}%</th>
+            <th scope="row">
+              <span className="dot dot-copay" />
+              Co-payment, {amount.copay_percent}%
+            </th>
             <td>-{amount.copay.toLocaleString("en-US")}</td>
           </tr>
+          {amount.over_limit > 0 && (
+            <tr>
+              <th scope="row">
+                <span className="dot dot-limit" />
+                Above the visit limit
+              </th>
+              <td>-{amount.over_limit.toLocaleString("en-US")}</td>
+            </tr>
+          )}
         </tbody>
         <tfoot>
           <tr>
-            <th scope="row">Pay member</th>
+            <th scope="row">
+              <span className="dot dot-pay" />
+              Pay member
+            </th>
             <td>{rupiah(amount.payable)}</td>
           </tr>
         </tfoot>
       </table>
-      <p className="muted small">Worked out by hand for this sample. The rules engine takes over in week 2.</p>
+      <p className="engine-note">
+        <Icon name="shield" size={14} />
+        Worked out by the rules engine from the policy clauses
+      </p>
     </section>
   );
 }

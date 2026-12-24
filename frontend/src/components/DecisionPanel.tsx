@@ -1,14 +1,15 @@
 import { type FormEvent, useState } from "react";
 import type { Claim, Decision } from "../api/client";
 import { moment, rupiah } from "../format";
+import { Icon, type IconName } from "./Icon";
 
 type Props = { claim: Claim; busy: boolean; onDecide: (decision: Decision) => void };
 type Written = Exclude<Decision["action"], "approve">;
 
-const FORMS: Record<Written, { open: string; label: string; send: string }> = {
-  ask: { open: "Ask the member", label: "What do you need from the member?", send: "Send question" },
-  refer: { open: "Refer to medical adviser", label: "What is your medical question?", send: "Send to adviser" },
-  reject: { open: "Reject", label: "Why is this claim rejected?", send: "Reject claim" },
+const FORMS: Record<Written, { open: string; label: string; send: string; icon: IconName }> = {
+  ask: { open: "Ask the member", label: "What do you need from the member?", send: "Send question", icon: "message" },
+  refer: { open: "Refer to medical adviser", label: "What is your medical question?", send: "Send to adviser", icon: "share" },
+  reject: { open: "Reject", label: "Why is this claim rejected?", send: "Reject claim", icon: "x" },
 };
 
 export function DecisionPanel({ claim, busy, onDecide }: Props) {
@@ -16,31 +17,48 @@ export function DecisionPanel({ claim, busy, onDecide }: Props) {
   const doubts = claim.fields.filter((field) => field.is_open_doubt).map((field) => field.label.toLowerCase());
 
   return (
-    <section>
-      <h2>Your decision</h2>
+    <section className="card rise decision">
+      <div className="card-head">
+        <h2>
+          <Icon name="check" />
+          Your decision
+        </h2>
+      </div>
       {claim.decision ? (
         <Outcome claim={claim} />
       ) : writing ? (
         <ReasonForm key={writing} action={writing} claim={claim} busy={busy} onDecide={onDecide} onBack={() => setWriting(undefined)} />
       ) : (
-        <div className="actions">
+        <div className="actions swap">
           {/* This lock only guides the assessor. The real one is in backend/app/guards.py. */}
           <button
             type="button"
-            className="primary"
+            className="primary big"
             disabled={busy || doubts.length > 0}
             aria-describedby={doubts.length ? "why-locked" : undefined}
             onClick={() => onDecide({ action: "approve" })}
           >
+            <Icon name={doubts.length ? "lock" : "check"} />
             Approve and pay
           </button>
           {doubts.length > 0 && (
-            <p id="why-locked" className="small warn">
+            <p id="why-locked" className="hint warn">
+              <Icon name="lock" size={14} />
               Confirm the {doubts.join(", ")} to approve.
             </p>
           )}
+          <div className="divider">
+            <span>or</span>
+          </div>
           {(Object.keys(FORMS) as Written[]).map((action) => (
-            <button key={action} type="button" disabled={busy} onClick={() => setWriting(action)}>
+            <button
+              key={action}
+              type="button"
+              className={action === "reject" ? "ghost danger" : "ghost"}
+              disabled={busy}
+              onClick={() => setWriting(action)}
+            >
+              <Icon name={FORMS[action].icon} />
               {FORMS[action].open}
             </button>
           ))}
@@ -64,7 +82,11 @@ function ReasonForm({ action, claim, busy, onDecide, onBack }: ReasonProps) {
   }
 
   return (
-    <form className="actions" onSubmit={submit}>
+    <form className="actions swap" onSubmit={submit}>
+      <button type="button" className="link back" onClick={onBack}>
+        <Icon name="arrowLeft" size={14} />
+        Back
+      </button>
       {needsClause && (
         <label>
           Policy clause
@@ -82,15 +104,21 @@ function ReasonForm({ action, claim, busy, onDecide, onBack }: ReasonProps) {
         {FORMS[action].label}
         <textarea rows={4} value={reason} onChange={(event) => setReason(event.target.value)} autoFocus={!needsClause} />
       </label>
-      <button type="submit" className="primary" disabled={busy || !complete}>
+      <button type="submit" className={action === "reject" ? "primary big danger" : "primary big"} disabled={busy || !complete}>
+        <Icon name={FORMS[action].icon} />
         {FORMS[action].send}
-      </button>
-      <button type="button" onClick={onBack}>
-        Back
       </button>
     </form>
   );
 }
+
+const OUTCOME: Record<Claim["status"], IconName> = {
+  open: "clock",
+  approved: "check",
+  waiting_for_member: "message",
+  referred: "share",
+  rejected: "x",
+};
 
 function Outcome({ claim }: { claim: Claim }) {
   const { decision } = claim;
@@ -104,10 +132,13 @@ function Outcome({ claim }: { claim: Claim }) {
   }[claim.status];
 
   return (
-    <div className="outcome" role="status">
+    <div className={`outcome outcome-${claim.status}`} role="status">
+      <span className="outcome-badge">
+        <Icon name={OUTCOME[claim.status]} size={28} />
+      </span>
       <strong>{heading}</strong>
       {decision.reason && <p>{decision.reason}</p>}
-      <p className="muted">
+      <p className="muted small">
         {decision.decided_by}, {moment(decision.decided_at)}
       </p>
     </div>
