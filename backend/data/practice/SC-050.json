@@ -1,0 +1,107 @@
+{
+  "fields": {
+    "member_name": {
+      "value": "Eko Kusuma",
+      "quote": "Nama pasien: Eko Kusuma",
+      "page": "summary",
+      "readable": true
+    },
+    "visit_date": {
+      "value": "2026-12-10",
+      "quote": "Tanggal: 10 Des 2026",
+      "page": "receipt",
+      "readable": true
+    },
+    "diagnosis": {
+      "value": "Demam tifoid",
+      "quote": "Diagnosis: Demam tifoid",
+      "page": "summary",
+      "readable": true
+    },
+    "total_billed": {
+      "value": "820000",
+      "quote": "Total: Rp 820.000",
+      "page": "receipt",
+      "readable": true
+    },
+    "policy_number": {
+      "value": "CG-4484-4131",
+      "quote": "No. polis: CG-4484-4131",
+      "page": "invoice",
+      "readable": true
+    },
+    "provider": {
+      "value": "Klinik Sehat Bersama",
+      "quote": "Klinik Sehat Bersama",
+      "page": "receipt",
+      "readable": true
+    },
+    "receipt_number": {
+      "value": "SB-995765",
+      "quote": "Kwitansi: SB-995765",
+      "page": "receipt",
+      "readable": true
+    },
+    "invoice_number": {
+      "value": "INV-88580",
+      "quote": "No. faktur: INV-88580",
+      "page": "invoice",
+      "readable": true
+    },
+    "billed_items": {
+      "value": "Konsultasi dokter spesialis, Darah lengkap, Obat",
+      "quote": "Konsultasi dokter spesialis, Darah lengkap, Obat",
+      "page": "invoice",
+      "readable": true
+    },
+    "diagnosis_code": {
+      "value": "A01.0",
+      "quote": "Kode ICD-10: A01.0",
+      "page": "summary",
+      "readable": true
+    },
+    "tests_and_treatment": {
+      "value": "Darah lengkap",
+      "quote": "Pemeriksaan: Darah lengkap",
+      "page": "summary",
+      "readable": true
+    },
+    "medicines": {
+      "value": "Sefiksim, Parasetamol",
+      "quote": "Terapi: Sefiksim, Parasetamol",
+      "page": "summary",
+      "readable": true
+    },
+    "doctor": {
+      "value": "dr. Lina Kartika",
+      "quote": "Dokter: dr. Lina Kartika",
+      "page": "summary",
+      "readable": true
+    },
+    "doctor_signature": {
+      "value": "Present",
+      "quote": "Tanda tangan dokter",
+      "page": "summary",
+      "readable": true
+    }
+  },
+  "doubts": {},
+  "lines": [
+    {
+      "label": "Konsultasi dokter spesialis",
+      "amount": 375000
+    },
+    {
+      "label": "Darah lengkap",
+      "amount": 120000
+    },
+    {
+      "label": "Obat",
+      "amount": 325000
+    }
+  ],
+  "model": "practice answers",
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0
+}

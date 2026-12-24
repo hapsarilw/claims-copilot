@@ -2,13 +2,13 @@
 
 A review screen for health insurance claims. The copilot prepares the claim, and a person makes every decision.
 
-This is week 3 of 5. The screen, the service and the safety rules work for one sample claim, and a rules engine works out the amount and the lane from 12 policy clauses. The AI reader and the script that scores it are built, but the reader has not run on a real model yet, and the screen does not use it. The insurer, the people and the documents are all invented.
+This is week 3 of 5. The screen, the service and the safety rules work for 21 sample claims, and a rules engine works out the amount and the lane from 12 policy clauses. The AI reader and the script that scores it are built, and the review screen shows its readings, but the reader has not run on a real model yet. Until then the screen shows practice answers, and says so. The insurer, the people and the documents are all invented.
 
 **Week 1 finish line:** the server refuses an approval while the visit date is in doubt.
 
 **Week 2 finish line:** the rules engine gets all 50 payable amounts right from the answer keys.
 
-If you ran week 1 before, run `.venv/bin/python -m app.seed` in `backend` once. The claim table has two new columns, and the reset makes it again.
+If you ran an earlier version, run `.venv/bin/python -m app.seed` in `backend` once. The claim table has new columns, and the reset makes it again.
 
 ## Run it
 
@@ -52,6 +52,10 @@ The other commands below are written for macOS or Linux. On Windows, type `.venv
 2. Open **Medical summary** to see the date there.
 3. Select **Confirm date**, then **Approve and pay**.
 4. Read the **Record** at the bottom. It shows who did what, and when.
+
+5. Open another claim from the list at the top. SC-009 has two readings that differ, SC-045 has a date nobody can read, and SC-038 has a total that does not add up.
+
+When you correct a value, the rules engine works the claim out again. Give SC-045 a visit date in 2027 and the payment drops to zero, because the policy had ended.
 
 To start again, run this in `backend`, then refresh the page:
 
@@ -126,6 +130,18 @@ Claude Haiku 5.5 reads each claim twice, with the pages in a different order. A 
 
 A claim that was already read is skipped, and the run stops at `--budget`, $0.50 unless you change it. Use a new folder for each prompt or model, so every score belongs to one setup.
 
+## Show the readings on the screen
+
+The 20 claims on the screen start with practice answers from `data/practice`. No AI read them: they are copied from the answer keys, with a few doubts planted. After a real run, show what the AI read instead:
+
+```bash
+.venv/bin/python -m app.seed --readings data/readings/first-prompt
+```
+
+This resets the demo, so every decision made so far is removed. The screen names the model that read each claim.
+
+`app/prepare.py` joins the 14 fields with what the insurer already knows, such as the policy dates, and runs the rules engine. Until week 4, `data/item_words.json` matches each billed item to a kind of cover by its words. An item it does not know is left for a person.
+
 ## Score the AI reader
 
 The scoring script came before the first prompt, so every prompt gets a score. A run is a folder with one reading for each claim, such as `data/readings/first-prompt/SC-001.json`. Score it from `backend`:
@@ -166,9 +182,10 @@ Read the files in this order:
 | `backend/app/guards.py` | The safety rules, with no web or database code |
 | `backend/data/policy.json` | The 12 policy clauses |
 | `backend/app/rules.py` | The rules engine: the amount, the policy checks and the lane |
-| `backend/app/main.py` | The four endpoints |
+| `backend/app/main.py` | The five endpoints |
 | `backend/app/models.py` | The database tables, and the lock on audit rows |
 | `backend/app/reader.py` | Reads the documents with AI. Every AI call is in this file |
+| `backend/app/prepare.py` | Turns a reading into a claim, and works it out again after a correction |
 | `backend/app/scoring.py` | Scores what the AI read against the answer keys |
 | `backend/tests/test_review.py` | What must always be true |
 | `backend/tests/test_rules.py` | The rules engine against the 50 answer keys |
@@ -208,6 +225,7 @@ Do these before week 3, so you can explain every part in an interview:
 ## Not built yet
 
 - Uploading documents. The sample documents are made by a script for now.
-- Running the AI reader on a real model, and showing its readings on the screen (week 3).
+- Running the AI reader on a real model (week 3).
+- Correcting the amount of a billed item on the screen.
 - Policy checks with AI, and choosing the lane (week 4).
 - Login. The server always uses the name Bima Prakoso.

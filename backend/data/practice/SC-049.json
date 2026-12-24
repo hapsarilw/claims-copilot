@@ -1,0 +1,107 @@
+{
+  "fields": {
+    "member_name": {
+      "value": "Wulan Permana",
+      "quote": "Nama pasien: Wulan Permana",
+      "page": "summary",
+      "readable": true
+    },
+    "visit_date": {
+      "value": "2026-10-06",
+      "quote": "Tanggal: 6 Okt 2026",
+      "page": "receipt",
+      "readable": true
+    },
+    "diagnosis": {
+      "value": "Demam dengue",
+      "quote": "Diagnosis: Demam dengue",
+      "page": "summary",
+      "readable": true
+    },
+    "total_billed": {
+      "value": "925000",
+      "quote": "Total: Rp 925.000",
+      "page": "receipt",
+      "readable": true
+    },
+    "policy_number": {
+      "value": "CS-6571-3639",
+      "quote": "No. polis: CS-6571-3639",
+      "page": "invoice",
+      "readable": true
+    },
+    "provider": {
+      "value": "Klinik Kenanga Medika",
+      "quote": "Klinik Kenanga Medika",
+      "page": "receipt",
+      "readable": true
+    },
+    "receipt_number": {
+      "value": "KM-933623",
+      "quote": "Kwitansi: KM-933623",
+      "page": "receipt",
+      "readable": true
+    },
+    "invoice_number": {
+      "value": "INV-36178",
+      "quote": "No. faktur: INV-36178",
+      "page": "invoice",
+      "readable": true
+    },
+    "billed_items": {
+      "value": "Konsultasi dokter umum, NS1 dengue, Obat",
+      "quote": "Konsultasi dokter umum, NS1 dengue, Obat",
+      "page": "invoice",
+      "readable": true
+    },
+    "diagnosis_code": {
+      "value": "A90",
+      "quote": "Kode ICD-10: A90",
+      "page": "summary",
+      "readable": true
+    },
+    "tests_and_treatment": {
+      "value": "NS1 dengue",
+      "quote": "Pemeriksaan: NS1 dengue",
+      "page": "summary",
+      "readable": true
+    },
+    "medicines": {
+      "value": "Parasetamol, Oralit",
+      "quote": "Terapi: Parasetamol, Oralit",
+      "page": "summary",
+      "readable": true
+    },
+    "doctor": {
+      "value": "dr. Sinta Maharani",
+      "quote": "Dokter: dr. Sinta Maharani",
+      "page": "summary",
+      "readable": true
+    },
+    "doctor_signature": {
+      "value": "Present",
+      "quote": "Tanda tangan dokter",
+      "page": "summary",
+      "readable": true
+    }
+  },
+  "doubts": {},
+  "lines": [
+    {
+      "label": "Konsultasi dokter umum",
+      "amount": 260000
+    },
+    {
+      "label": "NS1 dengue",
+      "amount": 330000
+    },
+    {
+      "label": "Obat",
+      "amount": 335000
+    }
+  ],
+  "model": "practice answers",
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0
+}

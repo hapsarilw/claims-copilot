@@ -1,0 +1,111 @@
+{
+  "fields": {
+    "member_name": {
+      "value": "Maya Hidayat",
+      "quote": "Nama pasien: Maya Hidayat",
+      "page": "summary",
+      "readable": true
+    },
+    "visit_date": {
+      "value": "2026-10-12",
+      "quote": "Tanggal: 12 Okt 2026",
+      "page": "receipt",
+      "readable": true
+    },
+    "diagnosis": {
+      "value": "Pneumonia",
+      "quote": "Diagnosis: Pneumonia",
+      "page": "summary",
+      "readable": true
+    },
+    "total_billed": {
+      "value": "815000",
+      "quote": "Total: Rp 815.000",
+      "page": "receipt",
+      "readable": true
+    },
+    "policy_number": {
+      "value": "CS-7968-1388",
+      "quote": "No. polis: CS-7968-1388",
+      "page": "invoice",
+      "readable": true
+    },
+    "provider": {
+      "value": "Klinik Anggrek Husada",
+      "quote": "Klinik Anggrek Husada",
+      "page": "receipt",
+      "readable": true
+    },
+    "receipt_number": {
+      "value": "AH-826556",
+      "quote": "Kwitansi: AH-826556",
+      "page": "receipt",
+      "readable": true
+    },
+    "invoice_number": {
+      "value": "INV-79456",
+      "quote": "No. faktur: INV-79456",
+      "page": "invoice",
+      "readable": true
+    },
+    "billed_items": {
+      "value": "Konsultasi dokter umum, Rontgen dada, Darah lengkap, Obat",
+      "quote": "Konsultasi dokter umum, Rontgen dada, Darah lengkap, Obat",
+      "page": "invoice",
+      "readable": true
+    },
+    "diagnosis_code": {
+      "value": "J18.9",
+      "quote": "Kode ICD-10: J18.9",
+      "page": "summary",
+      "readable": true
+    },
+    "tests_and_treatment": {
+      "value": "Rontgen dada, Darah lengkap",
+      "quote": "Pemeriksaan: Rontgen dada, Darah lengkap",
+      "page": "summary",
+      "readable": true
+    },
+    "medicines": {
+      "value": "Amoksisilin, Parasetamol",
+      "quote": "Terapi: Amoksisilin, Parasetamol",
+      "page": "summary",
+      "readable": true
+    },
+    "doctor": {
+      "value": "dr. Lina Kartika",
+      "quote": "Dokter: dr. Lina Kartika",
+      "page": "summary",
+      "readable": true
+    },
+    "doctor_signature": {
+      "value": "Present",
+      "quote": "Tanda tangan dokter",
+      "page": "summary",
+      "readable": true
+    }
+  },
+  "doubts": {},
+  "lines": [
+    {
+      "label": "Konsultasi dokter umum",
+      "amount": 265000
+    },
+    {
+      "label": "Rontgen dada",
+      "amount": 205000
+    },
+    {
+      "label": "Darah lengkap",
+      "amount": 120000
+    },
+    {
+      "label": "Obat",
+      "amount": 225000
+    }
+  ],
+  "model": "practice answers",
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0
+}

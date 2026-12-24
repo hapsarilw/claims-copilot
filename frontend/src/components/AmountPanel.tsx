@@ -3,7 +3,9 @@ import { rupiah } from "../format";
 import { useCountUp } from "../useCountUp";
 import { Icon } from "./Icon";
 
-export function AmountPanel({ amount }: { amount: Claim["amount"] }) {
+const minus = (part: number) => (part ? `-${part.toLocaleString("en-US")}` : "0");
+
+export function AmountPanel({ amount, items }: { amount: Claim["amount"]; items: Claim["items"] }) {
   const payable = useCountUp(amount.payable);
   // Each part of the bill as a share of the whole, for the bar.
   const share = (part: number) => `${amount.billed ? (part / amount.billed) * 100 : 0}%`;
@@ -50,7 +52,7 @@ export function AmountPanel({ amount }: { amount: Claim["amount"] }) {
               <span className="dot dot-out" />
               Not covered
             </th>
-            <td>-{amount.not_covered.toLocaleString("en-US")}</td>
+            <td>{minus(amount.not_covered)}</td>
           </tr>
           {amount.unclear > 0 && (
             <tr>
@@ -58,7 +60,7 @@ export function AmountPanel({ amount }: { amount: Claim["amount"] }) {
                 <span className="dot dot-unclear" />
                 No clause fits, held
               </th>
-              <td>-{amount.unclear.toLocaleString("en-US")}</td>
+              <td>{minus(amount.unclear)}</td>
             </tr>
           )}
           <tr>
@@ -66,7 +68,7 @@ export function AmountPanel({ amount }: { amount: Claim["amount"] }) {
               <span className="dot dot-copay" />
               Co-payment, {amount.copay_percent}%
             </th>
-            <td>-{amount.copay.toLocaleString("en-US")}</td>
+            <td>{minus(amount.copay)}</td>
           </tr>
           {amount.over_limit > 0 && (
             <tr>
@@ -74,7 +76,7 @@ export function AmountPanel({ amount }: { amount: Claim["amount"] }) {
                 <span className="dot dot-limit" />
                 Above the visit limit
               </th>
-              <td>-{amount.over_limit.toLocaleString("en-US")}</td>
+              <td>{minus(amount.over_limit)}</td>
             </tr>
           )}
         </tbody>
@@ -88,6 +90,27 @@ export function AmountPanel({ amount }: { amount: Claim["amount"] }) {
           </tr>
         </tfoot>
       </table>
+      <details className="bill">
+        <summary>
+          {items.length} billed items
+          <span className="turn">
+            <Icon name="chevron" size={14} />
+          </span>
+        </summary>
+        <ul>
+          {items.map((item, index) => (
+            <li key={index}>
+              <span>{item.label}</span>
+              <span>{item.amount.toLocaleString("en-US")}</span>
+              {item.covered < item.amount && (
+                <small className={`result-${item.result}`}>
+                  {item.result === "unclear" ? "No clause fits" : item.covered ? `Covered up to ${rupiah(item.covered)}` : "Not covered"}
+                </small>
+              )}
+            </li>
+          ))}
+        </ul>
+      </details>
       <p className="engine-note">
         <Icon name="shield" size={14} />
         Worked out by the rules engine from the policy clauses

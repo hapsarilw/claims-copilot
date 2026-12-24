@@ -14,9 +14,8 @@ export function ClaimHeader({ claim }: { claim: Claim }) {
   const doubts = claim.open_doubts.length;
   const decided = claim.status !== "open";
   const hadDoubts = claim.fields.some((field) => field.doubt);
-  // Confirming a field settles a Check lane that was about that field. Any other
-  // reason, such as a medical question, stays on screen until someone decides.
-  const ready = claim.lane === "Ready" || (claim.lane === "Check" && hadDoubts && doubts === 0);
+  // The server works the lane out again after every correction, so the screen only shows it.
+  const ready = claim.lane === "Ready";
   const initials = member
     .split(" ")
     .map((word) => word[0])

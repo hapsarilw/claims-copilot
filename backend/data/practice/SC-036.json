@@ -1,0 +1,107 @@
+{
+  "fields": {
+    "member_name": {
+      "value": "Ratna Saputra",
+      "quote": "Nama pasien: Ratna Saputra",
+      "page": "summary",
+      "readable": true
+    },
+    "visit_date": {
+      "value": "2026-11-04",
+      "quote": "Tanggal: 4 Nov 2026",
+      "page": "receipt",
+      "readable": true
+    },
+    "diagnosis": {
+      "value": "Demam tifoid",
+      "quote": "Diagnosis: Demam tifoid",
+      "page": "summary",
+      "readable": true
+    },
+    "total_billed": {
+      "value": "770000",
+      "quote": "Total: Rp 770.000",
+      "page": "receipt",
+      "readable": true
+    },
+    "policy_number": {
+      "value": "CB-7256-8594",
+      "quote": "No. polis: CB-7256-8594",
+      "page": "invoice",
+      "readable": true
+    },
+    "provider": {
+      "value": "Klinik Melati",
+      "quote": "Klinik Melati",
+      "page": "receipt",
+      "readable": true
+    },
+    "receipt_number": {
+      "value": "M-140808",
+      "quote": "Kwitansi: M-140808",
+      "page": "receipt",
+      "readable": true
+    },
+    "invoice_number": {
+      "value": "INV-43272",
+      "quote": "No. faktur: INV-43272",
+      "page": "invoice",
+      "readable": true
+    },
+    "billed_items": {
+      "value": "Konsultasi dokter umum, Darah lengkap, Obat",
+      "quote": "Konsultasi dokter umum, Darah lengkap, Obat",
+      "page": "invoice",
+      "readable": true
+    },
+    "diagnosis_code": {
+      "value": "A01.0",
+      "quote": "Kode ICD-10: A01.0",
+      "page": "summary",
+      "readable": true
+    },
+    "tests_and_treatment": {
+      "value": "Darah lengkap",
+      "quote": "Pemeriksaan: Darah lengkap",
+      "page": "summary",
+      "readable": true
+    },
+    "medicines": {
+      "value": "Sefiksim, Parasetamol",
+      "quote": "Terapi: Sefiksim, Parasetamol",
+      "page": "summary",
+      "readable": true
+    },
+    "doctor": {
+      "value": "dr. Intan Permata",
+      "quote": "Dokter: dr. Intan Permata",
+      "page": "summary",
+      "readable": true
+    },
+    "doctor_signature": {
+      "value": "Present",
+      "quote": "Tanda tangan dokter",
+      "page": "summary",
+      "readable": true
+    }
+  },
+  "doubts": {},
+  "lines": [
+    {
+      "label": "Konsultasi dokter umum",
+      "amount": 250000
+    },
+    {
+      "label": "Darah lengkap",
+      "amount": 140000
+    },
+    {
+      "label": "Obat",
+      "amount": 380000
+    }
+  ],
+  "model": "practice answers",
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0
+}

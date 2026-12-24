@@ -1,0 +1,109 @@
+{
+  "fields": {
+    "member_name": {
+      "value": "Budi Utami",
+      "quote": "Nama pasien: Budi Utami",
+      "page": "summary",
+      "readable": true
+    },
+    "visit_date": {
+      "value": "2026-11-16",
+      "quote": "Tanggal: 16 Nov 2026",
+      "page": "receipt",
+      "readable": true
+    },
+    "diagnosis": {
+      "value": "ISPA",
+      "quote": "Diagnosis: ISPA",
+      "page": "summary",
+      "readable": true
+    },
+    "total_billed": {
+      "value": "605000",
+      "quote": "Total: Rp 605.000",
+      "page": "receipt",
+      "readable": true
+    },
+    "policy_number": {
+      "value": "CB-3201-4724",
+      "quote": "No. polis: CB-3201-4724",
+      "page": "invoice",
+      "readable": true
+    },
+    "provider": {
+      "value": "Klinik Cempaka",
+      "quote": "Klinik Cempaka",
+      "page": "receipt",
+      "readable": true
+    },
+    "receipt_number": {
+      "value": "C-149504",
+      "quote": "Kwitansi: C-149504",
+      "page": "receipt",
+      "readable": true
+    },
+    "invoice_number": {
+      "value": "INV-56933",
+      "quote": "No. faktur: INV-56933",
+      "page": "invoice",
+      "readable": true
+    },
+    "billed_items": {
+      "value": "Konsultasi dokter umum, Darah lengkap, Obat",
+      "quote": "Konsultasi dokter umum, Darah lengkap, Obat",
+      "page": "invoice",
+      "readable": true
+    },
+    "diagnosis_code": {
+      "value": "J06.9",
+      "quote": "Kode ICD-10: J06.9",
+      "page": "summary",
+      "readable": true
+    },
+    "tests_and_treatment": {
+      "value": "Darah lengkap",
+      "quote": "Pemeriksaan: Darah lengkap",
+      "page": "summary",
+      "readable": true
+    },
+    "medicines": {
+      "value": "Parasetamol, Ambroksol",
+      "quote": "Terapi: Parasetamol, Ambroksol",
+      "page": "summary",
+      "readable": true
+    },
+    "doctor": {
+      "value": "dr. Intan Permata",
+      "quote": "Dokter: dr. Intan Permata",
+      "page": "summary",
+      "readable": true
+    },
+    "doctor_signature": {
+      "value": "Present",
+      "quote": "Tanda tangan dokter",
+      "page": "summary",
+      "readable": true
+    }
+  },
+  "doubts": {
+    "member_name": "Two readings differ: “Budi Utami” and “Budi Utomo”. Check the medical summary."
+  },
+  "lines": [
+    {
+      "label": "Konsultasi dokter umum",
+      "amount": 155000
+    },
+    {
+      "label": "Darah lengkap",
+      "amount": 180000
+    },
+    {
+      "label": "Obat",
+      "amount": 270000
+    }
+  ],
+  "model": "practice answers",
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0
+}

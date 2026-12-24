@@ -5,6 +5,7 @@ import type { components, paths } from "./schema";
 
 type Schemas = components["schemas"];
 export type Claim = Schemas["ClaimOut"];
+export type ClaimRow = Schemas["ClaimRow"];
 export type Field = Schemas["FieldOut"];
 export type Decision = Schemas["DecisionIn"];
 export type AuditEvent = Schemas["AuditOut"];
@@ -19,6 +20,8 @@ function unwrap<T>(result: { data?: T; error?: Schemas["ErrorOut"] }): T {
   if (result.data !== undefined) return result.data;
   throw new ServerError(result.error?.message || "The server did not answer. Is FastAPI running on port 8000?");
 }
+
+export const listClaims = async () => unwrap(await api.GET("/claims"));
 
 export const getClaim = async (claim_id: string) =>
   unwrap(await api.GET("/claims/{claim_id}", { params: { path: { claim_id } } }));

@@ -95,13 +95,14 @@ class ClaimFacts(BaseModel):
     plan: str
     policy_start: date
     policy_end: date
-    visit_date: date
+    visit_date: date | None  # None until a person confirms a date nobody could read
     diagnosis_code: str
-    invoice_number: str
+    invoice_number: str | None
     items: list[Item]
-    receipt_total: int
+    receipt_total: int | None
     tests: list[str] = []  # from the medical summary; a bill often lumps them into one line
-    unreadable: list[str] = []  # field names a person must check
+    unreadable: list[str] = []  # fields that cannot be read, until a person confirms them
+    to_check: list[str] = []  # fields that were read, but have another open doubt
     earlier_invoices: list[str] = []  # invoices this member already claimed
     earlier_tests: list[EarlierTest] = []  # tests this member already claimed
 
@@ -150,6 +151,10 @@ def rupiah(amount: int) -> str:
     return f"Rp {amount:,}"
 
 
+def field_words(name: str) -> str:
+    return FIELD_WORDS.get(name, name.replace("_", " "))
+
+
 def assess(claim: ClaimFacts, policy: Policy | None = None, expected: ExpectedTests | None = None) -> Assessment:
     policy = policy or load_policy()
     expected = expected or load_expected_tests()
@@ -160,13 +165,18 @@ def assess(claim: ClaimFacts, policy: Policy | None = None, expected: ExpectedTe
         checks.append(Check(clause=clause_id, result=result, summary=summary, clause_text=policy.clause(clause_id).text))
 
     # 1. Two rules stop the whole claim: an inactive policy, or an invoice paid before.
-    active = claim.policy_start <= claim.visit_date <= claim.policy_end
+    # A missing date or number is not a failure: the claim is worked out again once a person fills it in.
+    active = claim.visit_date is None or claim.policy_start <= claim.visit_date <= claim.policy_end
     used_before = claim.invoice_number in claim.earlier_invoices
-    if active:
+    if claim.visit_date is None:
+        check("2.1", "unclear", "This needs the visit date.")
+    elif active:
         check("2.1", "pass", "Policy was active on the visit date.")
     else:
         check("2.1", "fail", f"Policy was not active on {claim.visit_date:%d %b %Y}.")
-    if used_before:
+    if claim.invoice_number is None:
+        check("8.1", "unclear", "This needs the invoice number.")
+    elif used_before:
         check("8.1", "fail", f"Invoice {claim.invoice_number} was claimed before.")
     else:
         check("8.1", "pass", f"Invoice {claim.invoice_number} has not been claimed before.")
@@ -214,15 +224,14 @@ def assess(claim: ClaimFacts, policy: Policy | None = None, expected: ExpectedTe
             touched = [line for line in lines if line.clause == clause.id]
             if not touched:
                 continue
+            labels = f"{', '.join(line.label for line in touched)}, {rupiah(sum(line.amount for line in touched))}"
             if clause.excludes:
-                for line in touched:
-                    check(clause.id, "fail", f"{line.label}, {rupiah(line.amount)}, is not covered.")
+                check(clause.id, "fail", f"{labels}, is not covered.")
             elif any(line.result == "fail" for line in touched):
                 cut = sum(line.amount - line.covered for line in touched)
                 check(clause.id, "fail", f"{rupiah(cut)} is above the {rupiah(policy.consultation_limit)} consultation limit.")
             else:
-                labels = ", ".join(line.label for line in touched)
-                check(clause.id, "pass", f"{labels}, {rupiah(sum(line.amount for line in touched))}, is covered.")
+                check(clause.id, "pass", f"{labels}, is covered.")
         if over_limit:
             check("4.3", "fail", f"{rupiah(over_limit)} is above the {rupiah(plan.visit_limit)} limit per visit.")
         else:
@@ -235,14 +244,15 @@ def assess(claim: ClaimFacts, policy: Policy | None = None, expected: ExpectedTe
     elif claim.tests:
         check("9.1", "pass", "Every test usually goes with the diagnosis.")
 
-    doubts = [f"the {FIELD_WORDS.get(name, name.replace('_', ' '))} is hard to read" for name in claim.unreadable]
-    if claim.receipt_total != billed:
+    doubts = [f"the {field_words(name)} is hard to read" for name in claim.unreadable]
+    if claim.receipt_total not in (None, billed):
         doubts.append(f"the receipt total of {rupiah(claim.receipt_total)} does not match the items, {rupiah(billed)}")
     if used_before:
         doubts.append(f"invoice {claim.invoice_number} was claimed before")
     if not active:
         doubts.append("the policy was not active on the visit date")
     doubts += [f"no clause fits {line.label}" for line in lines if line.result == "unclear"]
+    doubts += [f"the {field_words(name)} needs a check" for name in claim.to_check]
 
     lane: Lane = "Refer" if refer else "Check" if doubts else "Ready"
     checks.sort(key=lambda c: tuple(int(part) for part in c.clause.split(".")))
@@ -254,7 +264,7 @@ def medical_questions(claim: ClaimFacts, policy: Policy, expected: ExpectedTests
     usual = expected.by_diagnosis_code.get(claim.diagnosis_code, [])
     questions = []
     for test in claim.tests:
-        for earlier in claim.earlier_tests:
+        for earlier in claim.earlier_tests if claim.visit_date else []:
             days = (claim.visit_date - earlier.on).days
             if earlier.name == test and 0 < days <= policy.repeat_test_days:
                 questions.append(f"{test} was also done {days} days earlier")

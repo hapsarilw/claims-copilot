@@ -1,0 +1,107 @@
+{
+  "fields": {
+    "member_name": {
+      "value": "Rina Saputra",
+      "quote": "Nama pasien: Rina Saputra",
+      "page": "summary",
+      "readable": true
+    },
+    "visit_date": {
+      "value": "2026-12-15",
+      "quote": "Tanggal: 15 Des 2026",
+      "page": "receipt",
+      "readable": true
+    },
+    "diagnosis": {
+      "value": "ISPA",
+      "quote": "Diagnosis: ISPA",
+      "page": "summary",
+      "readable": true
+    },
+    "total_billed": {
+      "value": "605000",
+      "quote": "Total: Rp 605.000",
+      "page": "receipt",
+      "readable": true
+    },
+    "policy_number": {
+      "value": "CS-3558-3017",
+      "quote": "No. polis: CS-3558-3017",
+      "page": "invoice",
+      "readable": true
+    },
+    "provider": {
+      "value": "Klinik Kenanga Medika",
+      "quote": "Klinik Kenanga Medika",
+      "page": "receipt",
+      "readable": true
+    },
+    "receipt_number": {
+      "value": "KM-629248",
+      "quote": "Kwitansi: KM-629248",
+      "page": "receipt",
+      "readable": true
+    },
+    "invoice_number": {
+      "value": "INV-28205",
+      "quote": "No. faktur: INV-28205",
+      "page": "invoice",
+      "readable": true
+    },
+    "billed_items": {
+      "value": "Konsultasi dokter umum, Darah lengkap, Obat",
+      "quote": "Konsultasi dokter umum, Darah lengkap, Obat",
+      "page": "invoice",
+      "readable": true
+    },
+    "diagnosis_code": {
+      "value": "J06.9",
+      "quote": "Kode ICD-10: J06.9",
+      "page": "summary",
+      "readable": true
+    },
+    "tests_and_treatment": {
+      "value": "Darah lengkap",
+      "quote": "Pemeriksaan: Darah lengkap",
+      "page": "summary",
+      "readable": true
+    },
+    "medicines": {
+      "value": "Parasetamol, Ambroksol",
+      "quote": "Terapi: Parasetamol, Ambroksol",
+      "page": "summary",
+      "readable": true
+    },
+    "doctor": {
+      "value": "dr. Lina Kartika",
+      "quote": "Dokter: dr. Lina Kartika",
+      "page": "summary",
+      "readable": true
+    },
+    "doctor_signature": {
+      "value": "Present",
+      "quote": "Tanda tangan dokter",
+      "page": "summary",
+      "readable": true
+    }
+  },
+  "doubts": {},
+  "lines": [
+    {
+      "label": "Konsultasi dokter umum",
+      "amount": 250000
+    },
+    {
+      "label": "Darah lengkap",
+      "amount": 140000
+    },
+    {
+      "label": "Obat",
+      "amount": 215000
+    }
+  ],
+  "model": "practice answers",
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0
+}

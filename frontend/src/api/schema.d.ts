@@ -4,6 +4,26 @@
  */
 
 export interface paths {
+    "/claims": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Claims
+         * @description Return a short row for every claim, for the claim picker.
+         */
+        get: operations["list_claims_claims_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/claims/{claim_id}": {
         parameters: {
             query?: never;
@@ -155,6 +175,8 @@ export interface components {
             provider: string;
             /** City */
             city: string;
+            /** Read By */
+            read_by: string;
             /** Documents */
             documents: components["schemas"]["DocumentOut"][];
             /** Fields */
@@ -164,7 +186,29 @@ export interface components {
             /** Checks */
             checks: components["schemas"]["CheckOut"][];
             amount: components["schemas"]["AmountOut"];
+            /** Items */
+            items: components["schemas"]["ItemOut"][];
             decision: components["schemas"]["DecisionOut"] | null;
+        };
+        /**
+         * ClaimRow
+         * @description One claim in the list.
+         */
+        ClaimRow: {
+            /** Id */
+            id: string;
+            /** Member */
+            member: string;
+            /**
+             * Lane
+             * @enum {string}
+             */
+            lane: "Ready" | "Check" | "Refer";
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "open" | "approved" | "waiting_for_member" | "referred" | "rejected";
         };
         /** DecisionIn */
         DecisionIn: {
@@ -252,6 +296,20 @@ export interface components {
             /** Value */
             value: string;
         };
+        /** ItemOut */
+        ItemOut: {
+            /** Label */
+            label: string;
+            /** Amount */
+            amount: number;
+            /** Covered */
+            covered: number;
+            /**
+             * Result
+             * @enum {string}
+             */
+            result: "pass" | "fail" | "unclear";
+        };
     };
     responses: never;
     parameters: never;
@@ -261,6 +319,35 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    list_claims_claims_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClaimRow"][];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
     get_claim_claims__claim_id__get: {
         parameters: {
             query?: never;

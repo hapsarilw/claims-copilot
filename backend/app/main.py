@@ -9,7 +9,7 @@ from fastapi import Depends, FastAPI
 from fastapi.staticfiles import StaticFiles
 from sqlmodel import Session, select
 
-from . import guards, seed
+from . import guards, prepare, seed
 from .db import engine, get_session
 from .errors import RuleError, add_error_handlers
 from .models import AuditEvent, Claim, ClaimField, PolicyCheck, now_utc
@@ -18,12 +18,14 @@ from .schemas import (
     AuditOut,
     CheckOut,
     ClaimOut,
+    ClaimRow,
     DecisionIn,
     DecisionOut,
     DocumentOut,
     ErrorOut,
     FieldOut,
     FieldUpdate,
+    ItemOut,
 )
 
 # There is no login yet, so the server names the person. It never trusts a name
@@ -72,8 +74,8 @@ def load_checks(db: Session, claim_id: str) -> list[PolicyCheck]:
     return list(db.exec(select(PolicyCheck).where(PolicyCheck.claim_id == claim_id).order_by(PolicyCheck.clause)))
 
 
-def add_audit(db: Session, claim_id: str, action: str, detail: str) -> None:
-    db.add(AuditEvent(claim_id=claim_id, actor=ASSESSOR, action=action, detail=detail))
+def add_audit(db: Session, claim_id: str, action: str, detail: str, actor: str = ASSESSOR) -> None:
+    db.add(AuditEvent(claim_id=claim_id, actor=actor, action=action, detail=detail))
 
 
 def to_response(db: Session, claim: Claim) -> ClaimOut:
@@ -87,7 +89,8 @@ def to_response(db: Session, claim: Claim) -> ClaimOut:
             reason=claim.decision_reason,
         )
     return ClaimOut(
-        **claim.model_dump(include={"id", "status", "lane", "lane_reason", "plan", "provider", "city"}),
+        **claim.model_dump(include={"id", "status", "lane", "lane_reason", "plan", "city", "read_by"}),
+        provider=next((field.value for field in fields if field.name == "provider"), None) or "an unknown clinic",
         documents=[
             DocumentOut(page=page, title=title, url=f"/documents/{claim.id}/{page}.png") for page, title in TITLES.items()
         ],
@@ -95,8 +98,17 @@ def to_response(db: Session, claim: Claim) -> ClaimOut:
         open_doubts=[field.name for field in fields if guards.is_open_doubt(field)],
         checks=[CheckOut(**check.model_dump()) for check in load_checks(db, claim.id)],
         amount=AmountOut(**claim.model_dump()),
+        items=[ItemOut(**line.model_dump()) for line in prepare.lines_of(claim)],
         decision=decision,
     )
+
+
+@app.get("/claims")
+def list_claims(db: Db) -> list[ClaimRow]:
+    """Return a short row for every claim, for the claim picker."""
+    names = {f.claim_id: f.value for f in db.exec(select(ClaimField).where(ClaimField.name == "member_name"))}
+    claims = db.exec(select(Claim).order_by(Claim.id))
+    return [ClaimRow(**claim.model_dump(), member=names.get(claim.id) or "Unknown member") for claim in claims]
 
 
 @app.get("/claims/{claim_id}", responses=NOT_FOUND)
@@ -122,6 +134,12 @@ def confirm_field(claim_id: str, name: str, update: FieldUpdate, db: Db) -> Clai
         add_audit(db, claim_id, "confirmed", f"{field.label}: {new}")
     else:
         add_audit(db, claim_id, "corrected", f"{field.label}: {old or 'empty'} changed to {new}")
+
+    # A new date or total can change what is paid, so the engine works the claim out again.
+    before = claim.payable
+    prepare.work_out(db, claim, load_fields(db, claim_id))
+    if claim.payable != before:
+        add_audit(db, claim_id, "recalculated", f"Pay Rp {before:,} changed to Rp {claim.payable:,}", actor="Rules engine")
     db.commit()  # the field and its audit row are saved together, or not at all
     return to_response(db, claim)
 

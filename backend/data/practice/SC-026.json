@@ -1,0 +1,113 @@
+{
+  "fields": {
+    "member_name": {
+      "value": "Nur Lestari",
+      "quote": "Nama pasien: Nur Lestari",
+      "page": "summary",
+      "readable": true
+    },
+    "visit_date": {
+      "value": null,
+      "quote": "Tanggal: ?? ??? 2026",
+      "page": "receipt",
+      "readable": false
+    },
+    "diagnosis": {
+      "value": "Diabetes melitus tipe 2",
+      "quote": "Diagnosis: Diabetes melitus tipe 2",
+      "page": "summary",
+      "readable": true
+    },
+    "total_billed": {
+      "value": "440000",
+      "quote": "Total: Rp 440.000",
+      "page": "receipt",
+      "readable": true
+    },
+    "policy_number": {
+      "value": "CG-2602-2892",
+      "quote": "No. polis: CG-2602-2892",
+      "page": "invoice",
+      "readable": true
+    },
+    "provider": {
+      "value": "Klinik Sehat Bersama",
+      "quote": "Klinik Sehat Bersama",
+      "page": "receipt",
+      "readable": true
+    },
+    "receipt_number": {
+      "value": "SB-571402",
+      "quote": "Kwitansi: SB-571402",
+      "page": "receipt",
+      "readable": true
+    },
+    "invoice_number": {
+      "value": "INV-88763",
+      "quote": "No. faktur: INV-88763",
+      "page": "invoice",
+      "readable": true
+    },
+    "billed_items": {
+      "value": "Konsultasi dokter umum, Gula darah, Kolesterol total, Obat",
+      "quote": "Konsultasi dokter umum, Gula darah, Kolesterol total, Obat",
+      "page": "invoice",
+      "readable": true
+    },
+    "diagnosis_code": {
+      "value": "E11.9",
+      "quote": "Kode ICD-10: E11.9",
+      "page": "summary",
+      "readable": true
+    },
+    "tests_and_treatment": {
+      "value": "Gula darah, Kolesterol total",
+      "quote": "Pemeriksaan: Gula darah, Kolesterol total",
+      "page": "summary",
+      "readable": true
+    },
+    "medicines": {
+      "value": "Metformin",
+      "quote": "Terapi: Metformin",
+      "page": "summary",
+      "readable": true
+    },
+    "doctor": {
+      "value": "dr. Lina Kartika",
+      "quote": "Dokter: dr. Lina Kartika",
+      "page": "summary",
+      "readable": true
+    },
+    "doctor_signature": {
+      "value": "Present",
+      "quote": "Tanda tangan dokter",
+      "page": "summary",
+      "readable": true
+    }
+  },
+  "doubts": {
+    "visit_date": "This is hard to read on the receipt. Compare it with the other pages."
+  },
+  "lines": [
+    {
+      "label": "Konsultasi dokter umum",
+      "amount": 185000
+    },
+    {
+      "label": "Gula darah",
+      "amount": 45000
+    },
+    {
+      "label": "Kolesterol total",
+      "amount": 80000
+    },
+    {
+      "label": "Obat",
+      "amount": 130000
+    }
+  ],
+  "model": "practice answers",
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0
+}

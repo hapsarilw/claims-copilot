@@ -1,0 +1,109 @@
+{
+  "fields": {
+    "member_name": {
+      "value": "Indah Gunawan",
+      "quote": "Nama pasien: Indah Gunawan",
+      "page": "summary",
+      "readable": true
+    },
+    "visit_date": {
+      "value": "2026-10-27",
+      "quote": "Tanggal: 27 Okt 2026",
+      "page": "receipt",
+      "readable": true
+    },
+    "diagnosis": {
+      "value": "Gastritis",
+      "quote": "Diagnosis: Gastritis",
+      "page": "summary",
+      "readable": true
+    },
+    "total_billed": {
+      "value": null,
+      "quote": "Total: Rp ?.???.???",
+      "page": "receipt",
+      "readable": false
+    },
+    "policy_number": {
+      "value": "CG-5703-5944",
+      "quote": "No. polis: CG-5703-5944",
+      "page": "invoice",
+      "readable": true
+    },
+    "provider": {
+      "value": "Klinik Teratai",
+      "quote": "Klinik Teratai",
+      "page": "receipt",
+      "readable": true
+    },
+    "receipt_number": {
+      "value": "T-104719",
+      "quote": "Kwitansi: T-104719",
+      "page": "receipt",
+      "readable": true
+    },
+    "invoice_number": {
+      "value": "INV-69535",
+      "quote": "No. faktur: INV-69535",
+      "page": "invoice",
+      "readable": true
+    },
+    "billed_items": {
+      "value": "Konsultasi dokter umum, Darah lengkap, Obat",
+      "quote": "Konsultasi dokter umum, Darah lengkap, Obat",
+      "page": "invoice",
+      "readable": true
+    },
+    "diagnosis_code": {
+      "value": "K29.7",
+      "quote": "Kode ICD-10: K29.7",
+      "page": "summary",
+      "readable": true
+    },
+    "tests_and_treatment": {
+      "value": "Darah lengkap",
+      "quote": "Pemeriksaan: Darah lengkap",
+      "page": "summary",
+      "readable": true
+    },
+    "medicines": {
+      "value": "Omeprazol, Antasida",
+      "quote": "Terapi: Omeprazol, Antasida",
+      "page": "summary",
+      "readable": true
+    },
+    "doctor": {
+      "value": "dr. Yoga Aditya",
+      "quote": "Dokter: dr. Yoga Aditya",
+      "page": "summary",
+      "readable": true
+    },
+    "doctor_signature": {
+      "value": "Present",
+      "quote": "Tanda tangan dokter",
+      "page": "summary",
+      "readable": true
+    }
+  },
+  "doubts": {
+    "total_billed": "This is hard to read on the receipt. Compare it with the other pages."
+  },
+  "lines": [
+    {
+      "label": "Konsultasi dokter umum",
+      "amount": 200000
+    },
+    {
+      "label": "Darah lengkap",
+      "amount": 140000
+    },
+    {
+      "label": "Obat",
+      "amount": 125000
+    }
+  ],
+  "model": "practice answers",
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0
+}

@@ -19,6 +19,6 @@ export const moment = (isoTime: string) =>
 export function fieldValue({ kind, value }: Field): string {
   if (value === null) return "Could not be read";
   if (kind === "date") return day(value);
-  if (kind === "money") return rupiah(Number(value));
+  if (kind === "money" && /^\d+$/.test(value)) return rupiah(Number(value));
   return value;
 }

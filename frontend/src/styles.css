@@ -463,7 +463,7 @@ textarea {
   align-items: center;
   justify-content: space-between;
   gap: 8px 16px;
-  padding: 14px 32px;
+  padding: 9px 32px;
   background: rgb(245 247 251 / 0.75);
   backdrop-filter: saturate(1.6) blur(12px);
   border-bottom: 1px solid rgb(226 232 240 / 0.7);
@@ -472,11 +472,17 @@ textarea {
 .crumbs {
   display: flex;
   align-items: center;
+  min-width: 0;
   gap: 6px;
   color: var(--muted);
 }
 
-.crumbs strong {
+.picker {
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  font-weight: 600;
   color: var(--ink);
 }
 
@@ -1245,12 +1251,66 @@ h1 {
   background: #a78bfa;
 }
 
+.read-by {
+  margin: -10px 0 6px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.bill {
+  margin-top: 10px;
+  padding-top: 2px;
+  border-top: 1px solid var(--line-2);
+}
+
+.bill summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 32px;
+  color: var(--brand);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.bill summary::-webkit-details-marker {
+  display: none;
+}
+
+.bill[open] .turn {
+  transform: rotate(-90deg);
+}
+
+.bill ul {
+  display: grid;
+  gap: 8px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bill li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 12px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.bill small {
+  justify-self: start;
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+
 .engine-note {
   display: flex;
   align-items: center;
   gap: 6px;
-  margin-top: 14px;
-  padding-top: 12px;
+  margin-top: 2px;
+  padding-top: 8px;
   border-top: 1px solid var(--line-2);
   color: var(--muted);
   font-size: 12px;

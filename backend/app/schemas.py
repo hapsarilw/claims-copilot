@@ -49,6 +49,13 @@ class AmountOut(BaseModel):
     payable: int
 
 
+class ItemOut(BaseModel):
+    label: str
+    amount: int
+    covered: int
+    result: Literal["pass", "fail", "unclear"]
+
+
 class DocumentOut(BaseModel):
     page: Page
     title: str
@@ -72,12 +79,23 @@ class ClaimOut(BaseModel):
     plan: str
     provider: str
     city: str
+    read_by: str
     documents: list[DocumentOut]
     fields: list[FieldOut]
     open_doubts: list[str]
     checks: list[CheckOut]
     amount: AmountOut
+    items: list[ItemOut]
     decision: DecisionOut | None
+
+
+class ClaimRow(BaseModel):
+    """One claim in the list."""
+
+    id: str
+    member: str
+    lane: Literal["Ready", "Check", "Refer"]
+    status: Status
 
 
 class FieldUpdate(BaseModel):

@@ -1,0 +1,109 @@
+{
+  "fields": {
+    "member_name": {
+      "value": "Rizky Setiawan",
+      "quote": "Nama pasien: Rizky Setiawan",
+      "page": "summary",
+      "readable": true
+    },
+    "visit_date": {
+      "value": "2026-10-23",
+      "quote": "Tanggal: 23 Okt 2026",
+      "page": "receipt",
+      "readable": true
+    },
+    "diagnosis": {
+      "value": "Gastritis",
+      "quote": "Diagnosis: Gastritis",
+      "page": "summary",
+      "readable": true
+    },
+    "total_billed": {
+      "value": "670000",
+      "quote": "Total: Rp 670.000",
+      "page": "receipt",
+      "readable": true
+    },
+    "policy_number": {
+      "value": "CG-8411-7290",
+      "quote": "No. polis: CG-8411-7290",
+      "page": "invoice",
+      "readable": true
+    },
+    "provider": {
+      "value": "Klinik Sehat Bersama",
+      "quote": "Klinik Sehat Bersama",
+      "page": "receipt",
+      "readable": true
+    },
+    "receipt_number": {
+      "value": "SB-491983",
+      "quote": "Kwitansi: SB-491983",
+      "page": "receipt",
+      "readable": true
+    },
+    "invoice_number": {
+      "value": "INV-18487",
+      "quote": "No. faktur: INV-18487",
+      "page": "invoice",
+      "readable": true
+    },
+    "billed_items": {
+      "value": "Konsultasi dokter spesialis, Darah lengkap, Obat",
+      "quote": "Konsultasi dokter spesialis, Darah lengkap, Obat",
+      "page": "invoice",
+      "readable": true
+    },
+    "diagnosis_code": {
+      "value": "K29.7",
+      "quote": "Kode ICD-10: K29.7",
+      "page": "summary",
+      "readable": true
+    },
+    "tests_and_treatment": {
+      "value": "Darah lengkap",
+      "quote": "Pemeriksaan: Darah lengkap",
+      "page": "summary",
+      "readable": true
+    },
+    "medicines": {
+      "value": "Omeprazol, Antasida",
+      "quote": "Terapi: Omeprazol, Antasida",
+      "page": "summary",
+      "readable": true
+    },
+    "doctor": {
+      "value": "dr. Intan Permata",
+      "quote": "Dokter: dr. Intan Permata",
+      "page": "summary",
+      "readable": true
+    },
+    "doctor_signature": {
+      "value": "Present",
+      "quote": "Tanda tangan dokter",
+      "page": "summary",
+      "readable": true
+    }
+  },
+  "doubts": {
+    "total_billed": "The total is Rp 670,000, but the invoice items add up to Rp 570,000."
+  },
+  "lines": [
+    {
+      "label": "Konsultasi dokter spesialis",
+      "amount": 365000
+    },
+    {
+      "label": "Darah lengkap",
+      "amount": 145000
+    },
+    {
+      "label": "Obat",
+      "amount": 60000
+    }
+  ],
+  "model": "practice answers",
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0
+}

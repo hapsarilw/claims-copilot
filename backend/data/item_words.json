@@ -1,0 +1,12 @@
+{
+  "note": "A stand-in until week 4, when AI matches each billed item to a clause. An item with none of these words is left for a person.",
+  "words": {
+    "consultation": ["konsultasi"],
+    "laboratory": ["laboratorium", "darah lengkap", "ns1 dengue", "widal", "urinalisis", "gula darah", "kolesterol", "hba1c"],
+    "imaging": ["rontgen", "usg"],
+    "vitamin": ["vitamin", "multivitamin"],
+    "cosmetic": ["krim pencerah", "facial"],
+    "admin": ["administrasi", "kartu berobat"],
+    "medicine": ["obat"]
+  }
+}

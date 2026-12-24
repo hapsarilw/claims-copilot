@@ -1,0 +1,117 @@
+{
+  "fields": {
+    "member_name": {
+      "value": "Yusuf Hidayat",
+      "quote": "Nama pasien: Yusuf Hidayat",
+      "page": "summary",
+      "readable": true
+    },
+    "visit_date": {
+      "value": "2026-11-22",
+      "quote": "Tanggal: 22 Nov 2026",
+      "page": "receipt",
+      "readable": true
+    },
+    "diagnosis": {
+      "value": "Demam dengue",
+      "quote": "Diagnosis: Demam dengue",
+      "page": "summary",
+      "readable": true
+    },
+    "total_billed": {
+      "value": "1660000",
+      "quote": "Total: Rp 1.660.000",
+      "page": "receipt",
+      "readable": true
+    },
+    "policy_number": {
+      "value": "CB-4855-6804",
+      "quote": "No. polis: CB-4855-6804",
+      "page": "invoice",
+      "readable": true
+    },
+    "provider": {
+      "value": "Klinik Cempaka",
+      "quote": "Klinik Cempaka",
+      "page": "receipt",
+      "readable": true
+    },
+    "receipt_number": {
+      "value": "C-516299",
+      "quote": "Kwitansi: C-516299",
+      "page": "receipt",
+      "readable": true
+    },
+    "invoice_number": {
+      "value": "INV-51775",
+      "quote": "No. faktur: INV-?????",
+      "page": "invoice",
+      "readable": false
+    },
+    "billed_items": {
+      "value": "Konsultasi dokter spesialis, NS1 dengue, Darah lengkap, Perawatan facial, Obat",
+      "quote": "Konsultasi dokter spesialis, NS1 dengue, Darah lengkap, Perawatan facial, Obat",
+      "page": "invoice",
+      "readable": true
+    },
+    "diagnosis_code": {
+      "value": "A90",
+      "quote": "Kode ICD-10: A90",
+      "page": "summary",
+      "readable": true
+    },
+    "tests_and_treatment": {
+      "value": "NS1 dengue, Darah lengkap",
+      "quote": "Pemeriksaan: NS1 dengue, Darah lengkap",
+      "page": "summary",
+      "readable": true
+    },
+    "medicines": {
+      "value": "Parasetamol, Oralit",
+      "quote": "Terapi: Parasetamol, Oralit",
+      "page": "summary",
+      "readable": true
+    },
+    "doctor": {
+      "value": "dr. Taufik Hidayat",
+      "quote": "Dokter: dr. Taufik Hidayat",
+      "page": "summary",
+      "readable": true
+    },
+    "doctor_signature": {
+      "value": "Present",
+      "quote": "Tanda tangan dokter",
+      "page": "summary",
+      "readable": true
+    }
+  },
+  "doubts": {
+    "invoice_number": "This is hard to read on the invoice. Compare it with the other pages."
+  },
+  "lines": [
+    {
+      "label": "Konsultasi dokter spesialis",
+      "amount": 380000
+    },
+    {
+      "label": "NS1 dengue",
+      "amount": 320000
+    },
+    {
+      "label": "Darah lengkap",
+      "amount": 180000
+    },
+    {
+      "label": "Perawatan facial",
+      "amount": 330000
+    },
+    {
+      "label": "Obat",
+      "amount": 450000
+    }
+  ],
+  "model": "practice answers",
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0
+}

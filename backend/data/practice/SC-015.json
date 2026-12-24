@@ -1,0 +1,115 @@
+{
+  "fields": {
+    "member_name": {
+      "value": "Sari Lestari",
+      "quote": "Nama pasien: Sari Lestari",
+      "page": "summary",
+      "readable": true
+    },
+    "visit_date": {
+      "value": "2026-11-14",
+      "quote": "Tanggal: 14 Nov 2026",
+      "page": "receipt",
+      "readable": true
+    },
+    "diagnosis": {
+      "value": "Demam tifoid",
+      "quote": "Diagnosis: Demam tifoid",
+      "page": "summary",
+      "readable": true
+    },
+    "total_billed": {
+      "value": "1085000",
+      "quote": "Total: Rp 1.085.000",
+      "page": "receipt",
+      "readable": true
+    },
+    "policy_number": {
+      "value": "CB-2066-5829",
+      "quote": "No. polis: CB-2066-5829",
+      "page": "invoice",
+      "readable": true
+    },
+    "provider": {
+      "value": "Klinik Cempaka",
+      "quote": "Klinik Cempaka",
+      "page": "receipt",
+      "readable": true
+    },
+    "receipt_number": {
+      "value": "C-554400",
+      "quote": "Kwitansi: C-554400",
+      "page": "receipt",
+      "readable": true
+    },
+    "invoice_number": {
+      "value": "INV-67120",
+      "quote": "No. faktur: INV-67120",
+      "page": "invoice",
+      "readable": true
+    },
+    "billed_items": {
+      "value": "Konsultasi dokter umum, Widal, Darah lengkap, Multivitamin, Obat",
+      "quote": "Konsultasi dokter umum, Widal, Darah lengkap, Multivitamin, Obat",
+      "page": "invoice",
+      "readable": true
+    },
+    "diagnosis_code": {
+      "value": "A01.0",
+      "quote": "Kode ICD-10: A01.0",
+      "page": "summary",
+      "readable": true
+    },
+    "tests_and_treatment": {
+      "value": "Widal, Darah lengkap",
+      "quote": "Pemeriksaan: Widal, Darah lengkap",
+      "page": "summary",
+      "readable": true
+    },
+    "medicines": {
+      "value": "Sefiksim, Parasetamol",
+      "quote": "Terapi: Sefiksim, Parasetamol",
+      "page": "summary",
+      "readable": true
+    },
+    "doctor": {
+      "value": "dr. Sinta Maharani",
+      "quote": "Dokter: dr. Sinta Maharani",
+      "page": "summary",
+      "readable": true
+    },
+    "doctor_signature": {
+      "value": "Present",
+      "quote": "Tanda tangan dokter",
+      "page": "summary",
+      "readable": true
+    }
+  },
+  "doubts": {},
+  "lines": [
+    {
+      "label": "Konsultasi dokter umum",
+      "amount": 285000
+    },
+    {
+      "label": "Widal",
+      "amount": 95000
+    },
+    {
+      "label": "Darah lengkap",
+      "amount": 155000
+    },
+    {
+      "label": "Multivitamin",
+      "amount": 190000
+    },
+    {
+      "label": "Obat",
+      "amount": 360000
+    }
+  ],
+  "model": "practice answers",
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0
+}

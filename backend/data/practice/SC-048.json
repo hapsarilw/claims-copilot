@@ -1,0 +1,111 @@
+{
+  "fields": {
+    "member_name": {
+      "value": "Dewi Wibowo",
+      "quote": "Nama pasien: Dewi Wibowo",
+      "page": "summary",
+      "readable": true
+    },
+    "visit_date": {
+      "value": "2026-10-12",
+      "quote": "Tanggal: 12 Okt 2026",
+      "page": "receipt",
+      "readable": true
+    },
+    "diagnosis": {
+      "value": "Pneumonia",
+      "quote": "Diagnosis: Pneumonia",
+      "page": "summary",
+      "readable": true
+    },
+    "total_billed": {
+      "value": "540000",
+      "quote": "Total: Rp 540.000",
+      "page": "receipt",
+      "readable": true
+    },
+    "policy_number": {
+      "value": "CB-9855-2832",
+      "quote": "No. polis: CB-9855-2832",
+      "page": "invoice",
+      "readable": true
+    },
+    "provider": {
+      "value": "Klinik Melati",
+      "quote": "Klinik Melati",
+      "page": "receipt",
+      "readable": true
+    },
+    "receipt_number": {
+      "value": "M-623203",
+      "quote": "Kwitansi: M-623203",
+      "page": "receipt",
+      "readable": true
+    },
+    "invoice_number": {
+      "value": "INV-27435",
+      "quote": "No. faktur: INV-27435",
+      "page": "invoice",
+      "readable": true
+    },
+    "billed_items": {
+      "value": "Konsultasi dokter umum, Rontgen dada, Biaya administrasi, Obat",
+      "quote": "Konsultasi dokter umum, Rontgen dada, Biaya administrasi, Obat",
+      "page": "invoice",
+      "readable": true
+    },
+    "diagnosis_code": {
+      "value": "J18.9",
+      "quote": "Kode ICD-10: J18.9",
+      "page": "summary",
+      "readable": true
+    },
+    "tests_and_treatment": {
+      "value": "Rontgen dada",
+      "quote": "Pemeriksaan: Rontgen dada",
+      "page": "summary",
+      "readable": true
+    },
+    "medicines": {
+      "value": "Amoksisilin, Parasetamol",
+      "quote": "Terapi: Amoksisilin, Parasetamol",
+      "page": "summary",
+      "readable": true
+    },
+    "doctor": {
+      "value": "dr. Intan Permata",
+      "quote": "Dokter: dr. Intan Permata",
+      "page": "summary",
+      "readable": true
+    },
+    "doctor_signature": {
+      "value": "Present",
+      "quote": "Tanda tangan dokter",
+      "page": "summary",
+      "readable": true
+    }
+  },
+  "doubts": {},
+  "lines": [
+    {
+      "label": "Konsultasi dokter umum",
+      "amount": 200000
+    },
+    {
+      "label": "Rontgen dada",
+      "amount": 230000
+    },
+    {
+      "label": "Biaya administrasi",
+      "amount": 35000
+    },
+    {
+      "label": "Obat",
+      "amount": 75000
+    }
+  ],
+  "model": "practice answers",
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0
+}

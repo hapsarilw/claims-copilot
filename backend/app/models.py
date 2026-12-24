@@ -17,8 +17,10 @@ class Claim(SQLModel, table=True):
     lane: str
     lane_reason: str
     plan: str
-    provider: str
     city: str
+    read_by: str  # where the 14 fields came from, in words for the screen
+    record: str  # JSON: what the insurer already knows, such as the policy dates
+    lines: str  # JSON: the billed items, and what the policy covers of each
     # Money is whole rupiah. Never use float for money.
     billed: int
     not_covered: int

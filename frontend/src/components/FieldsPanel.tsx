@@ -5,12 +5,13 @@ import { Icon } from "./Icon";
 
 type Props = {
   fields: Field[];
+  readBy: string;
   canEdit: boolean;
   onConfirm: (name: string, value: string) => void;
   onPage: (page: Page) => void;
 };
 
-export function FieldsPanel({ fields, canEdit, onConfirm, onPage }: Props) {
+export function FieldsPanel({ fields, readBy, canEdit, onConfirm, onPage }: Props) {
   const [showAll, setShowAll] = useState(false);
   // A field in doubt is always visible, even when the list is short.
   const shown = fields.filter((field) => showAll || field.critical || field.is_open_doubt);
@@ -26,6 +27,8 @@ export function FieldsPanel({ fields, canEdit, onConfirm, onPage }: Props) {
           {shown.length}/{fields.length}
         </span>
       </div>
+
+      <p className="read-by">{readBy}</p>
 
       <dl className="fields">
         {shown.map((field, index) => (

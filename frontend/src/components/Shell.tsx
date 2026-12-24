@@ -7,7 +7,7 @@ const NAV: { label: string; icon: IconName; current?: boolean; soon?: string }[]
   { label: "Test page", icon: "flask", soon: "Week 5" },
 ];
 
-export function Shell({ crumb, children }: { crumb: string; children: ReactNode }) {
+export function Shell({ picker, children }: { picker: ReactNode; children: ReactNode }) {
   return (
     <div className="shell">
       <aside className="sidebar">
@@ -47,11 +47,11 @@ export function Shell({ crumb, children }: { crumb: string; children: ReactNode 
 
       <div className="workspace">
         <header className="topbar">
-          <p className="crumbs">
+          <div className="crumbs">
             <span>Claims</span>
             <Icon name="chevron" size={14} />
-            <strong>{crumb}</strong>
-          </p>
+            {picker}
+          </div>
           <span className="pill demo">
             <Icon name="sparkle" size={14} />
             Demo data, all invented

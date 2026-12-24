@@ -1,0 +1,111 @@
+{
+  "fields": {
+    "member_name": {
+      "value": "Indah Wibowo",
+      "quote": "Nama pasien: Indah Wibowo",
+      "page": "summary",
+      "readable": true
+    },
+    "visit_date": {
+      "value": "2026-10-26",
+      "quote": "Tanggal: 26 Okt 2026",
+      "page": "receipt",
+      "readable": true
+    },
+    "diagnosis": {
+      "value": "Gastritis",
+      "quote": "Diagnosis: Gastritis",
+      "page": "summary",
+      "readable": true
+    },
+    "total_billed": {
+      "value": "1075000",
+      "quote": "Total: Rp 1.075.000",
+      "page": "receipt",
+      "readable": true
+    },
+    "policy_number": {
+      "value": "CG-4255-6636",
+      "quote": "No. polis: CG-4255-6636",
+      "page": "invoice",
+      "readable": true
+    },
+    "provider": {
+      "value": "Klinik Teratai",
+      "quote": "Klinik Teratai",
+      "page": "receipt",
+      "readable": true
+    },
+    "receipt_number": {
+      "value": "T-033624",
+      "quote": "Kwitansi: T-033624",
+      "page": "receipt",
+      "readable": true
+    },
+    "invoice_number": {
+      "value": "INV-64003",
+      "quote": "No. faktur: INV-64003",
+      "page": "invoice",
+      "readable": true
+    },
+    "billed_items": {
+      "value": "Konsultasi dokter umum, Darah lengkap, USG abdomen, Obat",
+      "quote": "Konsultasi dokter umum, Darah lengkap, USG abdomen, Obat",
+      "page": "invoice",
+      "readable": true
+    },
+    "diagnosis_code": {
+      "value": "K29.7",
+      "quote": "Kode ICD-10: K29.7",
+      "page": "summary",
+      "readable": true
+    },
+    "tests_and_treatment": {
+      "value": "Darah lengkap, USG abdomen",
+      "quote": "Pemeriksaan: Darah lengkap, USG abdomen",
+      "page": "summary",
+      "readable": true
+    },
+    "medicines": {
+      "value": "Omeprazol, Antasida",
+      "quote": "Terapi: Omeprazol, Antasida",
+      "page": "summary",
+      "readable": true
+    },
+    "doctor": {
+      "value": "dr. Melinda Sari",
+      "quote": "Dokter: dr. Melinda Sari",
+      "page": "summary",
+      "readable": true
+    },
+    "doctor_signature": {
+      "value": "Present",
+      "quote": "Tanda tangan dokter",
+      "page": "summary",
+      "readable": true
+    }
+  },
+  "doubts": {},
+  "lines": [
+    {
+      "label": "Konsultasi dokter umum",
+      "amount": 235000
+    },
+    {
+      "label": "Darah lengkap",
+      "amount": 155000
+    },
+    {
+      "label": "USG abdomen",
+      "amount": 435000
+    },
+    {
+      "label": "Obat",
+      "amount": 250000
+    }
+  ],
+  "model": "practice answers",
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0
+}

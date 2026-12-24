@@ -3,6 +3,7 @@ import type { Page } from "./api/client";
 import { AmountPanel } from "./components/AmountPanel";
 import { AuditPanel } from "./components/AuditPanel";
 import { ChecksPanel } from "./components/ChecksPanel";
+import { ClaimPicker } from "./components/ClaimPicker";
 import { ClaimHeader } from "./components/ClaimHeader";
 import { DecisionPanel } from "./components/DecisionPanel";
 import { DocumentPanel } from "./components/DocumentPanel";
@@ -11,13 +12,14 @@ import { Icon } from "./components/Icon";
 import { Shell } from "./components/Shell";
 import { useClaim } from "./useClaim";
 
-export function ReviewPage({ claimId }: { claimId: string }) {
+export function ReviewPage({ claimId, onOpen }: { claimId: string; onOpen: (id: string) => void }) {
   const { claim, audit, error, busy, confirm, decide, dismiss } = useClaim(claimId);
   const [page, setPage] = useState<Page>("receipt");
+  const picker = <ClaimPicker claimId={claimId} changed={claim && `${claim.status} ${claim.lane}`} onOpen={onOpen} />;
 
   if (!claim) {
     return (
-      <Shell crumb={claimId}>
+      <Shell picker={picker}>
         <main className="content">
           {error ? (
             <div className="banner refused rise" role="alert">
@@ -40,7 +42,7 @@ export function ReviewPage({ claimId }: { claimId: string }) {
   }
 
   return (
-    <Shell crumb={claim.id}>
+    <Shell picker={picker}>
       <main className="content">
         <ClaimHeader claim={claim} />
 
@@ -58,11 +60,11 @@ export function ReviewPage({ claimId }: { claimId: string }) {
         <div className="board">
           <DocumentPanel documents={claim.documents} page={page} onPage={setPage} />
           <div className="stack">
-            <FieldsPanel fields={claim.fields} canEdit={claim.status === "open" && !busy} onConfirm={confirm} onPage={setPage} />
+            <FieldsPanel fields={claim.fields} readBy={claim.read_by} canEdit={claim.status === "open" && !busy} onConfirm={confirm} onPage={setPage} />
             <ChecksPanel checks={claim.checks} />
           </div>
           <div className="stack">
-            <AmountPanel amount={claim.amount} />
+            <AmountPanel amount={claim.amount} items={claim.items} />
             <DecisionPanel claim={claim} busy={busy} onDecide={decide} />
           </div>
         </div>
