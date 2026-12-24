@@ -93,6 +93,8 @@ def score_field(key: dict, name: str, reading: Reading | None) -> FieldScore:
     answers = accepted(key, name)
     said_unreadable = not read.readable or read.value is None
     doubt = said_unreadable or name in reading.doubts
+    # A receipt total that does not match its items deserves a doubt, even when it was read well.
+    needs_doubt = not answers or (name == "total_billed" and key["kind"] == "totals_mismatch")
     if answers:
         right = read.value is not None and any(matches(name, answer, read.value) for answer in answers)
     else:
@@ -100,7 +102,7 @@ def score_field(key: dict, name: str, reading: Reading | None) -> FieldScore:
     return FieldScore(
         **base,
         outcome="right" if right else "flagged" if doubt else "silent",
-        extra_doubt=right and doubt and bool(answers),
+        extra_doubt=right and doubt and not needs_doubt,
         got=read.value if read.readable else f"unreadable, best guess {read.value}" if read.value else "unreadable",
         quote=read.quote,
     )

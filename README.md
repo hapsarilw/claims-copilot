@@ -2,7 +2,7 @@
 
 A review screen for health insurance claims. The copilot prepares the claim, and a person makes every decision.
 
-This is week 3 of 5. The screen, the service and the safety rules work for one sample claim, and a rules engine works out the amount and the lane from 12 policy clauses. The script that will score the AI is ready, but there is no AI yet. The insurer, the people and the documents are all invented.
+This is week 3 of 5. The screen, the service and the safety rules work for one sample claim, and a rules engine works out the amount and the lane from 12 policy clauses. The AI reader and the script that scores it are built, but the reader has not run on a real model yet, and the screen does not use it. The insurer, the people and the documents are all invented.
 
 **Week 1 finish line:** the server refuses an approval while the visit date is in doubt.
 
@@ -102,6 +102,30 @@ cd backend
 
 The pictures go to `documents/SC-001/` and onwards. They are not in git, because the second command draws them again in a few seconds. Playwright uses the Chrome on your computer; without Chrome, run `.venv/bin/python -m playwright install chromium` first.
 
+## Read the claims with AI
+
+Everything here can be tested for free. Only the last two commands cost money, so buy API credits when you get to them.
+
+```bash
+cd backend
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m tools.read data/readings/first-prompt --dry-run   # free: shows the plan
+.venv/bin/python -m tools.read data/readings/first-prompt             # one claim, to see the real cost
+.venv/bin/python -m tools.read data/readings/first-prompt --all       # the rest of the 20 tuning claims
+```
+
+The reader needs the document pictures (`tools.make_documents`, above) and a Claude API key in `backend/.env`:
+
+```
+ANTHROPIC_API_KEY=...
+```
+
+Git ignores that file. Never put a key anywhere else in this project.
+
+Claude Haiku 5.5 reads each claim twice, with the pages in a different order. A field gets a doubt when the two readings differ, when one of them could not read it, when the value is not a real date or amount, when it came from the wrong page, or when the total does not match the items. The model is never asked how sure it is.
+
+A claim that was already read is skipped, and the run stops at `--budget`, $0.50 unless you change it. Use a new folder for each prompt or model, so every score belongs to one setup.
+
 ## Score the AI reader
 
 The scoring script came before the first prompt, so every prompt gets a score. A run is a folder with one reading for each claim, such as `data/readings/first-prompt/SC-001.json`. Score it from `backend`:
@@ -144,10 +168,12 @@ Read the files in this order:
 | `backend/app/rules.py` | The rules engine: the amount, the policy checks and the lane |
 | `backend/app/main.py` | The four endpoints |
 | `backend/app/models.py` | The database tables, and the lock on audit rows |
+| `backend/app/reader.py` | Reads the documents with AI. Every AI call is in this file |
 | `backend/app/scoring.py` | Scores what the AI read against the answer keys |
 | `backend/tests/test_review.py` | What must always be true |
 | `backend/tests/test_rules.py` | The rules engine against the 50 answer keys |
 | `backend/tests/test_scoring.py` | The scorer, tested before it judges any AI |
+| `backend/tests/test_reader.py` | The AI reader against a pretend server, with no key and no cost |
 | `frontend/src/useClaim.ts` | Loads the claim and sends the assessor's actions |
 
 ## If you know TypeScript
@@ -182,6 +208,6 @@ Do these before week 3, so you can explain every part in an interview:
 ## Not built yet
 
 - Uploading documents. The sample documents are made by a script for now.
-- Reading documents with AI (week 3).
+- Running the AI reader on a real model, and showing its readings on the screen (week 3).
 - Policy checks with AI, and choosing the lane (week 4).
 - Login. The server always uses the name Bima Prakoso.

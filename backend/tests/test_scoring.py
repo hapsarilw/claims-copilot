@@ -82,6 +82,12 @@ def test_a_needless_doubt_is_counted():
     assert (score.outcome, score.extra_doubt) == ("right", True)
 
 
+def test_a_doubt_about_totals_that_do_not_add_up_is_not_extra():
+    key = next(key for key in KEYS if key["kind"] == "totals_mismatch")
+    score = one(key, "total_billed", perfect(key, doubts={"total_billed": "The items add up to less."}))
+    assert (score.outcome, score.extra_doubt) == ("right", False)
+
+
 def test_missing_readings_cannot_pass():
     readings = {key["id"]: perfect(key) for key in TUNE[1:]}
     report = score_run(TUNE, readings)
