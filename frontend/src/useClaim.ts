@@ -41,5 +41,6 @@ export function useClaim(claimId: string) {
     confirm: (name: string, value: string) => run(() => confirmField(claimId, name, value)),
     decide: (decision: Decision) => run(() => sendDecision(claimId, decision)),
     dismiss: () => setError(undefined),
+    reload: () => run(() => getClaim(claimId)),
   };
 }
