@@ -6,6 +6,9 @@ __pycache__/
 # The demo database is created again when the server starts
 claims.db
 
+# The 150 sample documents, 16 MB. `python -m tools.make_documents` draws them again
+backend/documents/SC-*/
+
 # Node
 node_modules/
 dist/

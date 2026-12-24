@@ -1,0 +1,84 @@
+{
+  "id": "SC-035",
+  "split": "tune",
+  "kind": "medical_question",
+  "documents": {
+    "layout": "c",
+    "clinic": "Klinik Teratai",
+    "city": "Semarang",
+    "diagnosis_id": "Gastritis",
+    "medicines": [
+      "Omeprazol",
+      "Antasida"
+    ]
+  },
+  "facts": {
+    "plan": "Care Gold",
+    "policy_start": "2026-01-01",
+    "policy_end": "2026-12-31",
+    "visit_date": "2026-10-26",
+    "diagnosis_code": "K29.7",
+    "invoice_number": "INV-64003",
+    "items": [
+      {
+        "label": "Konsultasi dokter umum",
+        "category": "consultation",
+        "amount": 235000
+      },
+      {
+        "label": "Darah lengkap",
+        "category": "laboratory",
+        "amount": 155000
+      },
+      {
+        "label": "USG abdomen",
+        "category": "imaging",
+        "amount": 435000
+      },
+      {
+        "label": "Obat",
+        "category": "medicine",
+        "amount": 250000
+      }
+    ],
+    "receipt_total": 1075000,
+    "tests": [
+      "Darah lengkap",
+      "USG abdomen"
+    ],
+    "unreadable": [],
+    "earlier_invoices": [],
+    "earlier_tests": []
+  },
+  "fields": {
+    "member_name": "Indah Wibowo",
+    "visit_date": "2026-10-26",
+    "diagnosis": "Gastritis",
+    "total_billed": "1075000",
+    "policy_number": "CG-4255-6636",
+    "provider": "Klinik Teratai",
+    "receipt_number": "T-033624",
+    "invoice_number": "INV-64003",
+    "billed_items": "Konsultasi dokter umum, Darah lengkap, USG abdomen, Obat",
+    "diagnosis_code": "K29.7",
+    "tests_and_treatment": "Darah lengkap, USG abdomen",
+    "medicines": "Omeprazol, Antasida",
+    "doctor": "dr. Melinda Sari",
+    "doctor_signature": "Present"
+  },
+  "expected": {
+    "amount": {
+      "billed": 1075000,
+      "not_covered": 0,
+      "unclear": 0,
+      "copay_percent": 0,
+      "copay": 0,
+      "over_limit": 0,
+      "payable": 1075000
+    },
+    "lane": "Refer",
+    "flagged_clauses": {
+      "9.1": "unclear"
+    }
+  }
+}

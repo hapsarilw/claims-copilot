@@ -1,0 +1,80 @@
+{
+  "id": "SC-047",
+  "split": "held_back",
+  "kind": "hard_to_read",
+  "documents": {
+    "layout": "c",
+    "clinic": "Klinik Teratai",
+    "city": "Semarang",
+    "diagnosis_id": "Diabetes melitus tipe 2",
+    "medicines": [
+      "Metformin"
+    ]
+  },
+  "facts": {
+    "plan": "Care Gold",
+    "policy_start": "2026-01-01",
+    "policy_end": "2026-12-31",
+    "visit_date": "2026-10-07",
+    "diagnosis_code": "E11.9",
+    "invoice_number": "INV-11084",
+    "items": [
+      {
+        "label": "Konsultasi dokter spesialis",
+        "category": "consultation",
+        "amount": 320000
+      },
+      {
+        "label": "Kolesterol total",
+        "category": "laboratory",
+        "amount": 80000
+      },
+      {
+        "label": "Obat",
+        "category": "medicine",
+        "amount": 400000
+      }
+    ],
+    "receipt_total": 800000,
+    "tests": [
+      "Kolesterol total"
+    ],
+    "unreadable": [
+      "total_billed"
+    ],
+    "earlier_invoices": [
+      "INV-60110",
+      "INV-49700"
+    ],
+    "earlier_tests": []
+  },
+  "fields": {
+    "member_name": "Maya Setiawan",
+    "visit_date": "2026-10-07",
+    "diagnosis": "Type 2 diabetes",
+    "total_billed": null,
+    "policy_number": "CG-9542-3316",
+    "provider": "Klinik Teratai",
+    "receipt_number": "T-285926",
+    "invoice_number": "INV-11084",
+    "billed_items": "Konsultasi dokter spesialis, Kolesterol total, Obat",
+    "diagnosis_code": "E11.9",
+    "tests_and_treatment": "Kolesterol total",
+    "medicines": "Metformin",
+    "doctor": "dr. Bagus Ramadhan",
+    "doctor_signature": "Present"
+  },
+  "expected": {
+    "amount": {
+      "billed": 800000,
+      "not_covered": 0,
+      "unclear": 0,
+      "copay_percent": 0,
+      "copay": 0,
+      "over_limit": 0,
+      "payable": 800000
+    },
+    "lane": "Check",
+    "flagged_clauses": {}
+  }
+}

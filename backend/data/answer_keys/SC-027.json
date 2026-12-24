@@ -1,0 +1,86 @@
+{
+  "id": "SC-027",
+  "split": "held_back",
+  "kind": "medical_question",
+  "documents": {
+    "layout": "a",
+    "clinic": "Klinik Cempaka",
+    "city": "Yogyakarta",
+    "diagnosis_id": "Pneumonia",
+    "medicines": [
+      "Amoksisilin",
+      "Parasetamol"
+    ]
+  },
+  "facts": {
+    "plan": "Care Bronze",
+    "policy_start": "2026-01-01",
+    "policy_end": "2026-12-31",
+    "visit_date": "2026-11-01",
+    "diagnosis_code": "J18.9",
+    "invoice_number": "INV-99830",
+    "items": [
+      {
+        "label": "Konsultasi dokter umum",
+        "category": "consultation",
+        "amount": 255000
+      },
+      {
+        "label": "Darah lengkap",
+        "category": "laboratory",
+        "amount": 140000
+      },
+      {
+        "label": "Obat",
+        "category": "medicine",
+        "amount": 375000
+      }
+    ],
+    "receipt_total": 770000,
+    "tests": [
+      "Darah lengkap"
+    ],
+    "unreadable": [],
+    "earlier_invoices": [
+      "INV-96055",
+      "INV-26555"
+    ],
+    "earlier_tests": [
+      {
+        "name": "Darah lengkap",
+        "on": "2026-10-18"
+      }
+    ]
+  },
+  "fields": {
+    "member_name": "Citra Pratama",
+    "visit_date": "2026-11-01",
+    "diagnosis": "Pneumonia",
+    "total_billed": "770000",
+    "policy_number": "CB-7448-4910",
+    "provider": "Klinik Cempaka",
+    "receipt_number": "C-529343",
+    "invoice_number": "INV-99830",
+    "billed_items": "Konsultasi dokter umum, Darah lengkap, Obat",
+    "diagnosis_code": "J18.9",
+    "tests_and_treatment": "Darah lengkap",
+    "medicines": "Amoksisilin, Parasetamol",
+    "doctor": "dr. Bagus Ramadhan",
+    "doctor_signature": "Present"
+  },
+  "expected": {
+    "amount": {
+      "billed": 770000,
+      "not_covered": 0,
+      "unclear": 0,
+      "copay_percent": 10,
+      "copay": 77000,
+      "over_limit": 0,
+      "payable": 693000
+    },
+    "lane": "Refer",
+    "flagged_clauses": {
+      "9.1": "unclear"
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "id": "SC-009",
+  "split": "tune",
+  "kind": "clean",
+  "documents": {
+    "layout": "a",
+    "clinic": "Klinik Cempaka",
+    "city": "Yogyakarta",
+    "diagnosis_id": "ISPA",
+    "medicines": [
+      "Parasetamol",
+      "Ambroksol"
+    ]
+  },
+  "facts": {
+    "plan": "Care Bronze",
+    "policy_start": "2026-01-01",
+    "policy_end": "2026-12-31",
+    "visit_date": "2026-11-16",
+    "diagnosis_code": "J06.9",
+    "invoice_number": "INV-56933",
+    "items": [
+      {
+        "label": "Konsultasi dokter umum",
+        "category": "consultation",
+        "amount": 155000
+      },
+      {
+        "label": "Darah lengkap",
+        "category": "laboratory",
+        "amount": 180000
+      },
+      {
+        "label": "Obat",
+        "category": "medicine",
+        "amount": 270000
+      }
+    ],
+    "receipt_total": 605000,
+    "tests": [
+      "Darah lengkap"
+    ],
+    "unreadable": [],
+    "earlier_invoices": [],
+    "earlier_tests": []
+  },
+  "fields": {
+    "member_name": "Budi Utami",
+    "visit_date": "2026-11-16",
+    "diagnosis": "Acute upper respiratory infection",
+    "total_billed": "605000",
+    "policy_number": "CB-3201-4724",
+    "provider": "Klinik Cempaka",
+    "receipt_number": "C-149504",
+    "invoice_number": "INV-56933",
+    "billed_items": "Konsultasi dokter umum, Darah lengkap, Obat",
+    "diagnosis_code": "J06.9",
+    "tests_and_treatment": "Darah lengkap",
+    "medicines": "Parasetamol, Ambroksol",
+    "doctor": "dr. Intan Permata",
+    "doctor_signature": "Present"
+  },
+  "expected": {
+    "amount": {
+      "billed": 605000,
+      "not_covered": 0,
+      "unclear": 0,
+      "copay_percent": 10,
+      "copay": 60500,
+      "over_limit": 0,
+      "payable": 544500
+    },
+    "lane": "Ready",
+    "flagged_clauses": {}
+  }
+}

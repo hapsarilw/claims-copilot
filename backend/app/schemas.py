@@ -42,8 +42,10 @@ class CheckOut(BaseModel):
 class AmountOut(BaseModel):
     billed: int
     not_covered: int
+    unclear: int
     copay_percent: int
     copay: int
+    over_limit: int
     payable: int
 
 

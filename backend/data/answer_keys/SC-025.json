@@ -1,0 +1,84 @@
+{
+  "id": "SC-025",
+  "split": "held_back",
+  "kind": "clean",
+  "documents": {
+    "layout": "b",
+    "clinic": "Klinik Kenanga Medika",
+    "city": "Bandung",
+    "diagnosis_id": "Infeksi saluran kemih",
+    "medicines": [
+      "Siprofloksasin"
+    ]
+  },
+  "facts": {
+    "plan": "Care Silver",
+    "policy_start": "2026-01-01",
+    "policy_end": "2026-12-31",
+    "visit_date": "2026-12-10",
+    "diagnosis_code": "N39.0",
+    "invoice_number": "INV-97637",
+    "items": [
+      {
+        "label": "Konsultasi dokter spesialis",
+        "category": "consultation",
+        "amount": 335000
+      },
+      {
+        "label": "Urinalisis",
+        "category": "laboratory",
+        "amount": 100000
+      },
+      {
+        "label": "Darah lengkap",
+        "category": "laboratory",
+        "amount": 130000
+      },
+      {
+        "label": "Obat",
+        "category": "medicine",
+        "amount": 440000
+      }
+    ],
+    "receipt_total": 1005000,
+    "tests": [
+      "Urinalisis",
+      "Darah lengkap"
+    ],
+    "unreadable": [],
+    "earlier_invoices": [
+      "INV-76672",
+      "INV-88944"
+    ],
+    "earlier_tests": []
+  },
+  "fields": {
+    "member_name": "Rina Hidayat",
+    "visit_date": "2026-12-10",
+    "diagnosis": "Urinary tract infection",
+    "total_billed": "1005000",
+    "policy_number": "CS-9685-2283",
+    "provider": "Klinik Kenanga Medika",
+    "receipt_number": "KM-520620",
+    "invoice_number": "INV-97637",
+    "billed_items": "Konsultasi dokter spesialis, Urinalisis, Darah lengkap, Obat",
+    "diagnosis_code": "N39.0",
+    "tests_and_treatment": "Urinalisis, Darah lengkap",
+    "medicines": "Siprofloksasin",
+    "doctor": "dr. Lina Kartika",
+    "doctor_signature": "Present"
+  },
+  "expected": {
+    "amount": {
+      "billed": 1005000,
+      "not_covered": 0,
+      "unclear": 0,
+      "copay_percent": 5,
+      "copay": 50250,
+      "over_limit": 0,
+      "payable": 954750
+    },
+    "lane": "Ready",
+    "flagged_clauses": {}
+  }
+}

@@ -8,24 +8,40 @@ from sqlmodel import Session, SQLModel
 
 from .db import engine as app_engine
 from .models import AuditEvent, Claim, ClaimField, PolicyCheck
+from .rules import Assessment, ClaimFacts, Item, assess
 
 CLAIM_ID = "CLM-24817"
 
+# The facts of the claim, as the AI will read them in week 3. The rules engine
+# works out the amount, the policy checks and the lane from these.
+FACTS = ClaimFacts(
+    plan="Care Silver",
+    policy_start="2026-01-01",
+    policy_end="2026-12-31",
+    visit_date="2026-12-14",
+    diagnosis_code="A90",
+    invoice_number="INV-20418",
+    items=[
+        Item(label="Konsultasi", category="consultation", amount=350_000),
+        Item(label="Laboratorium", category="laboratory", amount=480_000),
+        Item(label="Obat", category="medicine", amount=295_000),
+        Item(label="Vitamin", category="vitamin", amount=125_000),
+    ],
+    receipt_total=1_250_000,
+    tests=["NS1 dengue", "Darah lengkap"],
+    unreadable=["visit_date"],
+)
 
-def sample_claim() -> Claim:
+
+def sample_claim(result: Assessment) -> Claim:
     return Claim(
         id=CLAIM_ID,
-        lane="Check",
-        lane_reason="the receipt date is hard to read",
-        plan="Care Silver",
+        lane=result.lane,
+        lane_reason=result.lane_reason,
+        plan=FACTS.plan,
         provider="Klinik Melati",
         city="Makassar",
-        # Worked out by hand this week. The rules engine takes over in week 2.
-        billed=1_250_000,
-        not_covered=125_000,
-        copay_percent=5,
-        copay=56_250,
-        payable=1_068_750,
+        **result.amount.model_dump(),
     )
 
 
@@ -51,17 +67,9 @@ DOUBTS = {
     "visit_date": "The receipt could say 14 or 19 December. Compare it with the medical summary.",
 }
 
-# clause, result, summary, clause text
-CHECKS = [
-    ("2.1", "pass", "Policy was active on the visit date.", "Benefits are paid only for treatment received while the policy is active."),
-    ("4.3", "pass", "Bill is under the Rp 1,500,000 limit per visit.", "Outpatient benefits are limited to Rp 1,500,000 per visit."),
-    ("5.1", "pass", "Lab tests match the diagnosis.", "Laboratory tests are covered when they relate to the diagnosis."),
-    ("7.2", "fail", "Vitamins, Rp 125,000, are not covered.", "Vitamins and supplements are excluded unless prescribed for a diagnosed deficiency."),
-]
-
-
 def fill(session: Session) -> None:
-    session.add(sample_claim())
+    result = assess(FACTS)
+    session.add(sample_claim(result))
     session.flush()  # the claim must exist before rows that point to it
     for position, (name, label, kind, critical, value, quote, page) in enumerate(FIELDS):
         session.add(
@@ -79,9 +87,10 @@ def fill(session: Session) -> None:
                 doubt=DOUBTS.get(name),
             )
         )
-    for clause, result, summary, clause_text in CHECKS:
-        session.add(PolicyCheck(claim_id=CLAIM_ID, clause=clause, result=result, summary=summary, clause_text=clause_text))
-    session.add(AuditEvent(claim_id=CLAIM_ID, actor="Copilot", action="prepared", detail="14 fields and 4 policy checks loaded; 1 field in doubt"))
+    for check in result.checks:
+        session.add(PolicyCheck(claim_id=CLAIM_ID, **check.model_dump()))
+    detail = f"14 fields read, {len(result.checks)} policy checks run by the rules engine; 1 field in doubt"
+    session.add(AuditEvent(claim_id=CLAIM_ID, actor="Copilot", action="prepared", detail=detail))
     session.commit()
 
 

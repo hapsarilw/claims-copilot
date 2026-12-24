@@ -1,0 +1,81 @@
+{
+  "id": "SC-036",
+  "split": "tune",
+  "kind": "policy_inactive",
+  "documents": {
+    "layout": "a",
+    "clinic": "Klinik Melati",
+    "city": "Makassar",
+    "diagnosis_id": "Demam tifoid",
+    "medicines": [
+      "Sefiksim",
+      "Parasetamol"
+    ]
+  },
+  "facts": {
+    "plan": "Care Bronze",
+    "policy_start": "2026-11-17",
+    "policy_end": "2026-12-31",
+    "visit_date": "2026-11-04",
+    "diagnosis_code": "A01.0",
+    "invoice_number": "INV-43272",
+    "items": [
+      {
+        "label": "Konsultasi dokter umum",
+        "category": "consultation",
+        "amount": 250000
+      },
+      {
+        "label": "Darah lengkap",
+        "category": "laboratory",
+        "amount": 140000
+      },
+      {
+        "label": "Obat",
+        "category": "medicine",
+        "amount": 380000
+      }
+    ],
+    "receipt_total": 770000,
+    "tests": [
+      "Darah lengkap"
+    ],
+    "unreadable": [],
+    "earlier_invoices": [
+      "INV-34553",
+      "INV-79412"
+    ],
+    "earlier_tests": []
+  },
+  "fields": {
+    "member_name": "Ratna Saputra",
+    "visit_date": "2026-11-04",
+    "diagnosis": "Typhoid fever",
+    "total_billed": "770000",
+    "policy_number": "CB-7256-8594",
+    "provider": "Klinik Melati",
+    "receipt_number": "M-140808",
+    "invoice_number": "INV-43272",
+    "billed_items": "Konsultasi dokter umum, Darah lengkap, Obat",
+    "diagnosis_code": "A01.0",
+    "tests_and_treatment": "Darah lengkap",
+    "medicines": "Sefiksim, Parasetamol",
+    "doctor": "dr. Intan Permata",
+    "doctor_signature": "Present"
+  },
+  "expected": {
+    "amount": {
+      "billed": 770000,
+      "not_covered": 770000,
+      "unclear": 0,
+      "copay_percent": 10,
+      "copay": 0,
+      "over_limit": 0,
+      "payable": 0
+    },
+    "lane": "Check",
+    "flagged_clauses": {
+      "2.1": "fail"
+    }
+  }
+}

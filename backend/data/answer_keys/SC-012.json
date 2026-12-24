@@ -1,0 +1,79 @@
+{
+  "id": "SC-012",
+  "split": "held_back",
+  "kind": "one_not_covered",
+  "documents": {
+    "layout": "a",
+    "clinic": "Klinik Melati",
+    "city": "Makassar",
+    "diagnosis_id": "Diabetes melitus tipe 2",
+    "medicines": [
+      "Metformin"
+    ]
+  },
+  "facts": {
+    "plan": "Care Bronze",
+    "policy_start": "2026-01-01",
+    "policy_end": "2026-12-31",
+    "visit_date": "2026-12-18",
+    "diagnosis_code": "E11.9",
+    "invoice_number": "INV-34591",
+    "items": [
+      {
+        "label": "Konsultasi dokter spesialis",
+        "category": "consultation",
+        "amount": 515000
+      },
+      {
+        "label": "Gula darah",
+        "category": "laboratory",
+        "amount": 70000
+      },
+      {
+        "label": "Obat",
+        "category": "medicine",
+        "amount": 365000
+      }
+    ],
+    "receipt_total": 950000,
+    "tests": [
+      "Gula darah"
+    ],
+    "unreadable": [],
+    "earlier_invoices": [
+      "INV-43655"
+    ],
+    "earlier_tests": []
+  },
+  "fields": {
+    "member_name": "Eko Lestari",
+    "visit_date": "2026-12-18",
+    "diagnosis": "Type 2 diabetes",
+    "total_billed": "950000",
+    "policy_number": "CB-5550-9281",
+    "provider": "Klinik Melati",
+    "receipt_number": "M-460231",
+    "invoice_number": "INV-34591",
+    "billed_items": "Konsultasi dokter spesialis, Gula darah, Obat",
+    "diagnosis_code": "E11.9",
+    "tests_and_treatment": "Gula darah",
+    "medicines": "Metformin",
+    "doctor": "dr. Bagus Ramadhan",
+    "doctor_signature": "Present"
+  },
+  "expected": {
+    "amount": {
+      "billed": 950000,
+      "not_covered": 115000,
+      "unclear": 0,
+      "copay_percent": 10,
+      "copay": 83500,
+      "over_limit": 0,
+      "payable": 751500
+    },
+    "lane": "Ready",
+    "flagged_clauses": {
+      "4.1": "fail"
+    }
+  }
+}

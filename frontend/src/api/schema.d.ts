@@ -94,10 +94,14 @@ export interface components {
             billed: number;
             /** Not Covered */
             not_covered: number;
+            /** Unclear */
+            unclear: number;
             /** Copay Percent */
             copay_percent: number;
             /** Copay */
             copay: number;
+            /** Over Limit */
+            over_limit: number;
             /** Payable */
             payable: number;
         };

@@ -1,0 +1,82 @@
+{
+  "id": "SC-013",
+  "split": "tune",
+  "kind": "clean",
+  "documents": {
+    "layout": "b",
+    "clinic": "Klinik Kenanga Medika",
+    "city": "Bandung",
+    "diagnosis_id": "Pneumonia",
+    "medicines": [
+      "Amoksisilin",
+      "Parasetamol"
+    ]
+  },
+  "facts": {
+    "plan": "Care Silver",
+    "policy_start": "2026-01-01",
+    "policy_end": "2026-12-31",
+    "visit_date": "2026-11-22",
+    "diagnosis_code": "J18.9",
+    "invoice_number": "INV-50074",
+    "items": [
+      {
+        "label": "Konsultasi dokter spesialis",
+        "category": "consultation",
+        "amount": 330000
+      },
+      {
+        "label": "Rontgen dada",
+        "category": "imaging",
+        "amount": 240000
+      },
+      {
+        "label": "Darah lengkap",
+        "category": "laboratory",
+        "amount": 120000
+      },
+      {
+        "label": "Obat",
+        "category": "medicine",
+        "amount": 410000
+      }
+    ],
+    "receipt_total": 1100000,
+    "tests": [
+      "Rontgen dada",
+      "Darah lengkap"
+    ],
+    "unreadable": [],
+    "earlier_invoices": [],
+    "earlier_tests": []
+  },
+  "fields": {
+    "member_name": "Eko Lestari",
+    "visit_date": "2026-11-22",
+    "diagnosis": "Pneumonia",
+    "total_billed": "1100000",
+    "policy_number": "CS-2790-8613",
+    "provider": "Klinik Kenanga Medika",
+    "receipt_number": "KM-733275",
+    "invoice_number": "INV-50074",
+    "billed_items": "Konsultasi dokter spesialis, Rontgen dada, Darah lengkap, Obat",
+    "diagnosis_code": "J18.9",
+    "tests_and_treatment": "Rontgen dada, Darah lengkap",
+    "medicines": "Amoksisilin, Parasetamol",
+    "doctor": "dr. Yoga Aditya",
+    "doctor_signature": "Present"
+  },
+  "expected": {
+    "amount": {
+      "billed": 1100000,
+      "not_covered": 0,
+      "unclear": 0,
+      "copay_percent": 5,
+      "copay": 55000,
+      "over_limit": 0,
+      "payable": 1045000
+    },
+    "lane": "Ready",
+    "flagged_clauses": {}
+  }
+}

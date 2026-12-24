@@ -1,0 +1,83 @@
+{
+  "id": "SC-048",
+  "split": "tune",
+  "kind": "one_not_covered",
+  "documents": {
+    "layout": "a",
+    "clinic": "Klinik Melati",
+    "city": "Makassar",
+    "diagnosis_id": "Pneumonia",
+    "medicines": [
+      "Amoksisilin",
+      "Parasetamol"
+    ]
+  },
+  "facts": {
+    "plan": "Care Bronze",
+    "policy_start": "2026-01-01",
+    "policy_end": "2026-12-31",
+    "visit_date": "2026-10-12",
+    "diagnosis_code": "J18.9",
+    "invoice_number": "INV-27435",
+    "items": [
+      {
+        "label": "Konsultasi dokter umum",
+        "category": "consultation",
+        "amount": 200000
+      },
+      {
+        "label": "Rontgen dada",
+        "category": "imaging",
+        "amount": 230000
+      },
+      {
+        "label": "Biaya administrasi",
+        "category": "admin",
+        "amount": 35000
+      },
+      {
+        "label": "Obat",
+        "category": "medicine",
+        "amount": 75000
+      }
+    ],
+    "receipt_total": 540000,
+    "tests": [
+      "Rontgen dada"
+    ],
+    "unreadable": [],
+    "earlier_invoices": [],
+    "earlier_tests": []
+  },
+  "fields": {
+    "member_name": "Dewi Wibowo",
+    "visit_date": "2026-10-12",
+    "diagnosis": "Pneumonia",
+    "total_billed": "540000",
+    "policy_number": "CB-9855-2832",
+    "provider": "Klinik Melati",
+    "receipt_number": "M-623203",
+    "invoice_number": "INV-27435",
+    "billed_items": "Konsultasi dokter umum, Rontgen dada, Biaya administrasi, Obat",
+    "diagnosis_code": "J18.9",
+    "tests_and_treatment": "Rontgen dada",
+    "medicines": "Amoksisilin, Parasetamol",
+    "doctor": "dr. Intan Permata",
+    "doctor_signature": "Present"
+  },
+  "expected": {
+    "amount": {
+      "billed": 540000,
+      "not_covered": 35000,
+      "unclear": 0,
+      "copay_percent": 10,
+      "copay": 50500,
+      "over_limit": 0,
+      "payable": 454500
+    },
+    "lane": "Ready",
+    "flagged_clauses": {
+      "7.3": "fail"
+    }
+  }
+}

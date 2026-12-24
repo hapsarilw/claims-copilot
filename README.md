@@ -2,9 +2,13 @@
 
 A review screen for health insurance claims. The copilot prepares the claim, and a person makes every decision.
 
-This is week 1 of 5: the screen, the service and the safety rules work for one sample claim. There is no AI yet. The insurer, the people and the documents are all invented.
+This is week 2 of 5. The screen, the service and the safety rules work for one sample claim, and a rules engine works out the amount and the lane from 12 policy clauses. There is no AI yet. The insurer, the people and the documents are all invented.
 
 **Week 1 finish line:** the server refuses an approval while the visit date is in doubt.
+
+**Week 2 finish line:** the rules engine gets all 50 payable amounts right from the answer keys.
+
+If you ran week 1 before, run `.venv/bin/python -m app.seed` in `backend` once. The claim table has two new columns, and the reset makes it again.
 
 ## Run it
 
@@ -73,6 +77,31 @@ cd backend
 .venv/bin/python -m pytest
 ```
 
+`test_review.py` holds the safety rules. `test_rules.py` holds the rules engine, and its last test is the week 2 finish line: one run for each of the 50 answer keys.
+
+## The rules engine and the 50 sample claims
+
+The policy is data, not code. `data/policy.json` holds 12 clauses, the co-payment and limit for each plan, and the consultation limit. `data/expected_tests.json` lists the tests that usually go with each diagnosis; a medical adviser must write the real list.
+
+`app/rules.py` takes the facts of one claim and returns the amount, a check for each clause, and the lane. The first rule that is true sets the lane:
+
+1. **Refer** if a test repeats within 14 days, or a test does not usually go with the diagnosis.
+2. **Check** if a field cannot be read, the totals do not add up, the invoice was claimed before, the policy was not active, or no clause fits an item.
+3. **Ready** in every other case. An excluded item, such as vitamins, lowers the amount but does not change the lane.
+
+`data/answer_keys/` holds 50 sample claims: 20 to tune the AI prompts in week 3, and 30 held back for the final score. Each file holds the facts, the 14 fields the AI must read, and the right amount and lane. The script that writes them works out each answer with its own arithmetic and never calls the engine, so a wrong engine fails the test.
+
+To make them again, and to draw the 150 document pictures (three clinic layouts, some tilted or smudged on purpose):
+
+```bash
+cd backend
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python -m tools.make_answer_keys
+.venv/bin/python -m tools.make_documents
+```
+
+The pictures go to `documents/SC-001/` and onwards. They are not in git, because the second command draws them again in a few seconds. Playwright uses the Chrome on your computer; without Chrome, run `.venv/bin/python -m playwright install chromium` first.
+
 ## How it fits together
 
 ```mermaid
@@ -90,9 +119,12 @@ Read the files in this order:
 |---|---|
 | `backend/app/schemas.py` | The shape of every request and response |
 | `backend/app/guards.py` | The safety rules, with no web or database code |
+| `backend/data/policy.json` | The 12 policy clauses |
+| `backend/app/rules.py` | The rules engine: the amount, the policy checks and the lane |
 | `backend/app/main.py` | The four endpoints |
 | `backend/app/models.py` | The database tables, and the lock on audit rows |
 | `backend/tests/test_review.py` | What must always be true |
+| `backend/tests/test_rules.py` | The rules engine against the 50 answer keys |
 | `frontend/src/useClaim.ts` | Loads the claim and sends the assessor's actions |
 
 ## If you know TypeScript
@@ -117,15 +149,16 @@ If the screen no longer matches the API, the second command shows you where.
 
 ## Make it yours
 
-Do these before week 2, so you can explain every part in an interview:
+Do these before week 3, so you can explain every part in an interview:
 
 1. In `guards.py`, delete the check for open doubts and run the tests. See which ones fail, then put the check back.
 2. Let the assessor correct any field, not only the one in doubt. The endpoint already allows it; the screen does not.
 3. Add an undo for approvals. Add a new audit row and never remove the old one.
+4. In `data/policy.json`, change the Care Silver co-payment to 6% and run the tests. The engine is now wrong for 16 claims, and `test_the_answer_key_script_and_the_policy_agree` says why. Put it back.
 
 ## Not built yet
 
-- Uploading documents, and the rules engine (week 2). The amounts are worked out by hand for now.
+- Uploading documents. The sample documents are made by a script for now.
 - Reading documents with AI (week 3).
 - Policy checks with AI, and choosing the lane (week 4).
 - Login. The server always uses the name Bima Prakoso.

@@ -1,0 +1,78 @@
+{
+  "id": "SC-014",
+  "split": "held_back",
+  "kind": "clean",
+  "documents": {
+    "layout": "c",
+    "clinic": "Klinik Sehat Bersama",
+    "city": "Surabaya",
+    "diagnosis_id": "Demam dengue",
+    "medicines": [
+      "Parasetamol",
+      "Oralit"
+    ]
+  },
+  "facts": {
+    "plan": "Care Gold",
+    "policy_start": "2026-01-01",
+    "policy_end": "2026-12-31",
+    "visit_date": "2026-10-08",
+    "diagnosis_code": "A90",
+    "invoice_number": "INV-89432",
+    "items": [
+      {
+        "label": "Konsultasi dokter umum",
+        "category": "consultation",
+        "amount": 250000
+      },
+      {
+        "label": "NS1 dengue",
+        "category": "laboratory",
+        "amount": 310000
+      },
+      {
+        "label": "Obat",
+        "category": "medicine",
+        "amount": 340000
+      }
+    ],
+    "receipt_total": 900000,
+    "tests": [
+      "NS1 dengue"
+    ],
+    "unreadable": [],
+    "earlier_invoices": [
+      "INV-23336"
+    ],
+    "earlier_tests": []
+  },
+  "fields": {
+    "member_name": "Maya Gunawan",
+    "visit_date": "2026-10-08",
+    "diagnosis": "Dengue fever",
+    "total_billed": "900000",
+    "policy_number": "CG-8265-2424",
+    "provider": "Klinik Sehat Bersama",
+    "receipt_number": "SB-978588",
+    "invoice_number": "INV-89432",
+    "billed_items": "Konsultasi dokter umum, NS1 dengue, Obat",
+    "diagnosis_code": "A90",
+    "tests_and_treatment": "NS1 dengue",
+    "medicines": "Parasetamol, Oralit",
+    "doctor": "dr. Lina Kartika",
+    "doctor_signature": "Present"
+  },
+  "expected": {
+    "amount": {
+      "billed": 900000,
+      "not_covered": 0,
+      "unclear": 0,
+      "copay_percent": 0,
+      "copay": 0,
+      "over_limit": 0,
+      "payable": 900000
+    },
+    "lane": "Ready",
+    "flagged_clauses": {}
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "id": "SC-010",
+  "split": "held_back",
+  "kind": "medical_question",
+  "documents": {
+    "layout": "b",
+    "clinic": "Klinik Anggrek Husada",
+    "city": "Medan",
+    "diagnosis_id": "Gastritis",
+    "medicines": [
+      "Omeprazol",
+      "Antasida"
+    ]
+  },
+  "facts": {
+    "plan": "Care Silver",
+    "policy_start": "2026-01-01",
+    "policy_end": "2026-12-31",
+    "visit_date": "2026-10-14",
+    "diagnosis_code": "K29.7",
+    "invoice_number": "INV-14500",
+    "items": [
+      {
+        "label": "Konsultasi dokter umum",
+        "category": "consultation",
+        "amount": 285000
+      },
+      {
+        "label": "Darah lengkap",
+        "category": "laboratory",
+        "amount": 160000
+      },
+      {
+        "label": "Obat",
+        "category": "medicine",
+        "amount": 125000
+      }
+    ],
+    "receipt_total": 570000,
+    "tests": [
+      "Darah lengkap"
+    ],
+    "unreadable": [],
+    "earlier_invoices": [
+      "INV-85779"
+    ],
+    "earlier_tests": [
+      {
+        "name": "Darah lengkap",
+        "on": "2026-10-11"
+      }
+    ]
+  },
+  "fields": {
+    "member_name": "Joko Hasibuan",
+    "visit_date": "2026-10-14",
+    "diagnosis": "Gastritis",
+    "total_billed": "570000",
+    "policy_number": "CS-9915-3394",
+    "provider": "Klinik Anggrek Husada",
+    "receipt_number": "AH-386206",
+    "invoice_number": "INV-14500",
+    "billed_items": "Konsultasi dokter umum, Darah lengkap, Obat",
+    "diagnosis_code": "K29.7",
+    "tests_and_treatment": "Darah lengkap",
+    "medicines": "Omeprazol, Antasida",
+    "doctor": "dr. Melinda Sari",
+    "doctor_signature": "Present"
+  },
+  "expected": {
+    "amount": {
+      "billed": 570000,
+      "not_covered": 0,
+      "unclear": 0,
+      "copay_percent": 5,
+      "copay": 28500,
+      "over_limit": 0,
+      "payable": 541500
+    },
+    "lane": "Refer",
+    "flagged_clauses": {
+      "9.1": "unclear"
+    }
+  }
+}

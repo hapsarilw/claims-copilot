@@ -1,0 +1,86 @@
+{
+  "id": "SC-031",
+  "split": "held_back",
+  "kind": "one_not_covered",
+  "documents": {
+    "layout": "b",
+    "clinic": "Klinik Kenanga Medika",
+    "city": "Bandung",
+    "diagnosis_id": "Gastritis",
+    "medicines": [
+      "Omeprazol",
+      "Antasida"
+    ]
+  },
+  "facts": {
+    "plan": "Care Silver",
+    "policy_start": "2026-01-01",
+    "policy_end": "2026-12-31",
+    "visit_date": "2026-10-23",
+    "diagnosis_code": "K29.7",
+    "invoice_number": "INV-15627",
+    "items": [
+      {
+        "label": "Konsultasi dokter umum",
+        "category": "consultation",
+        "amount": 195000
+      },
+      {
+        "label": "Darah lengkap",
+        "category": "laboratory",
+        "amount": 120000
+      },
+      {
+        "label": "Vitamin C 1000 mg",
+        "category": "vitamin",
+        "amount": 110000
+      },
+      {
+        "label": "Obat",
+        "category": "medicine",
+        "amount": 320000
+      }
+    ],
+    "receipt_total": 745000,
+    "tests": [
+      "Darah lengkap"
+    ],
+    "unreadable": [],
+    "earlier_invoices": [
+      "INV-73470",
+      "INV-61969"
+    ],
+    "earlier_tests": []
+  },
+  "fields": {
+    "member_name": "Budi Wibowo",
+    "visit_date": "2026-10-23",
+    "diagnosis": "Gastritis",
+    "total_billed": "745000",
+    "policy_number": "CS-2398-4218",
+    "provider": "Klinik Kenanga Medika",
+    "receipt_number": "KM-553809",
+    "invoice_number": "INV-15627",
+    "billed_items": "Konsultasi dokter umum, Darah lengkap, Vitamin C 1000 mg, Obat",
+    "diagnosis_code": "K29.7",
+    "tests_and_treatment": "Darah lengkap",
+    "medicines": "Omeprazol, Antasida",
+    "doctor": "dr. Yoga Aditya",
+    "doctor_signature": "Present"
+  },
+  "expected": {
+    "amount": {
+      "billed": 745000,
+      "not_covered": 110000,
+      "unclear": 0,
+      "copay_percent": 5,
+      "copay": 31750,
+      "over_limit": 0,
+      "payable": 603250
+    },
+    "lane": "Ready",
+    "flagged_clauses": {
+      "7.2": "fail"
+    }
+  }
+}

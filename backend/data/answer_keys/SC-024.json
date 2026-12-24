@@ -1,0 +1,84 @@
+{
+  "id": "SC-024",
+  "split": "held_back",
+  "kind": "no_clause",
+  "documents": {
+    "layout": "a",
+    "clinic": "Klinik Melati",
+    "city": "Makassar",
+    "diagnosis_id": "Gastritis",
+    "medicines": [
+      "Omeprazol",
+      "Antasida"
+    ]
+  },
+  "facts": {
+    "plan": "Care Bronze",
+    "policy_start": "2026-01-01",
+    "policy_end": "2026-12-31",
+    "visit_date": "2026-11-01",
+    "diagnosis_code": "K29.7",
+    "invoice_number": "INV-35393",
+    "items": [
+      {
+        "label": "Konsultasi dokter spesialis",
+        "category": "consultation",
+        "amount": 365000
+      },
+      {
+        "label": "Darah lengkap",
+        "category": "laboratory",
+        "amount": 150000
+      },
+      {
+        "label": "Akupunktur",
+        "category": "other",
+        "amount": 390000
+      },
+      {
+        "label": "Obat",
+        "category": "medicine",
+        "amount": 450000
+      }
+    ],
+    "receipt_total": 1355000,
+    "tests": [
+      "Darah lengkap"
+    ],
+    "unreadable": [],
+    "earlier_invoices": [
+      "INV-43241",
+      "INV-99079"
+    ],
+    "earlier_tests": []
+  },
+  "fields": {
+    "member_name": "Lestari Wijaya",
+    "visit_date": "2026-11-01",
+    "diagnosis": "Gastritis",
+    "total_billed": "1355000",
+    "policy_number": "CB-2899-1030",
+    "provider": "Klinik Melati",
+    "receipt_number": "M-142884",
+    "invoice_number": "INV-35393",
+    "billed_items": "Konsultasi dokter spesialis, Darah lengkap, Akupunktur, Obat",
+    "diagnosis_code": "K29.7",
+    "tests_and_treatment": "Darah lengkap",
+    "medicines": "Omeprazol, Antasida",
+    "doctor": "dr. Lina Kartika",
+    "doctor_signature": "Present"
+  },
+  "expected": {
+    "amount": {
+      "billed": 1355000,
+      "not_covered": 0,
+      "unclear": 390000,
+      "copay_percent": 10,
+      "copay": 96500,
+      "over_limit": 0,
+      "payable": 868500
+    },
+    "lane": "Check",
+    "flagged_clauses": {}
+  }
+}

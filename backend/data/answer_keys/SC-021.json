@@ -1,0 +1,90 @@
+{
+  "id": "SC-021",
+  "split": "tune",
+  "kind": "one_not_covered",
+  "documents": {
+    "layout": "a",
+    "clinic": "Klinik Cempaka",
+    "city": "Yogyakarta",
+    "diagnosis_id": "Demam dengue",
+    "medicines": [
+      "Parasetamol",
+      "Oralit"
+    ]
+  },
+  "facts": {
+    "plan": "Care Bronze",
+    "policy_start": "2026-01-01",
+    "policy_end": "2026-12-31",
+    "visit_date": "2026-11-22",
+    "diagnosis_code": "A90",
+    "invoice_number": "INV-51775",
+    "items": [
+      {
+        "label": "Konsultasi dokter spesialis",
+        "category": "consultation",
+        "amount": 380000
+      },
+      {
+        "label": "NS1 dengue",
+        "category": "laboratory",
+        "amount": 320000
+      },
+      {
+        "label": "Darah lengkap",
+        "category": "laboratory",
+        "amount": 180000
+      },
+      {
+        "label": "Perawatan facial",
+        "category": "cosmetic",
+        "amount": 330000
+      },
+      {
+        "label": "Obat",
+        "category": "medicine",
+        "amount": 450000
+      }
+    ],
+    "receipt_total": 1660000,
+    "tests": [
+      "NS1 dengue",
+      "Darah lengkap"
+    ],
+    "unreadable": [],
+    "earlier_invoices": [],
+    "earlier_tests": []
+  },
+  "fields": {
+    "member_name": "Yusuf Hidayat",
+    "visit_date": "2026-11-22",
+    "diagnosis": "Dengue fever",
+    "total_billed": "1660000",
+    "policy_number": "CB-4855-6804",
+    "provider": "Klinik Cempaka",
+    "receipt_number": "C-516299",
+    "invoice_number": "INV-51775",
+    "billed_items": "Konsultasi dokter spesialis, NS1 dengue, Darah lengkap, Perawatan facial, Obat",
+    "diagnosis_code": "A90",
+    "tests_and_treatment": "NS1 dengue, Darah lengkap",
+    "medicines": "Parasetamol, Oralit",
+    "doctor": "dr. Taufik Hidayat",
+    "doctor_signature": "Present"
+  },
+  "expected": {
+    "amount": {
+      "billed": 1660000,
+      "not_covered": 330000,
+      "unclear": 0,
+      "copay_percent": 10,
+      "copay": 133000,
+      "over_limit": 197000,
+      "payable": 1000000
+    },
+    "lane": "Ready",
+    "flagged_clauses": {
+      "4.3": "fail",
+      "7.1": "fail"
+    }
+  }
+}

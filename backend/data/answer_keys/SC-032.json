@@ -1,0 +1,78 @@
+{
+  "id": "SC-032",
+  "split": "held_back",
+  "kind": "clean",
+  "documents": {
+    "layout": "c",
+    "clinic": "Klinik Sehat Bersama",
+    "city": "Surabaya",
+    "diagnosis_id": "Infeksi saluran kemih",
+    "medicines": [
+      "Siprofloksasin"
+    ]
+  },
+  "facts": {
+    "plan": "Care Gold",
+    "policy_start": "2026-01-01",
+    "policy_end": "2026-12-31",
+    "visit_date": "2026-10-10",
+    "diagnosis_code": "N39.0",
+    "invoice_number": "INV-43999",
+    "items": [
+      {
+        "label": "Konsultasi dokter umum",
+        "category": "consultation",
+        "amount": 165000
+      },
+      {
+        "label": "Urinalisis",
+        "category": "laboratory",
+        "amount": 65000
+      },
+      {
+        "label": "Obat",
+        "category": "medicine",
+        "amount": 315000
+      }
+    ],
+    "receipt_total": 545000,
+    "tests": [
+      "Urinalisis"
+    ],
+    "unreadable": [],
+    "earlier_invoices": [
+      "INV-83277",
+      "INV-60250"
+    ],
+    "earlier_tests": []
+  },
+  "fields": {
+    "member_name": "Citra Gunawan",
+    "visit_date": "2026-10-10",
+    "diagnosis": "Urinary tract infection",
+    "total_billed": "545000",
+    "policy_number": "CG-6872-6605",
+    "provider": "Klinik Sehat Bersama",
+    "receipt_number": "SB-951581",
+    "invoice_number": "INV-43999",
+    "billed_items": "Konsultasi dokter umum, Urinalisis, Obat",
+    "diagnosis_code": "N39.0",
+    "tests_and_treatment": "Urinalisis",
+    "medicines": "Siprofloksasin",
+    "doctor": "dr. Yoga Aditya",
+    "doctor_signature": "Present"
+  },
+  "expected": {
+    "amount": {
+      "billed": 545000,
+      "not_covered": 0,
+      "unclear": 0,
+      "copay_percent": 0,
+      "copay": 0,
+      "over_limit": 0,
+      "payable": 545000
+    },
+    "lane": "Ready",
+    "flagged_clauses": {}
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "id": "SC-043",
+  "split": "held_back",
+  "kind": "totals_mismatch",
+  "documents": {
+    "layout": "b",
+    "clinic": "Klinik Kenanga Medika",
+    "city": "Bandung",
+    "diagnosis_id": "Demam tifoid",
+    "medicines": [
+      "Sefiksim",
+      "Parasetamol"
+    ]
+  },
+  "facts": {
+    "plan": "Care Silver",
+    "policy_start": "2026-01-01",
+    "policy_end": "2026-12-31",
+    "visit_date": "2026-11-12",
+    "diagnosis_code": "A01.0",
+    "invoice_number": "INV-97821",
+    "items": [
+      {
+        "label": "Konsultasi dokter spesialis",
+        "category": "consultation",
+        "amount": 355000
+      },
+      {
+        "label": "Darah lengkap",
+        "category": "laboratory",
+        "amount": 175000
+      },
+      {
+        "label": "Obat",
+        "category": "medicine",
+        "amount": 395000
+      }
+    ],
+    "receipt_total": 1015000,
+    "tests": [
+      "Darah lengkap"
+    ],
+    "unreadable": [],
+    "earlier_invoices": [],
+    "earlier_tests": []
+  },
+  "fields": {
+    "member_name": "Wulan Kusuma",
+    "visit_date": "2026-11-12",
+    "diagnosis": "Typhoid fever",
+    "total_billed": "1015000",
+    "policy_number": "CS-3447-6965",
+    "provider": "Klinik Kenanga Medika",
+    "receipt_number": "KM-873206",
+    "invoice_number": "INV-97821",
+    "billed_items": "Konsultasi dokter spesialis, Darah lengkap, Obat",
+    "diagnosis_code": "A01.0",
+    "tests_and_treatment": "Darah lengkap",
+    "medicines": "Sefiksim, Parasetamol",
+    "doctor": "dr. Yoga Aditya",
+    "doctor_signature": "Present"
+  },
+  "expected": {
+    "amount": {
+      "billed": 925000,
+      "not_covered": 0,
+      "unclear": 0,
+      "copay_percent": 5,
+      "copay": 46250,
+      "over_limit": 0,
+      "payable": 878750
+    },
+    "lane": "Check",
+    "flagged_clauses": {}
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "id": "SC-042",
+  "split": "held_back",
+  "kind": "no_clause",
+  "documents": {
+    "layout": "a",
+    "clinic": "Klinik Melati",
+    "city": "Makassar",
+    "diagnosis_id": "Demam dengue",
+    "medicines": [
+      "Parasetamol",
+      "Oralit"
+    ]
+  },
+  "facts": {
+    "plan": "Care Bronze",
+    "policy_start": "2026-01-01",
+    "policy_end": "2026-12-31",
+    "visit_date": "2026-10-27",
+    "diagnosis_code": "A90",
+    "invoice_number": "INV-53302",
+    "items": [
+      {
+        "label": "Konsultasi dokter umum",
+        "category": "consultation",
+        "amount": 260000
+      },
+      {
+        "label": "NS1 dengue",
+        "category": "laboratory",
+        "amount": 310000
+      },
+      {
+        "label": "Darah lengkap",
+        "category": "laboratory",
+        "amount": 130000
+      },
+      {
+        "label": "Tongkat jalan",
+        "category": "other",
+        "amount": 225000
+      },
+      {
+        "label": "Obat",
+        "category": "medicine",
+        "amount": 200000
+      }
+    ],
+    "receipt_total": 1125000,
+    "tests": [
+      "NS1 dengue",
+      "Darah lengkap"
+    ],
+    "unreadable": [],
+    "earlier_invoices": [
+      "INV-63054",
+      "INV-98873"
+    ],
+    "earlier_tests": []
+  },
+  "fields": {
+    "member_name": "Wulan Setiawan",
+    "visit_date": "2026-10-27",
+    "diagnosis": "Dengue fever",
+    "total_billed": "1125000",
+    "policy_number": "CB-8441-6987",
+    "provider": "Klinik Melati",
+    "receipt_number": "M-031782",
+    "invoice_number": "INV-53302",
+    "billed_items": "Konsultasi dokter umum, NS1 dengue, Darah lengkap, Tongkat jalan, Obat",
+    "diagnosis_code": "A90",
+    "tests_and_treatment": "NS1 dengue, Darah lengkap",
+    "medicines": "Parasetamol, Oralit",
+    "doctor": "dr. Intan Permata",
+    "doctor_signature": "Present"
+  },
+  "expected": {
+    "amount": {
+      "billed": 1125000,
+      "not_covered": 0,
+      "unclear": 225000,
+      "copay_percent": 10,
+      "copay": 90000,
+      "over_limit": 0,
+      "payable": 810000
+    },
+    "lane": "Check",
+    "flagged_clauses": {}
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "id": "SC-005",
+  "split": "tune",
+  "kind": "no_clause",
+  "documents": {
+    "layout": "c",
+    "clinic": "Klinik Teratai",
+    "city": "Semarang",
+    "diagnosis_id": "Diabetes melitus tipe 2",
+    "medicines": [
+      "Metformin"
+    ]
+  },
+  "facts": {
+    "plan": "Care Gold",
+    "policy_start": "2026-01-01",
+    "policy_end": "2026-12-31",
+    "visit_date": "2026-10-28",
+    "diagnosis_code": "E11.9",
+    "invoice_number": "INV-19477",
+    "items": [
+      {
+        "label": "Konsultasi dokter umum",
+        "category": "consultation",
+        "amount": 245000
+      },
+      {
+        "label": "Kolesterol total",
+        "category": "laboratory",
+        "amount": 90000
+      },
+      {
+        "label": "HbA1c",
+        "category": "laboratory",
+        "amount": 155000
+      },
+      {
+        "label": "Fisioterapi",
+        "category": "other",
+        "amount": 295000
+      },
+      {
+        "label": "Obat",
+        "category": "medicine",
+        "amount": 150000
+      }
+    ],
+    "receipt_total": 935000,
+    "tests": [
+      "Kolesterol total",
+      "HbA1c"
+    ],
+    "unreadable": [],
+    "earlier_invoices": [
+      "INV-40647"
+    ],
+    "earlier_tests": []
+  },
+  "fields": {
+    "member_name": "Ratna Rahayu",
+    "visit_date": "2026-10-28",
+    "diagnosis": "Type 2 diabetes",
+    "total_billed": "935000",
+    "policy_number": "CG-4627-3198",
+    "provider": "Klinik Teratai",
+    "receipt_number": "T-545589",
+    "invoice_number": "INV-19477",
+    "billed_items": "Konsultasi dokter umum, Kolesterol total, HbA1c, Fisioterapi, Obat",
+    "diagnosis_code": "E11.9",
+    "tests_and_treatment": "Kolesterol total, HbA1c",
+    "medicines": "Metformin",
+    "doctor": "dr. Lina Kartika",
+    "doctor_signature": "Present"
+  },
+  "expected": {
+    "amount": {
+      "billed": 935000,
+      "not_covered": 0,
+      "unclear": 295000,
+      "copay_percent": 0,
+      "copay": 0,
+      "over_limit": 0,
+      "payable": 640000
+    },
+    "lane": "Check",
+    "flagged_clauses": {}
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "id": "SC-022",
+  "split": "tune",
+  "kind": "one_not_covered",
+  "documents": {
+    "layout": "b",
+    "clinic": "Klinik Anggrek Husada",
+    "city": "Medan",
+    "diagnosis_id": "Demam tifoid",
+    "medicines": [
+      "Sefiksim",
+      "Parasetamol"
+    ]
+  },
+  "facts": {
+    "plan": "Care Silver",
+    "policy_start": "2026-01-01",
+    "policy_end": "2026-12-31",
+    "visit_date": "2026-10-01",
+    "diagnosis_code": "A01.0",
+    "invoice_number": "INV-66241",
+    "items": [
+      {
+        "label": "Konsultasi dokter spesialis",
+        "category": "consultation",
+        "amount": 480000
+      },
+      {
+        "label": "Widal",
+        "category": "laboratory",
+        "amount": 95000
+      },
+      {
+        "label": "Darah lengkap",
+        "category": "laboratory",
+        "amount": 170000
+      },
+      {
+        "label": "Obat",
+        "category": "medicine",
+        "amount": 105000
+      }
+    ],
+    "receipt_total": 850000,
+    "tests": [
+      "Widal",
+      "Darah lengkap"
+    ],
+    "unreadable": [],
+    "earlier_invoices": [
+      "INV-66448"
+    ],
+    "earlier_tests": []
+  },
+  "fields": {
+    "member_name": "Citra Maharani",
+    "visit_date": "2026-10-01",
+    "diagnosis": "Typhoid fever",
+    "total_billed": "850000",
+    "policy_number": "CS-7344-5902",
+    "provider": "Klinik Anggrek Husada",
+    "receipt_number": "AH-096469",
+    "invoice_number": "INV-66241",
+    "billed_items": "Konsultasi dokter spesialis, Widal, Darah lengkap, Obat",
+    "diagnosis_code": "A01.0",
+    "tests_and_treatment": "Widal, Darah lengkap",
+    "medicines": "Sefiksim, Parasetamol",
+    "doctor": "dr. Lina Kartika",
+    "doctor_signature": "Present"
+  },
+  "expected": {
+    "amount": {
+      "billed": 850000,
+      "not_covered": 80000,
+      "unclear": 0,
+      "copay_percent": 5,
+      "copay": 38500,
+      "over_limit": 0,
+      "payable": 731500
+    },
+    "lane": "Ready",
+    "flagged_clauses": {
+      "4.1": "fail"
+    }
+  }
+}

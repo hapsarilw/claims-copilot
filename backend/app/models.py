@@ -22,8 +22,10 @@ class Claim(SQLModel, table=True):
     # Money is whole rupiah. Never use float for money.
     billed: int
     not_covered: int
+    unclear: int = 0  # items no clause fits; a person decides
     copay_percent: int
     copay: int
+    over_limit: int = 0  # above the visit limit
     payable: int
     # Filled in once, when a person decides.
     decided_by: str | None = None

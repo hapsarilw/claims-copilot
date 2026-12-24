@@ -1,0 +1,76 @@
+{
+  "id": "SC-049",
+  "split": "tune",
+  "kind": "clean",
+  "documents": {
+    "layout": "b",
+    "clinic": "Klinik Kenanga Medika",
+    "city": "Bandung",
+    "diagnosis_id": "Demam dengue",
+    "medicines": [
+      "Parasetamol",
+      "Oralit"
+    ]
+  },
+  "facts": {
+    "plan": "Care Silver",
+    "policy_start": "2026-01-01",
+    "policy_end": "2026-12-31",
+    "visit_date": "2026-10-06",
+    "diagnosis_code": "A90",
+    "invoice_number": "INV-36178",
+    "items": [
+      {
+        "label": "Konsultasi dokter umum",
+        "category": "consultation",
+        "amount": 260000
+      },
+      {
+        "label": "NS1 dengue",
+        "category": "laboratory",
+        "amount": 330000
+      },
+      {
+        "label": "Obat",
+        "category": "medicine",
+        "amount": 335000
+      }
+    ],
+    "receipt_total": 925000,
+    "tests": [
+      "NS1 dengue"
+    ],
+    "unreadable": [],
+    "earlier_invoices": [],
+    "earlier_tests": []
+  },
+  "fields": {
+    "member_name": "Wulan Permana",
+    "visit_date": "2026-10-06",
+    "diagnosis": "Dengue fever",
+    "total_billed": "925000",
+    "policy_number": "CS-6571-3639",
+    "provider": "Klinik Kenanga Medika",
+    "receipt_number": "KM-933623",
+    "invoice_number": "INV-36178",
+    "billed_items": "Konsultasi dokter umum, NS1 dengue, Obat",
+    "diagnosis_code": "A90",
+    "tests_and_treatment": "NS1 dengue",
+    "medicines": "Parasetamol, Oralit",
+    "doctor": "dr. Sinta Maharani",
+    "doctor_signature": "Present"
+  },
+  "expected": {
+    "amount": {
+      "billed": 925000,
+      "not_covered": 0,
+      "unclear": 0,
+      "copay_percent": 5,
+      "copay": 46250,
+      "over_limit": 0,
+      "payable": 878750
+    },
+    "lane": "Ready",
+    "flagged_clauses": {}
+  }
+}

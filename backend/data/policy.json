@@ -1,0 +1,79 @@
+{
+  "name": "Care outpatient policy. Invented for this demo.",
+  "plans": {
+    "Care Bronze": { "copay_percent": 10, "visit_limit": 1000000 },
+    "Care Silver": { "copay_percent": 5, "visit_limit": 1500000 },
+    "Care Gold": { "copay_percent": 0, "visit_limit": 2500000 }
+  },
+  "consultation_limit": 400000,
+  "repeat_test_days": 14,
+  "clauses": [
+    {
+      "id": "2.1",
+      "title": "Active policy",
+      "text": "Benefits are paid only for treatment received while the policy is active."
+    },
+    {
+      "id": "3.1",
+      "title": "Co-payment",
+      "text": "The member pays a share of the covered amount: 10% on Care Bronze, 5% on Care Silver and nothing on Care Gold. The share is rounded down to whole rupiah."
+    },
+    {
+      "id": "4.1",
+      "title": "Consultation",
+      "covers": ["consultation"],
+      "text": "A doctor's consultation is covered up to Rp 400,000 per visit."
+    },
+    {
+      "id": "4.3",
+      "title": "Visit limit",
+      "text": "Outpatient benefits are limited per visit: Rp 1,000,000 on Care Bronze, Rp 1,500,000 on Care Silver and Rp 2,500,000 on Care Gold."
+    },
+    {
+      "id": "5.1",
+      "title": "Laboratory tests",
+      "covers": ["laboratory"],
+      "text": "Laboratory tests are covered when they relate to the diagnosis."
+    },
+    {
+      "id": "5.2",
+      "title": "Imaging",
+      "covers": ["imaging"],
+      "text": "X-rays and ultrasound scans are covered when they relate to the diagnosis."
+    },
+    {
+      "id": "6.1",
+      "title": "Medicines",
+      "covers": ["medicine"],
+      "text": "Medicines prescribed by the treating doctor are covered."
+    },
+    {
+      "id": "7.1",
+      "title": "Cosmetic treatment",
+      "excludes": ["cosmetic"],
+      "text": "Cosmetic treatment and cosmetic products are excluded."
+    },
+    {
+      "id": "7.2",
+      "title": "Vitamins",
+      "excludes": ["vitamin"],
+      "text": "Vitamins and supplements are excluded unless prescribed for a diagnosed deficiency."
+    },
+    {
+      "id": "7.3",
+      "title": "Non-medical charges",
+      "excludes": ["admin"],
+      "text": "Administration fees, registration cards and other non-medical charges are excluded."
+    },
+    {
+      "id": "8.1",
+      "title": "One claim per invoice",
+      "text": "Each invoice can be claimed once."
+    },
+    {
+      "id": "9.1",
+      "title": "Medical necessity",
+      "text": "Tests must be medically necessary for the diagnosis. A medical adviser reviews a test repeated within 14 days, and a test that does not usually go with the diagnosis."
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "id": "SC-002",
+  "split": "held_back",
+  "kind": "clean",
+  "documents": {
+    "layout": "c",
+    "clinic": "Klinik Sehat Bersama",
+    "city": "Surabaya",
+    "diagnosis_id": "Pneumonia",
+    "medicines": [
+      "Amoksisilin",
+      "Parasetamol"
+    ]
+  },
+  "facts": {
+    "plan": "Care Bronze",
+    "policy_start": "2026-01-01",
+    "policy_end": "2026-12-31",
+    "visit_date": "2026-12-01",
+    "diagnosis_code": "J18.9",
+    "invoice_number": "INV-81924",
+    "items": [
+      {
+        "label": "Konsultasi dokter spesialis",
+        "category": "consultation",
+        "amount": 400000
+      },
+      {
+        "label": "Rontgen dada",
+        "category": "imaging",
+        "amount": 265000
+      },
+      {
+        "label": "Darah lengkap",
+        "category": "laboratory",
+        "amount": 130000
+      },
+      {
+        "label": "Obat",
+        "category": "medicine",
+        "amount": 465000
+      }
+    ],
+    "receipt_total": 1260000,
+    "tests": [
+      "Rontgen dada",
+      "Darah lengkap"
+    ],
+    "unreadable": [],
+    "earlier_invoices": [
+      "INV-25279",
+      "INV-68474"
+    ],
+    "earlier_tests": []
+  },
+  "fields": {
+    "member_name": "Nur Wibowo",
+    "visit_date": "2026-12-01",
+    "diagnosis": "Pneumonia",
+    "total_billed": "1260000",
+    "policy_number": "CB-3884-2840",
+    "provider": "Klinik Sehat Bersama",
+    "receipt_number": "SB-264253",
+    "invoice_number": "INV-81924",
+    "billed_items": "Konsultasi dokter spesialis, Rontgen dada, Darah lengkap, Obat",
+    "diagnosis_code": "J18.9",
+    "tests_and_treatment": "Rontgen dada, Darah lengkap",
+    "medicines": "Amoksisilin, Parasetamol",
+    "doctor": "dr. Bagus Ramadhan",
+    "doctor_signature": "Present"
+  },
+  "expected": {
+    "amount": {
+      "billed": 1260000,
+      "not_covered": 0,
+      "unclear": 0,
+      "copay_percent": 10,
+      "copay": 126000,
+      "over_limit": 134000,
+      "payable": 1000000
+    },
+    "lane": "Ready",
+    "flagged_clauses": {
+      "4.3": "fail"
+    }
+  }
+}

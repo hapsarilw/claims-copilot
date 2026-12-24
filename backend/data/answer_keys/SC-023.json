@@ -1,0 +1,80 @@
+{
+  "id": "SC-023",
+  "split": "held_back",
+  "kind": "invoice_used",
+  "documents": {
+    "layout": "c",
+    "clinic": "Klinik Teratai",
+    "city": "Semarang",
+    "diagnosis_id": "ISPA",
+    "medicines": [
+      "Parasetamol",
+      "Ambroksol"
+    ]
+  },
+  "facts": {
+    "plan": "Care Gold",
+    "policy_start": "2026-01-01",
+    "policy_end": "2026-12-31",
+    "visit_date": "2026-10-12",
+    "diagnosis_code": "J06.9",
+    "invoice_number": "INV-99053",
+    "items": [
+      {
+        "label": "Konsultasi dokter spesialis",
+        "category": "consultation",
+        "amount": 330000
+      },
+      {
+        "label": "Darah lengkap",
+        "category": "laboratory",
+        "amount": 140000
+      },
+      {
+        "label": "Obat",
+        "category": "medicine",
+        "amount": 185000
+      }
+    ],
+    "receipt_total": 655000,
+    "tests": [
+      "Darah lengkap"
+    ],
+    "unreadable": [],
+    "earlier_invoices": [
+      "INV-99053"
+    ],
+    "earlier_tests": []
+  },
+  "fields": {
+    "member_name": "Nur Wibowo",
+    "visit_date": "2026-10-12",
+    "diagnosis": "Acute upper respiratory infection",
+    "total_billed": "655000",
+    "policy_number": "CG-7267-1386",
+    "provider": "Klinik Teratai",
+    "receipt_number": "T-449914",
+    "invoice_number": "INV-99053",
+    "billed_items": "Konsultasi dokter spesialis, Darah lengkap, Obat",
+    "diagnosis_code": "J06.9",
+    "tests_and_treatment": "Darah lengkap",
+    "medicines": "Parasetamol, Ambroksol",
+    "doctor": "dr. Melinda Sari",
+    "doctor_signature": "Present"
+  },
+  "expected": {
+    "amount": {
+      "billed": 655000,
+      "not_covered": 655000,
+      "unclear": 0,
+      "copay_percent": 0,
+      "copay": 0,
+      "over_limit": 0,
+      "payable": 0
+    },
+    "lane": "Check",
+    "flagged_clauses": {
+      "8.1": "fail"
+    }
+  }
+}

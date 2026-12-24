@@ -1,0 +1,87 @@
+{
+  "id": "SC-041",
+  "split": "held_back",
+  "kind": "hard_to_read",
+  "documents": {
+    "layout": "c",
+    "clinic": "Klinik Teratai",
+    "city": "Semarang",
+    "diagnosis_id": "Pneumonia",
+    "medicines": [
+      "Amoksisilin",
+      "Parasetamol"
+    ]
+  },
+  "facts": {
+    "plan": "Care Gold",
+    "policy_start": "2026-01-01",
+    "policy_end": "2026-12-31",
+    "visit_date": "2026-10-17",
+    "diagnosis_code": "J18.9",
+    "invoice_number": "INV-19255",
+    "items": [
+      {
+        "label": "Konsultasi dokter spesialis",
+        "category": "consultation",
+        "amount": 335000
+      },
+      {
+        "label": "Rontgen dada",
+        "category": "imaging",
+        "amount": 250000
+      },
+      {
+        "label": "Darah lengkap",
+        "category": "laboratory",
+        "amount": 145000
+      },
+      {
+        "label": "Obat",
+        "category": "medicine",
+        "amount": 225000
+      }
+    ],
+    "receipt_total": 955000,
+    "tests": [
+      "Rontgen dada",
+      "Darah lengkap"
+    ],
+    "unreadable": [
+      "total_billed"
+    ],
+    "earlier_invoices": [
+      "INV-67934",
+      "INV-54065"
+    ],
+    "earlier_tests": []
+  },
+  "fields": {
+    "member_name": "Joko Rahayu",
+    "visit_date": "2026-10-17",
+    "diagnosis": "Pneumonia",
+    "total_billed": null,
+    "policy_number": "CG-5171-1516",
+    "provider": "Klinik Teratai",
+    "receipt_number": "T-450701",
+    "invoice_number": "INV-19255",
+    "billed_items": "Konsultasi dokter spesialis, Rontgen dada, Darah lengkap, Obat",
+    "diagnosis_code": "J18.9",
+    "tests_and_treatment": "Rontgen dada, Darah lengkap",
+    "medicines": "Amoksisilin, Parasetamol",
+    "doctor": "dr. Bagus Ramadhan",
+    "doctor_signature": "Present"
+  },
+  "expected": {
+    "amount": {
+      "billed": 955000,
+      "not_covered": 0,
+      "unclear": 0,
+      "copay_percent": 0,
+      "copay": 0,
+      "over_limit": 0,
+      "payable": 955000
+    },
+    "lane": "Check",
+    "flagged_clauses": {}
+  }
+}

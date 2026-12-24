@@ -1,0 +1,89 @@
+{
+  "id": "SC-006",
+  "split": "held_back",
+  "kind": "one_not_covered",
+  "documents": {
+    "layout": "a",
+    "clinic": "Klinik Melati",
+    "city": "Makassar",
+    "diagnosis_id": "Pneumonia",
+    "medicines": [
+      "Amoksisilin",
+      "Parasetamol"
+    ]
+  },
+  "facts": {
+    "plan": "Care Bronze",
+    "policy_start": "2026-01-01",
+    "policy_end": "2026-12-31",
+    "visit_date": "2026-12-15",
+    "diagnosis_code": "J18.9",
+    "invoice_number": "INV-34169",
+    "items": [
+      {
+        "label": "Konsultasi dokter spesialis",
+        "category": "consultation",
+        "amount": 315000
+      },
+      {
+        "label": "Rontgen dada",
+        "category": "imaging",
+        "amount": 215000
+      },
+      {
+        "label": "Darah lengkap",
+        "category": "laboratory",
+        "amount": 175000
+      },
+      {
+        "label": "Vitamin C 1000 mg",
+        "category": "vitamin",
+        "amount": 80000
+      },
+      {
+        "label": "Obat",
+        "category": "medicine",
+        "amount": 95000
+      }
+    ],
+    "receipt_total": 880000,
+    "tests": [
+      "Rontgen dada",
+      "Darah lengkap"
+    ],
+    "unreadable": [],
+    "earlier_invoices": [],
+    "earlier_tests": []
+  },
+  "fields": {
+    "member_name": "Maya Wijaya",
+    "visit_date": "2026-12-15",
+    "diagnosis": "Pneumonia",
+    "total_billed": "880000",
+    "policy_number": "CB-6618-5552",
+    "provider": "Klinik Melati",
+    "receipt_number": "M-468783",
+    "invoice_number": "INV-34169",
+    "billed_items": "Konsultasi dokter spesialis, Rontgen dada, Darah lengkap, Vitamin C 1000 mg, Obat",
+    "diagnosis_code": "J18.9",
+    "tests_and_treatment": "Rontgen dada, Darah lengkap",
+    "medicines": "Amoksisilin, Parasetamol",
+    "doctor": "dr. Lina Kartika",
+    "doctor_signature": "Present"
+  },
+  "expected": {
+    "amount": {
+      "billed": 880000,
+      "not_covered": 80000,
+      "unclear": 0,
+      "copay_percent": 10,
+      "copay": 80000,
+      "over_limit": 0,
+      "payable": 720000
+    },
+    "lane": "Ready",
+    "flagged_clauses": {
+      "7.2": "fail"
+    }
+  }
+}

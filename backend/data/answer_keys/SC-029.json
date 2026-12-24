@@ -1,0 +1,76 @@
+{
+  "id": "SC-029",
+  "split": "tune",
+  "kind": "clean",
+  "documents": {
+    "layout": "c",
+    "clinic": "Klinik Teratai",
+    "city": "Semarang",
+    "diagnosis_id": "Demam tifoid",
+    "medicines": [
+      "Sefiksim",
+      "Parasetamol"
+    ]
+  },
+  "facts": {
+    "plan": "Care Gold",
+    "policy_start": "2026-01-01",
+    "policy_end": "2026-12-31",
+    "visit_date": "2026-11-09",
+    "diagnosis_code": "A01.0",
+    "invoice_number": "INV-34713",
+    "items": [
+      {
+        "label": "Konsultasi dokter spesialis",
+        "category": "consultation",
+        "amount": 360000
+      },
+      {
+        "label": "Darah lengkap",
+        "category": "laboratory",
+        "amount": 160000
+      },
+      {
+        "label": "Obat",
+        "category": "medicine",
+        "amount": 405000
+      }
+    ],
+    "receipt_total": 925000,
+    "tests": [
+      "Darah lengkap"
+    ],
+    "unreadable": [],
+    "earlier_invoices": [],
+    "earlier_tests": []
+  },
+  "fields": {
+    "member_name": "Wulan Hidayat",
+    "visit_date": "2026-11-09",
+    "diagnosis": "Typhoid fever",
+    "total_billed": "925000",
+    "policy_number": "CG-1677-5410",
+    "provider": "Klinik Teratai",
+    "receipt_number": "T-320650",
+    "invoice_number": "INV-34713",
+    "billed_items": "Konsultasi dokter spesialis, Darah lengkap, Obat",
+    "diagnosis_code": "A01.0",
+    "tests_and_treatment": "Darah lengkap",
+    "medicines": "Sefiksim, Parasetamol",
+    "doctor": "dr. Bagus Ramadhan",
+    "doctor_signature": "Present"
+  },
+  "expected": {
+    "amount": {
+      "billed": 925000,
+      "not_covered": 0,
+      "unclear": 0,
+      "copay_percent": 0,
+      "copay": 0,
+      "over_limit": 0,
+      "payable": 925000
+    },
+    "lane": "Ready",
+    "flagged_clauses": {}
+  }
+}

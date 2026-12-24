@@ -1,0 +1,83 @@
+{
+  "id": "SC-033",
+  "split": "held_back",
+  "kind": "clean",
+  "documents": {
+    "layout": "a",
+    "clinic": "Klinik Cempaka",
+    "city": "Yogyakarta",
+    "diagnosis_id": "Diabetes melitus tipe 2",
+    "medicines": [
+      "Metformin"
+    ]
+  },
+  "facts": {
+    "plan": "Care Bronze",
+    "policy_start": "2026-01-01",
+    "policy_end": "2026-12-31",
+    "visit_date": "2026-11-29",
+    "diagnosis_code": "E11.9",
+    "invoice_number": "INV-15474",
+    "items": [
+      {
+        "label": "Konsultasi dokter spesialis",
+        "category": "consultation",
+        "amount": 390000
+      },
+      {
+        "label": "Kolesterol total",
+        "category": "laboratory",
+        "amount": 85000
+      },
+      {
+        "label": "HbA1c",
+        "category": "laboratory",
+        "amount": 190000
+      },
+      {
+        "label": "Obat",
+        "category": "medicine",
+        "amount": 440000
+      }
+    ],
+    "receipt_total": 1105000,
+    "tests": [
+      "Kolesterol total",
+      "HbA1c"
+    ],
+    "unreadable": [],
+    "earlier_invoices": [
+      "INV-46659"
+    ],
+    "earlier_tests": []
+  },
+  "fields": {
+    "member_name": "Bayu Lestari",
+    "visit_date": "2026-11-29",
+    "diagnosis": "Type 2 diabetes",
+    "total_billed": "1105000",
+    "policy_number": "CB-9946-5431",
+    "provider": "Klinik Cempaka",
+    "receipt_number": "C-339141",
+    "invoice_number": "INV-15474",
+    "billed_items": "Konsultasi dokter spesialis, Kolesterol total, HbA1c, Obat",
+    "diagnosis_code": "E11.9",
+    "tests_and_treatment": "Kolesterol total, HbA1c",
+    "medicines": "Metformin",
+    "doctor": "dr. Lina Kartika",
+    "doctor_signature": "Present"
+  },
+  "expected": {
+    "amount": {
+      "billed": 1105000,
+      "not_covered": 0,
+      "unclear": 0,
+      "copay_percent": 10,
+      "copay": 110500,
+      "over_limit": 0,
+      "payable": 994500
+    },
+    "lane": "Ready",
+    "flagged_clauses": {}
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "id": "SC-008",
+  "split": "held_back",
+  "kind": "one_not_covered",
+  "documents": {
+    "layout": "c",
+    "clinic": "Klinik Sehat Bersama",
+    "city": "Surabaya",
+    "diagnosis_id": "Demam tifoid",
+    "medicines": [
+      "Sefiksim",
+      "Parasetamol"
+    ]
+  },
+  "facts": {
+    "plan": "Care Gold",
+    "policy_start": "2026-01-01",
+    "policy_end": "2026-12-31",
+    "visit_date": "2026-10-02",
+    "diagnosis_code": "A01.0",
+    "invoice_number": "INV-31034",
+    "items": [
+      {
+        "label": "Konsultasi dokter umum",
+        "category": "consultation",
+        "amount": 210000
+      },
+      {
+        "label": "Widal",
+        "category": "laboratory",
+        "amount": 125000
+      },
+      {
+        "label": "Darah lengkap",
+        "category": "laboratory",
+        "amount": 150000
+      },
+      {
+        "label": "Biaya administrasi",
+        "category": "admin",
+        "amount": 40000
+      },
+      {
+        "label": "Obat",
+        "category": "medicine",
+        "amount": 440000
+      }
+    ],
+    "receipt_total": 965000,
+    "tests": [
+      "Widal",
+      "Darah lengkap"
+    ],
+    "unreadable": [],
+    "earlier_invoices": [
+      "INV-85386",
+      "INV-40473"
+    ],
+    "earlier_tests": []
+  },
+  "fields": {
+    "member_name": "Wulan Pratama",
+    "visit_date": "2026-10-02",
+    "diagnosis": "Typhoid fever",
+    "total_billed": "965000",
+    "policy_number": "CG-3287-2059",
+    "provider": "Klinik Sehat Bersama",
+    "receipt_number": "SB-105155",
+    "invoice_number": "INV-31034",
+    "billed_items": "Konsultasi dokter umum, Widal, Darah lengkap, Biaya administrasi, Obat",
+    "diagnosis_code": "A01.0",
+    "tests_and_treatment": "Widal, Darah lengkap",
+    "medicines": "Sefiksim, Parasetamol",
+    "doctor": "dr. Taufik Hidayat",
+    "doctor_signature": "Present"
+  },
+  "expected": {
+    "amount": {
+      "billed": 965000,
+      "not_covered": 40000,
+      "unclear": 0,
+      "copay_percent": 0,
+      "copay": 0,
+      "over_limit": 0,
+      "payable": 925000
+    },
+    "lane": "Ready",
+    "flagged_clauses": {
+      "7.3": "fail"
+    }
+  }
+}

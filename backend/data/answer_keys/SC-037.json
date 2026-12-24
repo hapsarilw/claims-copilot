@@ -1,0 +1,79 @@
+{
+  "id": "SC-037",
+  "split": "tune",
+  "kind": "clean",
+  "documents": {
+    "layout": "b",
+    "clinic": "Klinik Kenanga Medika",
+    "city": "Bandung",
+    "diagnosis_id": "ISPA",
+    "medicines": [
+      "Parasetamol",
+      "Ambroksol"
+    ]
+  },
+  "facts": {
+    "plan": "Care Silver",
+    "policy_start": "2026-01-01",
+    "policy_end": "2026-12-31",
+    "visit_date": "2026-12-15",
+    "diagnosis_code": "J06.9",
+    "invoice_number": "INV-28205",
+    "items": [
+      {
+        "label": "Konsultasi dokter umum",
+        "category": "consultation",
+        "amount": 250000
+      },
+      {
+        "label": "Darah lengkap",
+        "category": "laboratory",
+        "amount": 140000
+      },
+      {
+        "label": "Obat",
+        "category": "medicine",
+        "amount": 215000
+      }
+    ],
+    "receipt_total": 605000,
+    "tests": [
+      "Darah lengkap"
+    ],
+    "unreadable": [],
+    "earlier_invoices": [
+      "INV-18087",
+      "INV-46974"
+    ],
+    "earlier_tests": []
+  },
+  "fields": {
+    "member_name": "Rina Saputra",
+    "visit_date": "2026-12-15",
+    "diagnosis": "Acute upper respiratory infection",
+    "total_billed": "605000",
+    "policy_number": "CS-3558-3017",
+    "provider": "Klinik Kenanga Medika",
+    "receipt_number": "KM-629248",
+    "invoice_number": "INV-28205",
+    "billed_items": "Konsultasi dokter umum, Darah lengkap, Obat",
+    "diagnosis_code": "J06.9",
+    "tests_and_treatment": "Darah lengkap",
+    "medicines": "Parasetamol, Ambroksol",
+    "doctor": "dr. Lina Kartika",
+    "doctor_signature": "Present"
+  },
+  "expected": {
+    "amount": {
+      "billed": 605000,
+      "not_covered": 0,
+      "unclear": 0,
+      "copay_percent": 5,
+      "copay": 30250,
+      "over_limit": 0,
+      "payable": 574750
+    },
+    "lane": "Ready",
+    "flagged_clauses": {}
+  }
+}

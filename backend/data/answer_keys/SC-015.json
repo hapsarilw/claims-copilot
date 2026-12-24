@@ -1,0 +1,89 @@
+{
+  "id": "SC-015",
+  "split": "tune",
+  "kind": "one_not_covered",
+  "documents": {
+    "layout": "a",
+    "clinic": "Klinik Cempaka",
+    "city": "Yogyakarta",
+    "diagnosis_id": "Demam tifoid",
+    "medicines": [
+      "Sefiksim",
+      "Parasetamol"
+    ]
+  },
+  "facts": {
+    "plan": "Care Bronze",
+    "policy_start": "2026-01-01",
+    "policy_end": "2026-12-31",
+    "visit_date": "2026-11-14",
+    "diagnosis_code": "A01.0",
+    "invoice_number": "INV-67120",
+    "items": [
+      {
+        "label": "Konsultasi dokter umum",
+        "category": "consultation",
+        "amount": 285000
+      },
+      {
+        "label": "Widal",
+        "category": "laboratory",
+        "amount": 95000
+      },
+      {
+        "label": "Darah lengkap",
+        "category": "laboratory",
+        "amount": 155000
+      },
+      {
+        "label": "Multivitamin",
+        "category": "vitamin",
+        "amount": 190000
+      },
+      {
+        "label": "Obat",
+        "category": "medicine",
+        "amount": 360000
+      }
+    ],
+    "receipt_total": 1085000,
+    "tests": [
+      "Widal",
+      "Darah lengkap"
+    ],
+    "unreadable": [],
+    "earlier_invoices": [],
+    "earlier_tests": []
+  },
+  "fields": {
+    "member_name": "Sari Lestari",
+    "visit_date": "2026-11-14",
+    "diagnosis": "Typhoid fever",
+    "total_billed": "1085000",
+    "policy_number": "CB-2066-5829",
+    "provider": "Klinik Cempaka",
+    "receipt_number": "C-554400",
+    "invoice_number": "INV-67120",
+    "billed_items": "Konsultasi dokter umum, Widal, Darah lengkap, Multivitamin, Obat",
+    "diagnosis_code": "A01.0",
+    "tests_and_treatment": "Widal, Darah lengkap",
+    "medicines": "Sefiksim, Parasetamol",
+    "doctor": "dr. Sinta Maharani",
+    "doctor_signature": "Present"
+  },
+  "expected": {
+    "amount": {
+      "billed": 1085000,
+      "not_covered": 190000,
+      "unclear": 0,
+      "copay_percent": 10,
+      "copay": 89500,
+      "over_limit": 0,
+      "payable": 805500
+    },
+    "lane": "Ready",
+    "flagged_clauses": {
+      "7.2": "fail"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "id": "SC-028",
+  "split": "held_back",
+  "kind": "clean",
+  "documents": {
+    "layout": "b",
+    "clinic": "Klinik Anggrek Husada",
+    "city": "Medan",
+    "diagnosis_id": "Demam dengue",
+    "medicines": [
+      "Parasetamol",
+      "Oralit"
+    ]
+  },
+  "facts": {
+    "plan": "Care Silver",
+    "policy_start": "2026-01-01",
+    "policy_end": "2026-12-31",
+    "visit_date": "2026-11-29",
+    "diagnosis_code": "A90",
+    "invoice_number": "INV-43842",
+    "items": [
+      {
+        "label": "Konsultasi dokter umum",
+        "category": "consultation",
+        "amount": 265000
+      },
+      {
+        "label": "NS1 dengue",
+        "category": "laboratory",
+        "amount": 310000
+      },
+      {
+        "label": "Obat",
+        "category": "medicine",
+        "amount": 375000
+      }
+    ],
+    "receipt_total": 950000,
+    "tests": [
+      "NS1 dengue"
+    ],
+    "unreadable": [],
+    "earlier_invoices": [
+      "INV-15289"
+    ],
+    "earlier_tests": []
+  },
+  "fields": {
+    "member_name": "Indah Wibowo",
+    "visit_date": "2026-11-29",
+    "diagnosis": "Dengue fever",
+    "total_billed": "950000",
+    "policy_number": "CS-2520-9662",
+    "provider": "Klinik Anggrek Husada",
+    "receipt_number": "AH-939975",
+    "invoice_number": "INV-43842",
+    "billed_items": "Konsultasi dokter umum, NS1 dengue, Obat",
+    "diagnosis_code": "A90",
+    "tests_and_treatment": "NS1 dengue",
+    "medicines": "Parasetamol, Oralit",
+    "doctor": "dr. Melinda Sari",
+    "doctor_signature": "Present"
+  },
+  "expected": {
+    "amount": {
+      "billed": 950000,
+      "not_covered": 0,
+      "unclear": 0,
+      "copay_percent": 5,
+      "copay": 47500,
+      "over_limit": 0,
+      "payable": 902500
+    },
+    "lane": "Ready",
+    "flagged_clauses": {}
+  }
+}

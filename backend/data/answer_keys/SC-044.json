@@ -1,0 +1,81 @@
+{
+  "id": "SC-044",
+  "split": "tune",
+  "kind": "invoice_used",
+  "documents": {
+    "layout": "c",
+    "clinic": "Klinik Sehat Bersama",
+    "city": "Surabaya",
+    "diagnosis_id": "ISPA",
+    "medicines": [
+      "Parasetamol",
+      "Ambroksol"
+    ]
+  },
+  "facts": {
+    "plan": "Care Gold",
+    "policy_start": "2026-01-01",
+    "policy_end": "2026-12-31",
+    "visit_date": "2026-10-27",
+    "diagnosis_code": "J06.9",
+    "invoice_number": "INV-87742",
+    "items": [
+      {
+        "label": "Konsultasi dokter umum",
+        "category": "consultation",
+        "amount": 205000
+      },
+      {
+        "label": "Darah lengkap",
+        "category": "laboratory",
+        "amount": 135000
+      },
+      {
+        "label": "Obat",
+        "category": "medicine",
+        "amount": 100000
+      }
+    ],
+    "receipt_total": 440000,
+    "tests": [
+      "Darah lengkap"
+    ],
+    "unreadable": [],
+    "earlier_invoices": [
+      "INV-23866",
+      "INV-87742"
+    ],
+    "earlier_tests": []
+  },
+  "fields": {
+    "member_name": "Sri Hidayat",
+    "visit_date": "2026-10-27",
+    "diagnosis": "Acute upper respiratory infection",
+    "total_billed": "440000",
+    "policy_number": "CG-4454-2391",
+    "provider": "Klinik Sehat Bersama",
+    "receipt_number": "SB-988109",
+    "invoice_number": "INV-87742",
+    "billed_items": "Konsultasi dokter umum, Darah lengkap, Obat",
+    "diagnosis_code": "J06.9",
+    "tests_and_treatment": "Darah lengkap",
+    "medicines": "Parasetamol, Ambroksol",
+    "doctor": "dr. Intan Permata",
+    "doctor_signature": "Present"
+  },
+  "expected": {
+    "amount": {
+      "billed": 440000,
+      "not_covered": 440000,
+      "unclear": 0,
+      "copay_percent": 0,
+      "copay": 0,
+      "over_limit": 0,
+      "payable": 0
+    },
+    "lane": "Check",
+    "flagged_clauses": {
+      "8.1": "fail"
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "SC-017",
+  "split": "tune",
+  "kind": "hard_to_read",
+  "documents": {
+    "layout": "c",
+    "clinic": "Klinik Teratai",
+    "city": "Semarang",
+    "diagnosis_id": "Gastritis",
+    "medicines": [
+      "Omeprazol",
+      "Antasida"
+    ]
+  },
+  "facts": {
+    "plan": "Care Gold",
+    "policy_start": "2026-01-01",
+    "policy_end": "2026-12-31",
+    "visit_date": "2026-10-27",
+    "diagnosis_code": "K29.7",
+    "invoice_number": "INV-69535",
+    "items": [
+      {
+        "label": "Konsultasi dokter umum",
+        "category": "consultation",
+        "amount": 200000
+      },
+      {
+        "label": "Darah lengkap",
+        "category": "laboratory",
+        "amount": 140000
+      },
+      {
+        "label": "Obat",
+        "category": "medicine",
+        "amount": 125000
+      }
+    ],
+    "receipt_total": 465000,
+    "tests": [
+      "Darah lengkap"
+    ],
+    "unreadable": [
+      "total_billed"
+    ],
+    "earlier_invoices": [
+      "INV-63404",
+      "INV-28420"
+    ],
+    "earlier_tests": []
+  },
+  "fields": {
+    "member_name": "Indah Gunawan",
+    "visit_date": "2026-10-27",
+    "diagnosis": "Gastritis",
+    "total_billed": null,
+    "policy_number": "CG-5703-5944",
+    "provider": "Klinik Teratai",
+    "receipt_number": "T-104719",
+    "invoice_number": "INV-69535",
+    "billed_items": "Konsultasi dokter umum, Darah lengkap, Obat",
+    "diagnosis_code": "K29.7",
+    "tests_and_treatment": "Darah lengkap",
+    "medicines": "Omeprazol, Antasida",
+    "doctor": "dr. Yoga Aditya",
+    "doctor_signature": "Present"
+  },
+  "expected": {
+    "amount": {
+      "billed": 465000,
+      "not_covered": 0,
+      "unclear": 0,
+      "copay_percent": 0,
+      "copay": 0,
+      "over_limit": 0,
+      "payable": 465000
+    },
+    "lane": "Check",
+    "flagged_clauses": {}
+  }
+}

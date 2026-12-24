@@ -1,0 +1,85 @@
+{
+  "id": "SC-011",
+  "split": "held_back",
+  "kind": "one_not_covered",
+  "documents": {
+    "layout": "c",
+    "clinic": "Klinik Teratai",
+    "city": "Semarang",
+    "diagnosis_id": "Infeksi saluran kemih",
+    "medicines": [
+      "Siprofloksasin"
+    ]
+  },
+  "facts": {
+    "plan": "Care Gold",
+    "policy_start": "2026-01-01",
+    "policy_end": "2026-12-31",
+    "visit_date": "2026-10-12",
+    "diagnosis_code": "N39.0",
+    "invoice_number": "INV-93917",
+    "items": [
+      {
+        "label": "Konsultasi dokter umum",
+        "category": "consultation",
+        "amount": 260000
+      },
+      {
+        "label": "Urinalisis",
+        "category": "laboratory",
+        "amount": 90000
+      },
+      {
+        "label": "Krim pencerah wajah",
+        "category": "cosmetic",
+        "amount": 215000
+      },
+      {
+        "label": "Obat",
+        "category": "medicine",
+        "amount": 140000
+      }
+    ],
+    "receipt_total": 705000,
+    "tests": [
+      "Urinalisis"
+    ],
+    "unreadable": [],
+    "earlier_invoices": [
+      "INV-27252",
+      "INV-10674"
+    ],
+    "earlier_tests": []
+  },
+  "fields": {
+    "member_name": "Lestari Saputra",
+    "visit_date": "2026-10-12",
+    "diagnosis": "Urinary tract infection",
+    "total_billed": "705000",
+    "policy_number": "CG-7614-4933",
+    "provider": "Klinik Teratai",
+    "receipt_number": "T-313022",
+    "invoice_number": "INV-93917",
+    "billed_items": "Konsultasi dokter umum, Urinalisis, Krim pencerah wajah, Obat",
+    "diagnosis_code": "N39.0",
+    "tests_and_treatment": "Urinalisis",
+    "medicines": "Siprofloksasin",
+    "doctor": "dr. Sinta Maharani",
+    "doctor_signature": "Present"
+  },
+  "expected": {
+    "amount": {
+      "billed": 705000,
+      "not_covered": 215000,
+      "unclear": 0,
+      "copay_percent": 0,
+      "copay": 0,
+      "over_limit": 0,
+      "payable": 490000
+    },
+    "lane": "Ready",
+    "flagged_clauses": {
+      "7.1": "fail"
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "id": "SC-016",
+  "split": "held_back",
+  "kind": "one_not_covered",
+  "documents": {
+    "layout": "b",
+    "clinic": "Klinik Anggrek Husada",
+    "city": "Medan",
+    "diagnosis_id": "ISPA",
+    "medicines": [
+      "Parasetamol",
+      "Ambroksol"
+    ]
+  },
+  "facts": {
+    "plan": "Care Silver",
+    "policy_start": "2026-01-01",
+    "policy_end": "2026-12-31",
+    "visit_date": "2026-10-11",
+    "diagnosis_code": "J06.9",
+    "invoice_number": "INV-69205",
+    "items": [
+      {
+        "label": "Konsultasi dokter spesialis",
+        "category": "consultation",
+        "amount": 310000
+      },
+      {
+        "label": "Darah lengkap",
+        "category": "laboratory",
+        "amount": 155000
+      },
+      {
+        "label": "Kartu berobat",
+        "category": "admin",
+        "amount": 20000
+      },
+      {
+        "label": "Obat",
+        "category": "medicine",
+        "amount": 225000
+      }
+    ],
+    "receipt_total": 710000,
+    "tests": [
+      "Darah lengkap"
+    ],
+    "unreadable": [],
+    "earlier_invoices": [
+      "INV-94527",
+      "INV-98929"
+    ],
+    "earlier_tests": []
+  },
+  "fields": {
+    "member_name": "Rina Nugroho",
+    "visit_date": "2026-10-11",
+    "diagnosis": "Acute upper respiratory infection",
+    "total_billed": "710000",
+    "policy_number": "CS-1990-7662",
+    "provider": "Klinik Anggrek Husada",
+    "receipt_number": "AH-658298",
+    "invoice_number": "INV-69205",
+    "billed_items": "Konsultasi dokter spesialis, Darah lengkap, Kartu berobat, Obat",
+    "diagnosis_code": "J06.9",
+    "tests_and_treatment": "Darah lengkap",
+    "medicines": "Parasetamol, Ambroksol",
+    "doctor": "dr. Melinda Sari",
+    "doctor_signature": "Present"
+  },
+  "expected": {
+    "amount": {
+      "billed": 710000,
+      "not_covered": 20000,
+      "unclear": 0,
+      "copay_percent": 5,
+      "copay": 34500,
+      "over_limit": 0,
+      "payable": 655500
+    },
+    "lane": "Ready",
+    "flagged_clauses": {
+      "7.3": "fail"
+    }
+  }
+}

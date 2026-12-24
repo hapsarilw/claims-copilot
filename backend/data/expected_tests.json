@@ -1,0 +1,12 @@
+{
+  "note": "Example rules for the demo. A medical adviser must write and approve the real ones.",
+  "by_diagnosis_code": {
+    "A90": ["NS1 dengue", "Darah lengkap"],
+    "A01.0": ["Widal", "Darah lengkap"],
+    "J06.9": ["Darah lengkap"],
+    "K29.7": ["Darah lengkap"],
+    "N39.0": ["Urinalisis", "Darah lengkap"],
+    "E11.9": ["Gula darah", "Kolesterol total", "HbA1c"],
+    "J18.9": ["Rontgen dada", "Darah lengkap"]
+  }
+}

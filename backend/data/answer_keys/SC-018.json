@@ -1,0 +1,77 @@
+{
+  "id": "SC-018",
+  "split": "held_back",
+  "kind": "policy_inactive",
+  "documents": {
+    "layout": "a",
+    "clinic": "Klinik Melati",
+    "city": "Makassar",
+    "diagnosis_id": "Infeksi saluran kemih",
+    "medicines": [
+      "Siprofloksasin"
+    ]
+  },
+  "facts": {
+    "plan": "Care Bronze",
+    "policy_start": "2025-09-09",
+    "policy_end": "2026-09-08",
+    "visit_date": "2026-10-06",
+    "diagnosis_code": "N39.0",
+    "invoice_number": "INV-12927",
+    "items": [
+      {
+        "label": "Konsultasi dokter spesialis",
+        "category": "consultation",
+        "amount": 360000
+      },
+      {
+        "label": "Urinalisis",
+        "category": "laboratory",
+        "amount": 100000
+      },
+      {
+        "label": "Obat",
+        "category": "medicine",
+        "amount": 335000
+      }
+    ],
+    "receipt_total": 795000,
+    "tests": [
+      "Urinalisis"
+    ],
+    "unreadable": [],
+    "earlier_invoices": [],
+    "earlier_tests": []
+  },
+  "fields": {
+    "member_name": "Joko Rahayu",
+    "visit_date": "2026-10-06",
+    "diagnosis": "Urinary tract infection",
+    "total_billed": "795000",
+    "policy_number": "CB-6474-4163",
+    "provider": "Klinik Melati",
+    "receipt_number": "M-665328",
+    "invoice_number": "INV-12927",
+    "billed_items": "Konsultasi dokter spesialis, Urinalisis, Obat",
+    "diagnosis_code": "N39.0",
+    "tests_and_treatment": "Urinalisis",
+    "medicines": "Siprofloksasin",
+    "doctor": "dr. Lina Kartika",
+    "doctor_signature": "Present"
+  },
+  "expected": {
+    "amount": {
+      "billed": 795000,
+      "not_covered": 795000,
+      "unclear": 0,
+      "copay_percent": 10,
+      "copay": 0,
+      "over_limit": 0,
+      "payable": 0
+    },
+    "lane": "Check",
+    "flagged_clauses": {
+      "2.1": "fail"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+-r requirements.txt
+
+# Only to draw the sample documents: tools/make_documents.py
+playwright==1.66.1

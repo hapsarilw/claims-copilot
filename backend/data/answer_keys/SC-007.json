@@ -1,0 +1,87 @@
+{
+  "id": "SC-007",
+  "split": "held_back",
+  "kind": "hard_to_read",
+  "documents": {
+    "layout": "b",
+    "clinic": "Klinik Kenanga Medika",
+    "city": "Bandung",
+    "diagnosis_id": "Demam dengue",
+    "medicines": [
+      "Parasetamol",
+      "Oralit"
+    ]
+  },
+  "facts": {
+    "plan": "Care Silver",
+    "policy_start": "2026-01-01",
+    "policy_end": "2026-12-31",
+    "visit_date": "2026-11-22",
+    "diagnosis_code": "A90",
+    "invoice_number": "INV-77384",
+    "items": [
+      {
+        "label": "Konsultasi dokter spesialis",
+        "category": "consultation",
+        "amount": 355000
+      },
+      {
+        "label": "NS1 dengue",
+        "category": "laboratory",
+        "amount": 280000
+      },
+      {
+        "label": "Darah lengkap",
+        "category": "laboratory",
+        "amount": 155000
+      },
+      {
+        "label": "Obat",
+        "category": "medicine",
+        "amount": 385000
+      }
+    ],
+    "receipt_total": 1175000,
+    "tests": [
+      "NS1 dengue",
+      "Darah lengkap"
+    ],
+    "unreadable": [
+      "visit_date"
+    ],
+    "earlier_invoices": [
+      "INV-39186",
+      "INV-13286"
+    ],
+    "earlier_tests": []
+  },
+  "fields": {
+    "member_name": "Agus Maharani",
+    "visit_date": null,
+    "diagnosis": "Dengue fever",
+    "total_billed": "1175000",
+    "policy_number": "CS-4924-2221",
+    "provider": "Klinik Kenanga Medika",
+    "receipt_number": "KM-952041",
+    "invoice_number": "INV-77384",
+    "billed_items": "Konsultasi dokter spesialis, NS1 dengue, Darah lengkap, Obat",
+    "diagnosis_code": "A90",
+    "tests_and_treatment": "NS1 dengue, Darah lengkap",
+    "medicines": "Parasetamol, Oralit",
+    "doctor": "dr. Taufik Hidayat",
+    "doctor_signature": "Present"
+  },
+  "expected": {
+    "amount": {
+      "billed": 1175000,
+      "not_covered": 0,
+      "unclear": 0,
+      "copay_percent": 5,
+      "copay": 58750,
+      "over_limit": 0,
+      "payable": 1116250
+    },
+    "lane": "Check",
+    "flagged_clauses": {}
+  }
+}

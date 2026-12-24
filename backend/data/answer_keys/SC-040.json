@@ -1,0 +1,83 @@
+{
+  "id": "SC-040",
+  "split": "held_back",
+  "kind": "totals_mismatch",
+  "documents": {
+    "layout": "b",
+    "clinic": "Klinik Anggrek Husada",
+    "city": "Medan",
+    "diagnosis_id": "Diabetes melitus tipe 2",
+    "medicines": [
+      "Metformin"
+    ]
+  },
+  "facts": {
+    "plan": "Care Silver",
+    "policy_start": "2026-01-01",
+    "policy_end": "2026-12-31",
+    "visit_date": "2026-10-11",
+    "diagnosis_code": "E11.9",
+    "invoice_number": "INV-17828",
+    "items": [
+      {
+        "label": "Konsultasi dokter umum",
+        "category": "consultation",
+        "amount": 250000
+      },
+      {
+        "label": "Gula darah",
+        "category": "laboratory",
+        "amount": 65000
+      },
+      {
+        "label": "Kolesterol total",
+        "category": "laboratory",
+        "amount": 80000
+      },
+      {
+        "label": "Obat",
+        "category": "medicine",
+        "amount": 200000
+      }
+    ],
+    "receipt_total": 545000,
+    "tests": [
+      "Gula darah",
+      "Kolesterol total"
+    ],
+    "unreadable": [],
+    "earlier_invoices": [
+      "INV-15529"
+    ],
+    "earlier_tests": []
+  },
+  "fields": {
+    "member_name": "Arif Gunawan",
+    "visit_date": "2026-10-11",
+    "diagnosis": "Type 2 diabetes",
+    "total_billed": "545000",
+    "policy_number": "CS-1869-5346",
+    "provider": "Klinik Anggrek Husada",
+    "receipt_number": "AH-323866",
+    "invoice_number": "INV-17828",
+    "billed_items": "Konsultasi dokter umum, Gula darah, Kolesterol total, Obat",
+    "diagnosis_code": "E11.9",
+    "tests_and_treatment": "Gula darah, Kolesterol total",
+    "medicines": "Metformin",
+    "doctor": "dr. Sinta Maharani",
+    "doctor_signature": "Present"
+  },
+  "expected": {
+    "amount": {
+      "billed": 595000,
+      "not_covered": 0,
+      "unclear": 0,
+      "copay_percent": 5,
+      "copay": 29750,
+      "over_limit": 0,
+      "payable": 565250
+    },
+    "lane": "Check",
+    "flagged_clauses": {}
+  }
+}

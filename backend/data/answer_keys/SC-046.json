@@ -1,0 +1,83 @@
+{
+  "id": "SC-046",
+  "split": "held_back",
+  "kind": "policy_inactive",
+  "documents": {
+    "layout": "b",
+    "clinic": "Klinik Anggrek Husada",
+    "city": "Medan",
+    "diagnosis_id": "Infeksi saluran kemih",
+    "medicines": [
+      "Siprofloksasin"
+    ]
+  },
+  "facts": {
+    "plan": "Care Silver",
+    "policy_start": "2025-10-06",
+    "policy_end": "2026-10-05",
+    "visit_date": "2026-10-29",
+    "diagnosis_code": "N39.0",
+    "invoice_number": "INV-65000",
+    "items": [
+      {
+        "label": "Konsultasi dokter spesialis",
+        "category": "consultation",
+        "amount": 315000
+      },
+      {
+        "label": "Urinalisis",
+        "category": "laboratory",
+        "amount": 75000
+      },
+      {
+        "label": "Darah lengkap",
+        "category": "laboratory",
+        "amount": 170000
+      },
+      {
+        "label": "Obat",
+        "category": "medicine",
+        "amount": 205000
+      }
+    ],
+    "receipt_total": 765000,
+    "tests": [
+      "Urinalisis",
+      "Darah lengkap"
+    ],
+    "unreadable": [],
+    "earlier_invoices": [],
+    "earlier_tests": []
+  },
+  "fields": {
+    "member_name": "Dimas Kusuma",
+    "visit_date": "2026-10-29",
+    "diagnosis": "Urinary tract infection",
+    "total_billed": "765000",
+    "policy_number": "CS-2250-1096",
+    "provider": "Klinik Anggrek Husada",
+    "receipt_number": "AH-593746",
+    "invoice_number": "INV-65000",
+    "billed_items": "Konsultasi dokter spesialis, Urinalisis, Darah lengkap, Obat",
+    "diagnosis_code": "N39.0",
+    "tests_and_treatment": "Urinalisis, Darah lengkap",
+    "medicines": "Siprofloksasin",
+    "doctor": "dr. Taufik Hidayat",
+    "doctor_signature": "Present"
+  },
+  "expected": {
+    "amount": {
+      "billed": 765000,
+      "not_covered": 765000,
+      "unclear": 0,
+      "copay_percent": 5,
+      "copay": 0,
+      "over_limit": 0,
+      "payable": 0
+    },
+    "lane": "Check",
+    "flagged_clauses": {
+      "2.1": "fail"
+    }
+  }
+}
