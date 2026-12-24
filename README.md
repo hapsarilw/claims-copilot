@@ -50,8 +50,8 @@ The other commands below are written for macOS or Linux. On Windows, type `.venv
 
 1. Look at the receipt, and zoom in on the date. It is smudged, so it could be 14 or 19 December.
 2. Open **Medical summary** to see the date there.
-3. Select **Confirm 14 Dec 2026**, then **Approve and pay**.
-4. Read the **Record** below the policy checks. It shows who did what, and when.
+3. Select **Confirm date**, then **Approve and pay**.
+4. Read the **Record** at the bottom. It shows who did what, and when.
 
 To start again, run this in `backend`, then refresh the page:
 

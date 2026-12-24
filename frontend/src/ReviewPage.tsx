@@ -12,61 +12,63 @@ import { Shell } from "./components/Shell";
 import { useClaim } from "./useClaim";
 
 export function ReviewPage({ claimId }: { claimId: string }) {
-  const { claim, audit, error, busy, confirm, decide, dismiss, reload } = useClaim(claimId);
+  const { claim, audit, error, busy, confirm, decide, dismiss } = useClaim(claimId);
   const [page, setPage] = useState<Page>("receipt");
 
   if (!claim) {
     return (
-      <Shell
-        band={
-          <div className="claim-head">
-            <h1>Claim {claimId}</h1>
-          </div>
-        }
-      >
-        {error ? (
-          <div className="message" role="alert">
-            <p>{error}</p>
-            <button type="button" onClick={reload}>
-              Try again
-            </button>
-          </div>
-        ) : (
-          <p role="status">Loading the claim</p>
-        )}
+      <Shell crumb={claimId}>
+        <main className="content">
+          {error ? (
+            <div className="banner refused rise" role="alert">
+              <Icon name="alert" />
+              <span>{error}</span>
+            </div>
+          ) : (
+            <div className="loading" role="status" aria-label="Loading the claim">
+              <div className="skeleton hero-skeleton" />
+              <div className="board">
+                <div className="skeleton tall" />
+                <div className="skeleton tall" />
+                <div className="skeleton tall" />
+              </div>
+            </div>
+          )}
+        </main>
       </Shell>
     );
   }
 
-  function showPage(next: Page) {
-    setPage(next);
-    // On a narrow screen the document is above the fields, out of sight.
-    document.getElementById("documents")?.scrollIntoView({ block: "nearest" });
-  }
-
   return (
-    <Shell band={<ClaimHeader claim={claim} />}>
-      {error && (
-        <div className="message" role="alert">
-          <p>{error}</p>
-          <button type="button" className="plain" aria-label="Close message" onClick={dismiss}>
-            <Icon name="close" />
-          </button>
-        </div>
-      )}
+    <Shell crumb={claim.id}>
+      <main className="content">
+        <ClaimHeader claim={claim} />
 
-      <div className="desk">
-        <DocumentPanel documents={claim.documents} page={page} onPage={setPage} />
-        <div className="sheet">
-          <FieldsPanel fields={claim.fields} canEdit={claim.status === "open" && !busy} onConfirm={confirm} onPage={showPage} />
-          <ChecksPanel checks={claim.checks} />
-          <AuditPanel events={audit} />
+        {error && (
+          // The key replays the animation when a second, different refusal arrives.
+          <div key={error} className="banner refused" role="alert">
+            <Icon name="alert" />
+            <span>{error}</span>
+            <button type="button" className="icon-button" aria-label="Close message" onClick={dismiss}>
+              <Icon name="x" size={16} />
+            </button>
+          </div>
+        )}
+
+        <div className="board">
+          <DocumentPanel documents={claim.documents} page={page} onPage={setPage} />
+          <div className="stack">
+            <FieldsPanel fields={claim.fields} canEdit={claim.status === "open" && !busy} onConfirm={confirm} onPage={setPage} />
+            <ChecksPanel checks={claim.checks} />
+          </div>
+          <div className="stack">
+            <AmountPanel amount={claim.amount} />
+            <DecisionPanel claim={claim} busy={busy} onDecide={decide} />
+          </div>
         </div>
-        <aside className="slip" aria-label="Payment and decision">
-          <AmountPanel amount={claim.amount} />
-          <DecisionPanel claim={claim} busy={busy} onDecide={decide} />
-        </aside>
-      </div>
+
+        <AuditPanel events={audit} />
+      </main>
     </Shell>
   );
 }

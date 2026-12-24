@@ -1,45 +1,48 @@
 import type { Claim } from "../api/client";
+import { Icon, type IconName } from "./Icon";
 
-type Check = Claim["checks"][number];
-const RESULT: Record<Check["result"], string> = { pass: "Pass", fail: "Fail", unclear: "Unclear" };
+const RESULT: Record<Claim["checks"][number]["result"], { label: string; icon: IconName }> = {
+  pass: { label: "Pass", icon: "check" },
+  fail: { label: "Fail", icon: "x" },
+  unclear: { label: "Unclear", icon: "alert" },
+};
 
-/** What needs the assessor's eye is open. The clauses that passed are one click away. */
-export function ChecksPanel({ checks }: { checks: Check[] }) {
-  const flagged = checks.filter((check) => check.result !== "pass");
-  const passed = checks.filter((check) => check.result === "pass");
+export function ChecksPanel({ checks }: { checks: Claim["checks"] }) {
+  const passed = checks.filter((check) => check.result === "pass").length;
 
   return (
-    <section>
-      <h2>Policy checks</h2>
-      {flagged.length > 0 && <CheckList checks={flagged} />}
-      {passed.length > 0 && (
-        <details className="passed">
-          <summary>
-            {passed.length} {flagged.length > 0 && "other "}
-            {passed.length === 1 ? "clause" : "clauses"} passed
-          </summary>
-          <CheckList checks={passed} />
-        </details>
-      )}
+    <section className="card rise">
+      <div className="card-head">
+        <h2>
+          <Icon name="shield" />
+          Policy checks
+        </h2>
+        <span className="count">
+          {passed}/{checks.length} pass
+        </span>
+      </div>
+
+      <ul className="checks">
+        {checks.map((check) => (
+          <li key={check.clause} className={`check check-${check.result}`}>
+            {/* A failed check shows its clause straight away. */}
+            <details open={check.result !== "pass"}>
+              <summary>
+                <span className={`result result-${check.result}`}>
+                  <Icon name={RESULT[check.result].icon} size={13} />
+                  {RESULT[check.result].label}
+                </span>
+                <span className="check-text">{check.summary}</span>
+                <span className="clause">§ {check.clause}</span>
+                <span className="turn">
+                  <Icon name="chevron" size={14} />
+                </span>
+              </summary>
+              <blockquote>{check.clause_text}</blockquote>
+            </details>
+          </li>
+        ))}
+      </ul>
     </section>
-  );
-}
-
-function CheckList({ checks }: { checks: Check[] }) {
-  return (
-    <ul className="checks">
-      {checks.map((check) => (
-        // One clause can flag two items, so the clause alone is not a unique key.
-        <li key={`${check.clause} ${check.summary}`}>
-          <strong className={check.result}>{RESULT[check.result]}</strong>
-          <div>
-            <p>{check.summary}</p>
-            <p className="clause">
-              Clause {check.clause}: {check.clause_text}
-            </p>
-          </div>
-        </li>
-      ))}
-    </ul>
   );
 }
