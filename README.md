@@ -2,7 +2,7 @@
 
 A review screen for health insurance claims. The copilot prepares the claim, and a person makes every decision.
 
-This is week 2 of 5. The screen, the service and the safety rules work for one sample claim, and a rules engine works out the amount and the lane from 12 policy clauses. There is no AI yet. The insurer, the people and the documents are all invented.
+This is week 3 of 5. The screen, the service and the safety rules work for one sample claim, and a rules engine works out the amount and the lane from 12 policy clauses. The script that will score the AI is ready, but there is no AI yet. The insurer, the people and the documents are all invented.
 
 **Week 1 finish line:** the server refuses an approval while the visit date is in doubt.
 
@@ -102,6 +102,27 @@ cd backend
 
 The pictures go to `documents/SC-001/` and onwards. They are not in git, because the second command draws them again in a few seconds. Playwright uses the Chrome on your computer; without Chrome, run `.venv/bin/python -m playwright install chromium` first.
 
+## Score the AI reader
+
+The scoring script came before the first prompt, so every prompt gets a score. A run is a folder with one reading for each claim, such as `data/readings/first-prompt/SC-001.json`. Score it from `backend`:
+
+```bash
+.venv/bin/python -m tools.score data/readings/first-prompt
+```
+
+It compares the 14 fields of the 20 tuning claims with the answer keys, lists every mistake, and saves `score-tune.json` in the same folder. Each field ends up as one of these:
+
+| Outcome | Meaning |
+|---|---|
+| Right | The value matches, or a field that cannot be read was reported as unreadable |
+| Flagged | Wrong, but a doubt sends a person to look |
+| Silent | Wrong, and nobody was warned. This is the one to bring to zero |
+| Missing | The reader returned nothing |
+
+A run passes when 98% of the four critical fields are right and none is silently wrong. Dates and amounts must be in the form the rules engine uses, `2026-12-14` and `1250000`. A smudged date or total on the receipt must be reported as unreadable, even if another page shows it: a guess counts as wrong.
+
+The other 30 claims stay out of every normal run. `--held-back` scores them once, for the final result.
+
 ## How it fits together
 
 ```mermaid
@@ -123,8 +144,10 @@ Read the files in this order:
 | `backend/app/rules.py` | The rules engine: the amount, the policy checks and the lane |
 | `backend/app/main.py` | The four endpoints |
 | `backend/app/models.py` | The database tables, and the lock on audit rows |
+| `backend/app/scoring.py` | Scores what the AI read against the answer keys |
 | `backend/tests/test_review.py` | What must always be true |
 | `backend/tests/test_rules.py` | The rules engine against the 50 answer keys |
+| `backend/tests/test_scoring.py` | The scorer, tested before it judges any AI |
 | `frontend/src/useClaim.ts` | Loads the claim and sends the assessor's actions |
 
 ## If you know TypeScript
