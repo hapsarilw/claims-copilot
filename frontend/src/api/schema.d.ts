@@ -239,6 +239,26 @@ export interface paths {
         patch: operations["confirm_field_claims__claim_id__fields__name__patch"];
         trace?: never;
     };
+    "/claims/{claim_id}/items/{number}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Correct Item
+         * @description Correct the amount of one billed item. Items are counted from 0, in the order of the invoice.
+         */
+        patch: operations["correct_item_claims__claim_id__items__number__patch"];
+        trace?: never;
+    };
     "/claims/{claim_id}/decision": {
         parameters: {
             query?: never;
@@ -568,6 +588,11 @@ export interface components {
              * @enum {string}
              */
             result: "pass" | "fail" | "unclear";
+        };
+        /** ItemUpdate */
+        ItemUpdate: {
+            /** Amount */
+            amount: number;
         };
         /** Measure */
         Measure: {
@@ -1209,6 +1234,60 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["FieldUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClaimOut"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    correct_item_claims__claim_id__items__number__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                claim_id: string;
+                number: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemUpdate"];
             };
         };
         responses: {

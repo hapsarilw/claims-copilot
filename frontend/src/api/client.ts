@@ -35,6 +35,9 @@ export const getAudit = async (claim_id: string) =>
 export const confirmField = async (claim_id: string, name: string, value: string) =>
   unwrap(await api.PATCH("/claims/{claim_id}/fields/{name}", { params: { path: { claim_id, name } }, body: { value } }));
 
+export const correctItem = async (claim_id: string, number: number, amount: number) =>
+  unwrap(await api.PATCH("/claims/{claim_id}/items/{number}", { params: { path: { claim_id, number } }, body: { amount } }));
+
 export const sendDecision = async (claim_id: string, body: Decision) =>
   unwrap(await api.POST("/claims/{claim_id}/decision", { params: { path: { claim_id } }, body }));
 

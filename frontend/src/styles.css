@@ -1299,6 +1299,40 @@ h1 {
   font-variant-numeric: tabular-nums;
 }
 
+.bill-notes {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bill-notes .link {
+  min-height: 24px;
+  margin-left: auto;
+  padding: 0;
+  font-size: 12.5px;
+}
+
+.bill-form {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 0;
+}
+
+.bill-form input {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+
+.bill-form button {
+  min-height: 38px;
+  padding: 4px 12px;
+  font-size: 13px;
+}
+
 .bill small {
   justify-self: start;
   padding: 1px 8px;

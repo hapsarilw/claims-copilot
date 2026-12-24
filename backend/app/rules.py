@@ -41,6 +41,7 @@ class Clause(BaseModel):
     text: str
     covers: list[Category] = []
     excludes: list[Category] = []
+    unless_diagnosis: list[str] = []  # an excluded item is covered when it is prescribed for one of these
 
 
 class Policy(BaseModel):
@@ -101,6 +102,7 @@ class ClaimFacts(BaseModel):
     items: list[Item]
     receipt_total: int | None
     tests: list[str] = []  # from the medical summary; a bill often lumps them into one line
+    vitamin_prescribed: bool = False  # the medical summary lists a vitamin or supplement under treatment
     unreadable: list[str] = []  # fields that cannot be read, until a person confirms them
     to_check: list[str] = []  # fields that were read, but have another open doubt
     earlier_invoices: list[str] = []  # invoices this member already claimed
@@ -152,6 +154,22 @@ def rupiah(amount: int) -> str:
     return f"Rp {amount:,}"
 
 
+def total_problem(total: int, items: int) -> str:
+    """What to tell the assessor about a printed total. It changes when an item is corrected."""
+    if total == items:
+        return "The total now matches the invoice items. Confirm it."
+    return f"The total is {rupiah(total)}, but the invoice items add up to {rupiah(items)}."
+
+
+def has_exception(clause: Clause, claim: ClaimFacts) -> bool:
+    return any(claim.diagnosis_code.startswith(code) for code in clause.unless_diagnosis)
+
+
+def exception_holds(clause: Clause, claim: ClaimFacts) -> bool:
+    """Both halves of clause 7.2: a diagnosed deficiency, and a prescription in the medical summary."""
+    return has_exception(clause, claim) and claim.vitamin_prescribed
+
+
 def field_words(name: str) -> str:
     return FIELD_WORDS.get(name, name.replace("_", " "))
 
@@ -192,7 +210,7 @@ def assess(claim: ClaimFacts, policy: Policy | None = None, expected: ExpectedTe
             lines.append(Line(label=item.label, amount=item.amount, covered=0, clause=stop, result="fail"))
         elif clause is None:
             lines.append(Line(label=item.label, amount=item.amount, covered=0, clause=None, result="unclear"))
-        elif item.category in clause.excludes:
+        elif item.category in clause.excludes and not exception_holds(clause, claim):
             lines.append(Line(label=item.label, amount=item.amount, covered=0, clause=clause.id, result="fail"))
         elif item.category == "consultation":
             covered = min(item.amount, consultation_left)
@@ -226,7 +244,11 @@ def assess(claim: ClaimFacts, policy: Policy | None = None, expected: ExpectedTe
             if not touched:
                 continue
             labels = f"{', '.join(line.label for line in touched)}, {rupiah(sum(line.amount for line in touched))}"
-            if clause.excludes:
+            if clause.excludes and exception_holds(clause, claim):
+                check(clause.id, "pass", f"{labels}, is covered: prescribed for a diagnosed deficiency ({claim.diagnosis_code}).")
+            elif clause.excludes and has_exception(clause, claim):
+                check(clause.id, "fail", f"{labels}, is not covered: the medical summary does not prescribe it.")
+            elif clause.excludes:
                 check(clause.id, "fail", f"{labels}, is not covered.")
             elif any(line.result == "fail" for line in touched):
                 cut = sum(line.amount - line.covered for line in touched)

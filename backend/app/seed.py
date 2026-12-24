@@ -45,6 +45,28 @@ FIELDS = {
     "doctor_signature": ("Present", "Tanda tangan dokter", "summary"),
 }
 
+# The same clause that refuses the vitamins on CLM-24817 covers them here: the member
+# has a diagnosed deficiency, and the medical summary prescribes them.
+DEFICIENCY_ID = "CLM-24816"
+DEFICIENCY = {
+    "member_name": ("Dewi Kartika", "Nama pasien: Dewi Kartika", "summary"),
+    "visit_date": ("2026-12-10", "Tanggal: 10 Des 2026", "receipt"),
+    "diagnosis": ("Anemia defisiensi besi", "Diagnosis: Anemia defisiensi besi", "summary"),
+    "total_billed": ("575000", "Total: Rp 575.000", "receipt"),
+    "policy_number": ("CS-3310-4582", "No. polis: CS-3310-4582", "invoice"),
+    "provider": ("Klinik Cempaka", "Klinik Cempaka", "receipt"),
+    "receipt_number": ("C-771204", "Kwitansi: C-771204", "receipt"),
+    "invoice_number": ("INV-20377", "No. faktur: INV-20377", "invoice"),
+    "billed_items": ("Konsultasi dokter umum, Darah lengkap, Suplemen zat besi", "Konsultasi dokter umum, Darah lengkap, Suplemen zat besi", "invoice"),
+    "diagnosis_code": ("D50.9", "Kode ICD-10: D50.9", "summary"),
+    "tests_and_treatment": ("Darah lengkap", "Pemeriksaan: Darah lengkap", "summary"),
+    "medicines": ("Suplemen zat besi", "Terapi: Suplemen zat besi", "summary"),
+    "doctor": ("dr. Sinta Maharani", "Dokter: dr. Sinta Maharani", "summary"),
+    "doctor_signature": ("Present", "Tanda tangan dokter", "summary"),
+}
+DEFICIENCY_RECORD = prepare.ClaimRecord(plan="Care Silver", policy_start="2026-01-01", policy_end="2026-12-31", city="Yogyakarta")
+DEFICIENCY_BILL = [("Konsultasi dokter umum", 250_000), ("Darah lengkap", 145_000), ("Suplemen zat besi", 180_000)]
+
 DOUBTS = {
     "visit_date": "The receipt could say 14 or 19 December. Compare it with the medical summary.",
 }
@@ -62,6 +84,13 @@ def add_sample_claim(session: Session) -> None:
     claim = prepare.new_claim(CLAIM_ID, RECORD, sent_by=MEMBER.name)
     claim.received_at = hours_ago(6)
     prepare.save_reading(session, claim, BILL, fields, DOUBTS, "by hand", claim.received_at)
+
+
+def add_deficiency_claim(session: Session) -> None:
+    fields = {name: ReadField(value=value, quote=quote, page=page, readable=True) for name, (value, quote, page) in DEFICIENCY.items()}
+    claim = prepare.new_claim(DEFICIENCY_ID, DEFICIENCY_RECORD)
+    claim.received_at = hours_ago(5.8)
+    prepare.save_reading(session, claim, DEFICIENCY_BILL, fields, {}, "by hand", claim.received_at)
 
 
 def add_readings(session: Session, folder: Path) -> int:
@@ -95,6 +124,7 @@ def refer_sample(session: Session, claim: Claim) -> None:
 
 def fill(session: Session, folder: Path) -> int:
     add_sample_claim(session)
+    add_deficiency_claim(session)
     added = add_readings(session, folder)
     session.commit()
     return added
@@ -131,6 +161,6 @@ if __name__ == "__main__":
         sys.exit(f"{chosen} has no readings.")
     count = reset(app_engine, chosen)
     shutil.rmtree(DATA.parent / "uploads", ignore_errors=True)  # photos of claims that no longer exist
-    print(f"Demo reset. {CLAIM_ID} is open again, with {count} claims from {chosen.name}.")
+    print(f"Demo reset. {CLAIM_ID} is open again, with {DEFICIENCY_ID} and {count} claims from {chosen.name}.")
     if not (DATA.parent / "documents" / "SC-001").exists():
         print("Their pictures are missing. Draw them with: .venv/bin/python -m tools.make_documents")

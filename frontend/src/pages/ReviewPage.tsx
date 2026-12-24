@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { Page } from "../api/client";
 import { AmountPanel } from "../components/AmountPanel";
 import { AuditPanel } from "../components/AuditPanel";
+import { BillItems } from "../components/BillItems";
 import { ChecksPanel } from "../components/ChecksPanel";
 import { ClaimHeader } from "../components/ClaimHeader";
 import { ClaimPicker } from "../components/ClaimPicker";
@@ -16,7 +17,7 @@ import { Link } from "../router";
 import { useClaim } from "../useClaim";
 
 export function ReviewPage({ claimId }: { claimId: string }) {
-  const { claim, audit, error, busy, confirm, decide, prepare, reopen, dismiss } = useClaim(claimId);
+  const { claim, audit, error, busy, confirm, correct, decide, prepare, reopen, dismiss } = useClaim(claimId);
   const [page, setPage] = useState<Page>("receipt");
   const crumbs = (
     <>
@@ -85,7 +86,18 @@ export function ReviewPage({ claimId }: { claimId: string }) {
               </div>
               <div className="stack">
                 <MessagesPanel messages={claim.messages} />
-                <AmountPanel amount={claim.amount} items={claim.items} />
+                <AmountPanel
+                  amount={claim.amount}
+                  bill={
+                    <BillItems
+                      items={claim.items}
+                      canEdit={claim.status === "open" && !busy}
+                      // Open from the start when the items are what needs a look.
+                      startOpen={claim.open_doubts.includes("billed_items") || claim.lane_reason.startsWith("the receipt total of")}
+                      onCorrect={correct}
+                    />
+                  }
+                />
                 <DecisionPanel claim={claim} busy={busy} onDecide={decide} onReopen={reopen} />
               </div>
             </div>

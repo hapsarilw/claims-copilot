@@ -33,9 +33,9 @@ EXPLAIN: dict[str, tuple[str, str, str]] = {
     "6.1": ("Finds medicines on the bill.", "<b>Pass:</b> covered.", "The app does not check the prescription. Compare the bill with the medical summary."),
     "7.1": ("Finds cosmetic items on the bill.", "<b>Fail:</b> the item is not paid.", ""),
     "7.2": (
-        "Finds vitamins and supplements on the bill.",
-        "<b>Fail:</b> the item is not paid.",
-        "The app does not look for a diagnosed deficiency, and it cannot add the item back.",
+        "Finds vitamins and supplements on the bill. The medical summary must show a deficiency code and prescribe it.",
+        "<b>Pass:</b> covered for a deficiency. <b>Fail:</b> the item is not paid.",
+        "",
     ),
     "7.3": ("Finds administration fees and registration cards on the bill.", "<b>Fail:</b> the item is not paid.", ""),
     "8.1": (
@@ -55,12 +55,12 @@ CSS = """
 * { box-sizing: border-box; }
 body { margin: 0; color: #0f172a; font: 9.5pt/1.45 Helvetica, Arial, sans-serif; }
 h1 { margin: 0 0 2mm; font-size: 21pt; line-height: 1.15; }
-h2 { margin: 6mm 0 2mm; font-size: 13pt; color: #3730a3; break-after: avoid; }
+h2 { margin: 5mm 0 1.8mm; font-size: 13pt; color: #3730a3; break-after: avoid; }
 p { margin: 0 0 2.5mm; }
 .lead { font-size: 10.5pt; }
 .quiet { color: #475569; }
 table { width: 100%; border-collapse: collapse; }
-th, td { padding: 1.35mm 2.2mm; border-bottom: .3mm solid #dbe2ea; text-align: left; vertical-align: top; }
+th, td { padding: 1.15mm 2.2mm; border-bottom: .3mm solid #dbe2ea; text-align: left; vertical-align: top; }
 thead th { background: #eef2ff; color: #3730a3; font-size: 8.5pt; }
 thead { display: table-header-group; }
 tr { break-inside: avoid; }
@@ -94,7 +94,7 @@ def example(title: str, plan: str, result: Assessment) -> str:
 
 def page(today: date) -> str:
     policy, usual, keys = load_policy(), load_expected_tests(), {key["id"]: key for key in load_answer_keys()}
-    names = {key["facts"]["diagnosis_code"]: key["fields"]["diagnosis"] for key in keys.values()}
+    names = {key["facts"]["diagnosis_code"]: key["fields"]["diagnosis"] for key in keys.values()} | {"D50.9": "Iron deficiency anaemia"}
     clauses = []
     for clause in policy.clauses:
         how, result, eye = EXPLAIN[clause.id]
@@ -124,7 +124,7 @@ def page(today: date) -> str:
     ["<span class='tag fail'>Fail</span>", "The clause limits or excludes something.", "Lower, or nothing for clauses 2.1 and 8.1."],
     ["<span class='tag unclear'>Unclear</span>", "A value is missing, or a medical adviser must look.", "Worked out again when you confirm the value."],
 ])}
-<p style="margin-top:2.5mm">A failed check does not block an approval. It lowers the amount you approve. What blocks an approval is a field in doubt, until you confirm it. To reject a claim, you choose one of the checked clauses and write a reason.</p>
+<p style="margin-top:2.5mm">A failed check does not block an approval. It lowers the amount you approve. Two things block an approval: a field in doubt, until you confirm it, and a payment of Rp&nbsp;0. When a claim pays nothing, reject it or ask the member. To reject a claim, you choose one of the checked clauses and write a reason.</p>
 
 <h2>Limits by plan</h2>
 {table(["Plan", "Co-payment", "Limit for one visit", "Consultation limit"], [
@@ -139,14 +139,14 @@ def page(today: date) -> str:
     ["<span class='tag pass'>Ready</span>", "Every other case. An item that is not covered, such as vitamins, does not change the lane."],
 ])}
 
-<h2 style="break-before:page;margin-top:0">The {len(policy.clauses)} clauses</h2>
+<h2>The {len(policy.clauses)} clauses</h2>
 <p>Text in <span style="color:#92400e">brown</span> is something the app cannot check for you.</p>
 <div class=clauses>{table(["Clause", "What the policy says", "What the app checks", "Result"], clauses)}</div>
 <p style="margin-top:2.5mm"><b>When no clause fits an item,</b> the app holds its amount: it is not paid and not refused. The claim goes to Check. The app finds the kind of item from words on the bill, so an unusual name can also end up here.</p>
 <p><b>When clause 2.1 or 8.1 fails,</b> the clauses about items and limits are not checked, because nothing is paid.</p>
 
 <div class=keep><h2>How the amount is worked out</h2>
-<ol><li>Add up the items on the invoice. The printed total is only compared with this sum.</li>
+<ol><li>Add up the items on the invoice. The printed total is only compared with this sum. If an amount was read wrong, correct it to match the invoice. If the invoice itself is wrong, ask the member.</li>
 <li>Take off what is not covered, and hold what no clause fits.</li>
 <li>Take off the co-payment, rounded down to whole rupiah.</li>
 <li>Cut what is left at the limit for one visit.</li></ol>

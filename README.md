@@ -65,9 +65,11 @@ The other commands below are written for macOS or Linux. On Windows, type `.venv
 4. Read the **Record** at the bottom. It shows who did what, and when.
 5. Select **Ratna's claims** to see what the member sees, and question the decision. The claim comes back to the queue under **Questioned**.
 6. Open **Referrals** and answer the medical question. The assessor then decides.
-7. Open other claims. SC-009 has two readings that differ, SC-045 has a date nobody can read, and SC-038 has a total that does not add up.
+7. Open other claims. SC-009 has two readings that differ, and SC-045 has a date nobody can read. SC-038 has a receipt that does not add up: the items were read well, so ask the member about it. CLM-24816 has a supplement that is covered, because it is prescribed for a diagnosed deficiency.
 
-When you correct a value, the rules engine works the claim out again. Give SC-045 a visit date in 2027 and the payment drops to zero, because the policy had ended.
+When you correct a value, the rules engine works the claim out again. Give SC-045 a visit date in 2027 and the payment drops to zero, because the policy had ended. A claim that pays Rp 0 cannot be approved: reject it, or ask the member.
+
+If an item was read wrong, open the billed items and select **Correct**. Only do this to match the invoice. When the invoice itself is wrong, ask the member.
 
 To start again, run this in `backend`, then refresh the page:
 
@@ -254,7 +256,6 @@ Do these before week 3, so you can explain every part in an interview:
 ## Not built yet
 
 - Running the AI reader on a real model (week 3).
-- Correcting the amount of a billed item on the screen.
 - Policy checks with AI (week 4).
 - The test page with the AI's score (week 5).
 - Login. The server names the four people itself.

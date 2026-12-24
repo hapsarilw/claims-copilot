@@ -4,7 +4,7 @@
     "consultation": ["konsultasi"],
     "laboratory": ["laboratorium", "darah lengkap", "ns1 dengue", "widal", "urinalisis", "gula darah", "kolesterol", "hba1c"],
     "imaging": ["rontgen", "usg"],
-    "vitamin": ["vitamin", "multivitamin"],
+    "vitamin": ["vitamin", "multivitamin", "suplemen", "zat besi", "asam folat"],
     "cosmetic": ["krim pencerah", "facial"],
     "admin": ["administrasi", "kartu berobat"],
     "medicine": ["obat"]

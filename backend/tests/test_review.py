@@ -88,6 +88,14 @@ def test_incomplete_decisions_are_refused(client, body, code):
     assert client.get(CLAIM).json()["status"] == "open"
 
 
+def test_a_claim_that_pays_nothing_cannot_be_approved(client):
+    confirm_date(client, "2027-01-05")  # after the policy ended
+    response = decide(client, action="approve")
+    assert (response.status_code, response.json()["code"]) == (409, "nothing_to_pay")
+    assert client.get(CLAIM).json()["status"] == "open"
+    assert decide(client, action="reject", clause="2.1", reason="The policy had ended").json()["status"] == "rejected"
+
+
 def test_rejection_records_the_clause_and_reason(client):
     claim = decide(client, action="reject", clause="7.2", reason="Vitamins only").json()
     assert claim["status"] == "rejected"

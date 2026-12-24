@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { Claim } from "../api/client";
 import { rupiah } from "../format";
 import { useCountUp } from "../useCountUp";
@@ -5,7 +6,7 @@ import { Icon } from "./Icon";
 
 const minus = (part: number) => (part ? `-${part.toLocaleString("en-US")}` : "0");
 
-export function AmountPanel({ amount, items }: { amount: Claim["amount"]; items: Claim["items"] }) {
+export function AmountPanel({ amount, bill }: { amount: Claim["amount"]; bill: ReactNode }) {
   const payable = useCountUp(amount.payable);
   // Each part of the bill as a share of the whole, for the bar.
   const share = (part: number) => `${amount.billed ? (part / amount.billed) * 100 : 0}%`;
@@ -90,27 +91,7 @@ export function AmountPanel({ amount, items }: { amount: Claim["amount"]; items:
           </tr>
         </tfoot>
       </table>
-      <details className="bill">
-        <summary>
-          {items.length} billed items
-          <span className="turn">
-            <Icon name="chevron" size={14} />
-          </span>
-        </summary>
-        <ul>
-          {items.map((item, index) => (
-            <li key={index}>
-              <span>{item.label}</span>
-              <span>{item.amount.toLocaleString("en-US")}</span>
-              {item.covered < item.amount && (
-                <small className={`result-${item.result}`}>
-                  {item.result === "unclear" ? "No clause fits" : item.covered ? `Covered up to ${rupiah(item.covered)}` : "Not covered"}
-                </small>
-              )}
-            </li>
-          ))}
-        </ul>
-      </details>
+      {bill}
       <p className="engine-note">
         <Icon name="shield" size={14} />
         Worked out by the rules engine from the policy clauses

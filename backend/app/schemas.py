@@ -208,6 +208,10 @@ class FieldUpdate(BaseModel):
     value: str
 
 
+class ItemUpdate(BaseModel):
+    amount: int = Field(gt=0, le=1_000_000_000, strict=True)  # whole rupiah
+
+
 class DecisionIn(BaseModel):
     action: Action
     clause: str | None = None

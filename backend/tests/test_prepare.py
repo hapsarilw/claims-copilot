@@ -86,12 +86,85 @@ def test_an_unreadable_date_waits_for_a_person(client):
     assert fixed["lane"] == "Ready"
 
 
+def correct(client, claim_id, number, amount):
+    return client.patch(f"/claims/{claim_id}/items/{number}", json={"amount": amount})
+
+
+def test_correcting_an_item_works_the_claim_out_again(client):
+    claim = correct(client, "CLM-24817", 2, 259_000).json()  # the medicines were 295,000
+    assert claim["items"][2]["amount"] == 259_000
+    covered = 350_000 + 480_000 + 259_000
+    assert claim["amount"]["payable"] == covered - covered * 5 // 100
+    last = client.get("/claims/CLM-24817/audit").json()[-2:]
+    assert [(event["actor"], event["action"]) for event in last] == [("Bima Prakoso", "corrected"), ("Rules engine", "recalculated")]
+    assert last[0]["detail"] == "Obat: Rp 295,000 changed to Rp 259,000"
+
+
+def test_the_doubt_about_the_total_follows_the_items(client):
+    def doubt(claim):
+        return next(field for field in claim["fields"] if field["name"] == "total_billed")["doubt"]
+
+    before = client.get("/claims/SC-038").json()
+    gap = 670_000 - sum(item["amount"] for item in before["items"])
+    assert "Rp 669,999" in doubt(correct(client, "SC-038", 0, before["items"][0]["amount"] + gap - 1).json())
+    after = correct(client, "SC-038", 0, before["items"][0]["amount"] + gap).json()
+    assert "now matches" in doubt(after)
+    assert after["open_doubts"] == ["total_billed"]  # a person still confirms it
+    assert confirm(client, "SC-038", "total_billed", "670000").json()["lane"] == "Ready"
+
+
+def test_the_same_amount_leaves_no_trace(client):
+    correct(client, "CLM-24817", 0, 350_000)
+    assert actions(client, "CLM-24817") == ["prepared"]
+
+
+@pytest.mark.parametrize("amount", [0, -5, 12.5, "295000", None, 10**12])
+def test_an_item_amount_must_be_whole_rupiah(client, amount):
+    assert correct(client, "CLM-24817", 0, amount).status_code == 422
+
+
+def test_items_that_do_not_exist_and_decided_claims_are_refused(client):
+    assert correct(client, "CLM-24817", 9, 100).status_code == 404
+    assert correct(client, "CLM-24817", -1, 100).status_code == 404
+    client.post("/claims/CLM-24817/decision", json={"action": "ask", "reason": "Which date?"})
+    assert correct(client, "CLM-24817", 0, 100).status_code == 409
+
+
 def test_an_invoice_number_filled_in_by_a_person_is_checked_for_earlier_use(client, engine):
     key = next(key for key in KEYS if key["kind"] == "invoice_used")
     number = key["fields"]["invoice_number"]
     save(engine, key, "TEST", invoice_number={"value": None, "readable": False})
     assert client.get("/claims/TEST").json()["amount"]["payable"] > 0
     assert confirm(client, "TEST", "invoice_number", number).json()["amount"]["payable"] == 0
+
+
+# ---------- Vitamins for a diagnosed deficiency (clause 7.2) ----------
+
+
+def clause(claim: dict, number: str) -> dict:
+    return next(check for check in claim["checks"] if check["clause"] == number)
+
+
+def test_a_supplement_prescribed_for_a_deficiency_is_covered(client):
+    claim = client.get("/claims/CLM-24816").json()
+    assert clause(claim, "7.2")["result"] == "pass"
+    assert claim["amount"]["not_covered"] == 0
+    assert claim["amount"]["payable"] == 575_000 - 28_750  # only the 5% share comes off
+    assert claim["lane"] == "Ready"
+
+
+@pytest.mark.parametrize(
+    ("field", "value", "words"),
+    [
+        ("diagnosis_code", "J06.9", "is not covered."),  # prescribed, but no deficiency
+        ("medicines", "Parasetamol", "does not prescribe it"),  # a deficiency, but no prescription
+    ],
+)
+def test_both_halves_of_the_exception_are_needed(client, field, value, words):
+    claim = confirm(client, "CLM-24816", field, value).json()
+    assert clause(claim, "7.2")["result"] == "fail"
+    assert words in clause(claim, "7.2")["summary"]
+    assert claim["amount"]["not_covered"] == 180_000
 
 
 def test_two_excluded_items_share_one_check(client, engine):
@@ -111,7 +184,7 @@ def test_two_excluded_items_share_one_check(client, engine):
 
 def test_practice_answers_never_look_like_ai(client):
     claims = {row["id"]: client.get(f"/claims/{row['id']}").json()["read_by"] for row in client.get("/claims").json()}
-    assert claims.pop("CLM-24817") == "Typed in by hand"
+    assert claims.pop("CLM-24817") == claims.pop("CLM-24816") == "Typed in by hand"
     assert set(claims) == {key["id"] for key in KEYS if key["split"] == "tune"}  # no held-back claims on the screen
     assert set(claims.values()) == {"Practice answers, not read by AI"}
 

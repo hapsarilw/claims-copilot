@@ -9,7 +9,7 @@ from typing import Annotated
 import anthropic
 from fastapi import Depends, FastAPI
 from fastapi.responses import FileResponse
-from sqlmodel import select
+from sqlmodel import Session, select
 
 from . import adviser, guards, member, prepare, reader, seed, team
 from .claims import (
@@ -30,7 +30,7 @@ from .db import engine
 from .errors import RuleError, add_error_handlers
 from .models import AuditEvent, Claim, ClaimField, now_utc
 from .people import ASSESSOR
-from .schemas import AuditOut, ClaimOut, ClaimRow, DecisionIn, ErrorOut, FieldUpdate, Page
+from .schemas import AuditOut, ClaimOut, ClaimRow, DecisionIn, ErrorOut, FieldUpdate, ItemUpdate, Page
 
 NEW_STATUS = {"approve": "approved", "ask": "waiting_for_member", "refer": "referred", "reject": "rejected"}
 
@@ -133,12 +133,31 @@ def confirm_field(claim_id: str, name: str, update: FieldUpdate, db: Db) -> Clai
     else:
         add_audit(db, claim_id, "corrected", f"{field.label}: {old or 'empty'} changed to {new}")
 
-    # A new date or total can change what is paid, so the engine works the claim out again.
-    before = claim.payable
-    prepare.work_out(db, claim, load_fields(db, claim_id))
-    if claim.payable != before:
-        add_audit(db, claim_id, "recalculated", f"Pay Rp {before:,} changed to Rp {claim.payable:,}", actor="Rules engine")
+    recalculate(db, claim)
     db.commit()  # the field and its audit row are saved together, or not at all
+    return to_response(db, claim)
+
+
+def recalculate(db: Session, claim: Claim) -> None:
+    """A corrected value can change what is paid, so the engine works the claim out again."""
+    before = claim.payable
+    prepare.work_out(db, claim, load_fields(db, claim.id))
+    if claim.payable != before:
+        add_audit(db, claim.id, "recalculated", f"Pay Rp {before:,} changed to Rp {claim.payable:,}", actor="Rules engine")
+
+
+@app.patch("/claims/{claim_id}/items/{number}", responses=CAN_REFUSE)
+def correct_item(claim_id: str, number: int, update: ItemUpdate, db: Db) -> ClaimOut:
+    """Correct the amount of one billed item. Items are counted from 0, in the order of the invoice."""
+    claim = load_claim(db, claim_id)
+    guards.check_claim_is_open(claim)
+    old = prepare.correct_item(claim, load_fields(db, claim_id), number, update.amount)
+    if old is None:
+        raise RuleError(404, "item_not_found", "There is no such item on this claim.")
+    if old.amount != update.amount:
+        add_audit(db, claim_id, "corrected", f"{old.label}: Rp {old.amount:,} changed to Rp {update.amount:,}")
+        recalculate(db, claim)
+    db.commit()
     return to_response(db, claim)
 
 
@@ -147,7 +166,7 @@ def decide(claim_id: str, decision: DecisionIn, db: Db) -> ClaimOut:
     """Approve, ask the member, refer to a medical adviser, or reject."""
     claim = load_claim(db, claim_id)
     guards.check_claim_is_open(claim)
-    guards.check_decision(decision, load_fields(db, claim_id), load_checks(db, claim_id))
+    guards.check_decision(decision, load_fields(db, claim_id), load_checks(db, claim_id), claim.payable)
 
     claim.status = NEW_STATUS[decision.action]
     claim.decided_by = ASSESSOR

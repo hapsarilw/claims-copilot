@@ -15,7 +15,7 @@ from sqlmodel import Session, select
 
 from . import guards
 from .models import AuditEvent, Claim, ClaimField, PolicyCheck, WatchedClinic, now_utc
-from .rules import DATA, Category, ClaimFacts, EarlierTest, Item, Line, assess, load_expected_tests, load_policy
+from .rules import DATA, Category, ClaimFacts, EarlierTest, Item, Line, assess, load_expected_tests, load_policy, total_problem
 from .schemas import MedicalOut, ReadField
 from .scoring import normal
 
@@ -74,7 +74,7 @@ def category(label: str) -> Category:
     return "other"
 
 
-def test_names(value: str | None) -> list[str]:
+def split_tests(value: str | None) -> list[str]:
     """Split a list of tests, and spell each one as the rules engine does."""
     known = {normal(name): name for names in load_expected_tests().by_diagnosis_code.values() for name in names}
     return [known.get(normal(part), part.strip()) for part in (value or "").split(",") if part.strip()]
@@ -106,7 +106,8 @@ def facts(claim: Claim, fields: list[ClaimField], watched: list[str]) -> ClaimFa
         invoice_number=value["invoice_number"],
         items=[Item(label=line.label, amount=line.amount, category=category(line.label)) for line in lines_of(claim)],
         receipt_total=as_amount(value["total_billed"]),
-        tests=test_names(value["tests_and_treatment"]),
+        tests=split_tests(value["tests_and_treatment"]),
+        vitamin_prescribed=any(category(name) == "vitamin" for name in (value["medicines"] or "").split(",")),
         unreadable=[field.name for field in doubts if not field.readable],
         to_check=[field.name for field in doubts if field.readable],
         watched_clinic=next((name for name in watched if normal(name) == normal(value["provider"] or "")), None),
@@ -149,6 +150,23 @@ def work_out(db: Session, claim: Claim, fields: list[ClaimField]) -> int:
     for check in result.checks:
         db.add(PolicyCheck(claim_id=claim.id, **check.model_dump()))
     return len(result.checks)
+
+
+def correct_item(claim: Claim, fields: list[ClaimField], number: int, amount: int) -> Line | None:
+    """Change the amount of one billed item. Returns the line as it was, or None when there is no such item."""
+    lines = lines_of(claim)
+    if not 0 <= number < len(lines):
+        return None
+    before = lines[number]
+    lines[number] = before.model_copy(update={"amount": amount})
+    claim.lines = LINES.dump_json(lines).decode()
+
+    # An open doubt about the total names two amounts, and one of them just changed.
+    total = next(field for field in fields if field.name == "total_billed")
+    printed = as_amount(total.value)
+    if guards.is_open_doubt(total) and total.readable and printed is not None and (total.doubt or "").startswith("The total "):
+        total.doubt = total_problem(printed, sum(line.amount for line in lines))
+    return before
 
 
 def new_claim(claim_id: str, record: ClaimRecord, sent_by: str = "") -> Claim:

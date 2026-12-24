@@ -7,6 +7,7 @@
     "K29.7": ["Darah lengkap"],
     "N39.0": ["Urinalisis", "Darah lengkap"],
     "E11.9": ["Gula darah", "Kolesterol total", "HbA1c"],
-    "J18.9": ["Rontgen dada", "Darah lengkap"]
+    "J18.9": ["Rontgen dada", "Darah lengkap"],
+    "D50.9": ["Darah lengkap"]
   }
 }

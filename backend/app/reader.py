@@ -19,6 +19,7 @@ from pathlib import Path
 import anthropic
 from pydantic import BaseModel, ValidationError, create_model, field_validator
 
+from .rules import total_problem
 from .schemas import Page, ReadField
 from .scoring import Reading, matches
 
@@ -217,7 +218,7 @@ def compare(first: BaseModel, second: BaseModel) -> tuple[dict[str, ReadField], 
     if "total_billed" not in doubts:
         total, items = int(fields["total_billed"].value), sum(line.amount for line in first.lines)
         if total != items:
-            doubts["total_billed"] = f"The total is Rp {total:,}, but the invoice items add up to Rp {items:,}."
+            doubts["total_billed"] = total_problem(total, items)
     if "billed_items" not in doubts and sorted(line.amount for line in first.lines) != sorted(line.amount for line in second.lines):
         doubts["billed_items"] = "Two readings differ on the item amounts. Check the invoice."
     return fields, doubts

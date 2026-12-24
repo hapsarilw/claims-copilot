@@ -55,11 +55,13 @@ def clean_value(field: ClaimField, value: str) -> str:
     return value
 
 
-def check_decision(decision: DecisionIn, fields: list[ClaimField], checks: list[PolicyCheck]) -> None:
+def check_decision(decision: DecisionIn, fields: list[ClaimField], checks: list[PolicyCheck], payable: int) -> None:
     doubts = [field for field in fields if is_open_doubt(field)]
     if decision.action == "approve" and doubts:
         labels = ", ".join(field.label.lower() for field in doubts)
         raise RuleError(409, "open_doubts", f"Confirm the {labels} before you approve.", [f.name for f in doubts])
+    if decision.action == "approve" and payable <= 0:
+        raise RuleError(409, "nothing_to_pay", "This claim pays Rp 0, so there is nothing to approve. Reject it, or ask the member.")
 
     if decision.action != "approve" and not (decision.reason or "").strip():
         raise RuleError(422, "reason_needed", "Write a reason first.", ["reason"])

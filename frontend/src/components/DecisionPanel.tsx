@@ -17,6 +17,12 @@ export function DecisionPanel({ claim, busy, onDecide, onReopen }: Props) {
   const [writing, setWriting] = useState<Written>();
   const doubts = claim.fields.filter((field) => field.is_open_doubt).map((field) => field.label.toLowerCase());
 
+  const lock = doubts.length
+    ? `Confirm the ${doubts.join(", ")} to approve.`
+    : claim.amount.payable <= 0
+      ? "This claim pays Rp 0, so there is nothing to approve. Reject it, or ask the member."
+      : undefined;
+
   return (
     <section className="card rise decision">
       <div className="card-head">
@@ -35,17 +41,17 @@ export function DecisionPanel({ claim, busy, onDecide, onReopen }: Props) {
           <button
             type="button"
             className="primary big"
-            disabled={busy || doubts.length > 0}
-            aria-describedby={doubts.length ? "why-locked" : undefined}
+            disabled={busy || lock !== undefined}
+            aria-describedby={lock && "why-locked"}
             onClick={() => onDecide({ action: "approve" })}
           >
-            <Icon name={doubts.length ? "lock" : "check"} />
+            <Icon name={lock ? "lock" : "check"} />
             Approve and pay
           </button>
-          {doubts.length > 0 && (
+          {lock && (
             <p id="why-locked" className="hint warn">
               <Icon name="lock" size={14} />
-              Confirm the {doubts.join(", ")} to approve.
+              {lock}
             </p>
           )}
           <div className="divider">
