@@ -24,7 +24,8 @@ def save(engine, key: dict, claim_id: str, **changes) -> None:
     fields |= {name: field.model_copy(update=change) for name, change in changes.items() for field in [fields[name]]}
     record = prepare.ClaimRecord(**key["facts"], city="Bandung")
     with Session(engine) as session:
-        seed.add_claim(session, claim_id, record, [(line.label, line.amount) for line in first.lines], fields, doubts, "test model")
+        bill = [(line.label, line.amount) for line in first.lines]
+        prepare.save_reading(session, prepare.new_claim(claim_id, record), bill, fields, doubts, "test model")
         session.commit()
 
 
@@ -98,7 +99,8 @@ def test_two_excluded_items_share_one_check(client, engine):
     fields, doubts = reader.compare(first, first)
     record = prepare.ClaimRecord(**KEYS[0]["facts"], city="Bandung")
     with Session(engine) as session:
-        seed.add_claim(session, "TEST", record, [("Vitamin C", 50_000), ("Multivitamin", 70_000)], fields, doubts, "x")
+        bill = [("Vitamin C", 50_000), ("Multivitamin", 70_000)]
+        prepare.save_reading(session, prepare.new_claim("TEST", record), bill, fields, doubts, "x")
         session.commit()
     summaries = [check["summary"] for check in client.get("/claims/TEST").json()["checks"] if check["clause"] == "7.2"]
     assert summaries == ["Vitamin C, Multivitamin, Rp 120,000, is not covered."]
@@ -138,5 +140,5 @@ def test_an_old_database_says_what_to_do(engine):
 
 
 def test_every_field_can_be_saved():
-    assert [name for name, *_ in seed.FIELDS] == list(FIELDS)
+    assert [name for name, *_ in prepare.LAYOUT] == list(FIELDS) == list(seed.FIELDS)
     assert ReadField.model_fields.keys() == {"value", "quote", "page", "readable"}

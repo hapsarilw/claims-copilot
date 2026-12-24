@@ -105,6 +105,7 @@ class ClaimFacts(BaseModel):
     to_check: list[str] = []  # fields that were read, but have another open doubt
     earlier_invoices: list[str] = []  # invoices this member already claimed
     earlier_tests: list[EarlierTest] = []  # tests this member already claimed
+    watched_clinic: str | None = None  # the team lead asked for a check on every claim from here
 
 
 # ---------- The answer ----------
@@ -253,6 +254,8 @@ def assess(claim: ClaimFacts, policy: Policy | None = None, expected: ExpectedTe
         doubts.append("the policy was not active on the visit date")
     doubts += [f"no clause fits {line.label}" for line in lines if line.result == "unclear"]
     doubts += [f"the {field_words(name)} needs a check" for name in claim.to_check]
+    if claim.watched_clinic:
+        doubts.append(f"every claim from {claim.watched_clinic} gets a check")
 
     lane: Lane = "Refer" if refer else "Check" if doubts else "Ready"
     checks.sort(key=lambda c: tuple(int(part) for part in c.clause.split(".")))

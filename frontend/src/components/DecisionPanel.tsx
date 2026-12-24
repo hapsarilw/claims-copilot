@@ -1,9 +1,10 @@
 import { type FormEvent, useState } from "react";
 import type { Claim, Decision } from "../api/client";
 import { moment, rupiah } from "../format";
+import { Link } from "../router";
 import { Icon, type IconName } from "./Icon";
 
-type Props = { claim: Claim; busy: boolean; onDecide: (decision: Decision) => void };
+type Props = { claim: Claim; busy: boolean; onDecide: (decision: Decision) => void; onReopen: () => void };
 type Written = Exclude<Decision["action"], "approve">;
 
 const FORMS: Record<Written, { open: string; label: string; send: string; icon: IconName }> = {
@@ -12,7 +13,7 @@ const FORMS: Record<Written, { open: string; label: string; send: string; icon: 
   reject: { open: "Reject", label: "Why is this claim rejected?", send: "Reject claim", icon: "x" },
 };
 
-export function DecisionPanel({ claim, busy, onDecide }: Props) {
+export function DecisionPanel({ claim, busy, onDecide, onReopen }: Props) {
   const [writing, setWriting] = useState<Written>();
   const doubts = claim.fields.filter((field) => field.is_open_doubt).map((field) => field.label.toLowerCase());
 
@@ -25,7 +26,7 @@ export function DecisionPanel({ claim, busy, onDecide }: Props) {
         </h2>
       </div>
       {claim.decision ? (
-        <Outcome claim={claim} />
+        <Outcome claim={claim} busy={busy} onReopen={onReopen} />
       ) : writing ? (
         <ReasonForm key={writing} action={writing} claim={claim} busy={busy} onDecide={onDecide} onBack={() => setWriting(undefined)} />
       ) : (
@@ -68,7 +69,7 @@ export function DecisionPanel({ claim, busy, onDecide }: Props) {
   );
 }
 
-type ReasonProps = Props & { action: Written; onBack: () => void };
+type ReasonProps = Omit<Props, "onReopen"> & { action: Written; onBack: () => void };
 
 function ReasonForm({ action, claim, busy, onDecide, onBack }: ReasonProps) {
   const [reason, setReason] = useState("");
@@ -113,6 +114,7 @@ function ReasonForm({ action, claim, busy, onDecide, onBack }: ReasonProps) {
 }
 
 const OUTCOME: Record<Claim["status"], IconName> = {
+  received: "clock",
   open: "clock",
   approved: "check",
   waiting_for_member: "message",
@@ -120,10 +122,11 @@ const OUTCOME: Record<Claim["status"], IconName> = {
   rejected: "x",
 };
 
-function Outcome({ claim }: { claim: Claim }) {
+function Outcome({ claim, busy, onReopen }: Pick<Props, "claim" | "busy" | "onReopen">) {
   const { decision } = claim;
   if (!decision) return null;
   const heading = {
+    received: "",
     open: "",
     approved: `Approved. Finance will pay ${rupiah(claim.amount.payable)}.`,
     waiting_for_member: "Waiting for the member.",
@@ -141,6 +144,12 @@ function Outcome({ claim }: { claim: Claim }) {
       <p className="muted small">
         {decision.decided_by}, {moment(decision.decided_at)}
       </p>
+      {claim.status === "referred" && <Link href={`/referrals/${claim.id}`}>See the question to the adviser</Link>}
+      {claim.questioned && (
+        <button type="button" disabled={busy} onClick={onReopen}>
+          Open this claim again
+        </button>
+      )}
     </div>
   );
 }

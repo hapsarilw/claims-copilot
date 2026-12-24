@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { type AuditEvent, type Claim, type Decision, confirmField, getAudit, getClaim, sendDecision } from "./api/client";
+import { type AuditEvent, type Claim, type Decision, confirmField, getAudit, getClaim, prepareClaim, reopenClaim, sendDecision } from "./api/client";
 
 /** Loads one claim and gives the page its two actions. */
 export function useClaim(claimId: string) {
@@ -40,6 +40,8 @@ export function useClaim(claimId: string) {
     busy,
     confirm: (name: string, value: string) => run(() => confirmField(claimId, name, value)),
     decide: (decision: Decision) => run(() => sendDecision(claimId, decision)),
+    prepare: () => run(() => prepareClaim(claimId)),
+    reopen: () => run(() => reopenClaim(claimId)),
     dismiss: () => setError(undefined),
   };
 }

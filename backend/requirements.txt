@@ -4,3 +4,4 @@ sqlmodel==0.0.51
 pytest==9.2.0
 httpx2==2.18.2
 anthropic==2.25.0
+python-multipart==0.0.37

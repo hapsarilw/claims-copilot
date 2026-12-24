@@ -1,13 +1,30 @@
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect } from "react";
+import { Link, usePath } from "../router";
 import { Icon, type IconName } from "./Icon";
 
-// Only the review screen exists. The test page arrives in week 5 of the plan.
-const NAV: { label: string; icon: IconName; current?: boolean; soon?: string }[] = [
-  { label: "Claim review", icon: "inbox", current: true },
-  { label: "Test page", icon: "flask", soon: "Week 5" },
+// There is no login yet, so each page belongs to one invented person.
+const PEOPLE = {
+  assessor: { name: "Bima Prakoso", role: "Assessor", initials: "BP" },
+  adviser: { name: "Dr. Lina Hartono", role: "Medical adviser", initials: "LH" },
+  lead: { name: "Maria Tanod", role: "Team lead", initials: "MT" },
+};
+
+const NAV: { label: string; icon: IconName; href: string; also?: string }[] = [
+  { label: "My queue", icon: "inbox", href: "/", also: "/claims" },
+  { label: "Referrals", icon: "share", href: "/referrals" },
+  { label: "Quality", icon: "chart", href: "/quality" },
 ];
 
-export function Shell({ picker, children }: { picker: ReactNode; children: ReactNode }) {
+type Props = { who: keyof typeof PEOPLE; title: string; crumbs?: ReactNode; children: ReactNode };
+
+export function Shell({ who, title, crumbs, children }: Props) {
+  const path = usePath();
+  const person = PEOPLE[who];
+
+  useEffect(() => {
+    document.title = `${title}, Claims copilot`;
+  }, [title]);
+
   return (
     <div className="shell">
       <aside className="sidebar">
@@ -24,34 +41,48 @@ export function Shell({ picker, children }: { picker: ReactNode; children: React
         <nav aria-label="Main">
           <p className="nav-heading">Workspace</p>
           <ul>
-            {NAV.map((item) => (
-              <li key={item.label}>
-                <span className={item.current ? "nav-item current" : "nav-item"} aria-current={item.current ? "page" : undefined}>
-                  <Icon name={item.icon} />
-                  {item.label}
-                  {item.soon && <em className="soon">{item.soon}</em>}
-                </span>
-              </li>
-            ))}
+            {NAV.map(({ label, icon, href, also }) => {
+              const current = path === href || (href !== "/" && path.startsWith(href)) || (also !== undefined && path.startsWith(also));
+              return (
+                <li key={href}>
+                  <Link href={href} className={current ? "nav-item current" : "nav-item"} aria-current={current ? "page" : undefined}>
+                    <Icon name={icon} />
+                    {label}
+                  </Link>
+                </li>
+              );
+            })}
+            <li>
+              <span className="nav-item later">
+                <Icon name="flask" />
+                Test page
+                <em className="soon">Week 5</em>
+              </span>
+            </li>
+          </ul>
+          <p className="nav-heading">Member</p>
+          <ul>
+            <li>
+              <Link href="/member" className="nav-item">
+                <Icon name="phone" />
+                Ratna's claims
+              </Link>
+            </li>
           </ul>
         </nav>
 
         <div className="me">
-          <span className="avatar">BP</span>
+          <span className="avatar">{person.initials}</span>
           <span>
-            <strong>Bima Prakoso</strong>
-            <small>Assessor</small>
+            <strong>{person.name}</strong>
+            <small>{person.role}</small>
           </span>
         </div>
       </aside>
 
       <div className="workspace">
         <header className="topbar">
-          <div className="crumbs">
-            <span>Claims</span>
-            <Icon name="chevron" size={14} />
-            {picker}
-          </div>
+          <div className="crumbs">{crumbs ?? <strong>{title}</strong>}</div>
           <span className="pill demo">
             <Icon name="sparkle" size={14} />
             Demo data, all invented

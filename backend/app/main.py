@@ -1,39 +1,37 @@
-"""The API. Each function below is one endpoint."""
+"""The API. Each function below is one endpoint for the assessor. The other people have their own files."""
 
+import threading
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated
 
+import anthropic
 from fastapi import Depends, FastAPI
-from fastapi.staticfiles import StaticFiles
-from sqlmodel import Session, select
+from fastapi.responses import FileResponse
+from sqlmodel import select
 
-from . import guards, prepare, seed
-from .db import engine, get_session
-from .errors import RuleError, add_error_handlers
-from .models import AuditEvent, Claim, ClaimField, PolicyCheck, now_utc
-from .schemas import (
-    AmountOut,
-    AuditOut,
-    CheckOut,
-    ClaimOut,
-    ClaimRow,
-    DecisionIn,
-    DecisionOut,
-    DocumentOut,
-    ErrorOut,
-    FieldOut,
-    FieldUpdate,
-    ItemOut,
+from . import adviser, guards, member, prepare, reader, seed, team
+from .claims import (
+    BACKEND,
+    CAN_REFUSE,
+    NOT_FOUND,
+    Db,
+    add_audit,
+    add_message,
+    back_to_assessor,
+    folder,
+    load_checks,
+    load_claim,
+    load_fields,
+    to_response,
 )
+from .db import engine
+from .errors import RuleError, add_error_handlers
+from .models import AuditEvent, Claim, ClaimField, now_utc
+from .people import ASSESSOR
+from .schemas import AuditOut, ClaimOut, ClaimRow, DecisionIn, ErrorOut, FieldUpdate, Page
 
-# There is no login yet, so the server names the person. It never trusts a name
-# sent by the browser.
-ASSESSOR = "Bima Prakoso"
-
-DOCUMENTS = Path(__file__).resolve().parent.parent / "documents"
-TITLES = {"receipt": "Receipt", "invoice": "Invoice", "summary": "Medical summary"}
 NEW_STATUS = {"approve": "approved", "ask": "waiting_for_member", "refer": "referred", "reject": "rejected"}
 
 
@@ -50,71 +48,71 @@ app = FastAPI(
     # Tells the docs, and so the TypeScript types, about our own error shape.
     responses={422: {"model": ErrorOut}},
 )
-app.mount("/documents", StaticFiles(directory=DOCUMENTS), name="documents")
+app.include_router(member.router)
+app.include_router(adviser.router)
+app.include_router(team.router)
 add_error_handlers(app)
-
-# FastAPI sees this type and passes a database session to the endpoint.
-Db = Annotated[Session, Depends(get_session)]
-NOT_FOUND = {404: {"model": ErrorOut}}
-CAN_REFUSE = {404: {"model": ErrorOut}, 409: {"model": ErrorOut}}
-
-
-def load_claim(db: Session, claim_id: str) -> Claim:
-    claim = db.get(Claim, claim_id)
-    if claim is None:
-        raise RuleError(404, "claim_not_found", f"There is no claim {claim_id}.")
-    return claim
-
-
-def load_fields(db: Session, claim_id: str) -> list[ClaimField]:
-    return list(db.exec(select(ClaimField).where(ClaimField.claim_id == claim_id).order_by(ClaimField.position)))
-
-
-def load_checks(db: Session, claim_id: str) -> list[PolicyCheck]:
-    return list(db.exec(select(PolicyCheck).where(PolicyCheck.claim_id == claim_id).order_by(PolicyCheck.clause)))
-
-
-def add_audit(db: Session, claim_id: str, action: str, detail: str, actor: str = ASSESSOR) -> None:
-    db.add(AuditEvent(claim_id=claim_id, actor=actor, action=action, detail=detail))
-
-
-def to_response(db: Session, claim: Claim) -> ClaimOut:
-    fields = load_fields(db, claim.id)
-    decision = None
-    if claim.decided_by and claim.decided_at:
-        decision = DecisionOut(
-            decided_by=claim.decided_by,
-            decided_at=claim.decided_at,
-            clause=claim.decision_clause,
-            reason=claim.decision_reason,
-        )
-    return ClaimOut(
-        **claim.model_dump(include={"id", "status", "lane", "lane_reason", "plan", "city", "read_by"}),
-        provider=next((field.value for field in fields if field.name == "provider"), None) or "an unknown clinic",
-        documents=[
-            DocumentOut(page=page, title=title, url=f"/documents/{claim.id}/{page}.png") for page, title in TITLES.items()
-        ],
-        fields=[FieldOut(**field.model_dump(), is_open_doubt=guards.is_open_doubt(field)) for field in fields],
-        open_doubts=[field.name for field in fields if guards.is_open_doubt(field)],
-        checks=[CheckOut(**check.model_dump()) for check in load_checks(db, claim.id)],
-        amount=AmountOut(**claim.model_dump()),
-        items=[ItemOut(**line.model_dump()) for line in prepare.lines_of(claim)],
-        decision=decision,
-    )
 
 
 @app.get("/claims")
 def list_claims(db: Db) -> list[ClaimRow]:
-    """Return a short row for every claim, for the claim picker."""
+    """Return every claim for the queue, the longest wait first."""
     names = {f.claim_id: f.value for f in db.exec(select(ClaimField).where(ClaimField.name == "member_name"))}
-    claims = db.exec(select(Claim).order_by(Claim.id))
-    return [ClaimRow(**claim.model_dump(), member=names.get(claim.id) or "Unknown member") for claim in claims]
+    claims = db.exec(select(Claim).order_by(Claim.received_at, Claim.id))
+    return [ClaimRow(**claim.model_dump(), member=names.get(claim.id) or claim.sent_by or "Unknown member") for claim in claims]
 
 
 @app.get("/claims/{claim_id}", responses=NOT_FOUND)
 def get_claim(claim_id: str, db: Db) -> ClaimOut:
     """Return all the review screen needs in one call."""
     return to_response(db, load_claim(db, claim_id))
+
+
+@app.get("/claims/{claim_id}/documents/{page}", responses=NOT_FOUND, response_class=FileResponse)
+def get_document(claim_id: str, page: Page, db: Db) -> Path:
+    """Return the picture of one page."""
+    path = reader.find_page(folder(load_claim(db, claim_id).id), page)
+    if not path.exists():
+        raise RuleError(404, "no_picture", "This picture is missing. Draw the samples with tools.make_documents.")
+    return path
+
+
+def get_reader() -> anthropic.Anthropic:
+    reader.load_env(BACKEND / ".env")
+    return anthropic.Anthropic()
+
+
+reading: set[str] = set()  # claims being read right now, so a double click does not pay twice
+one_at_a_time = threading.Lock()
+
+
+@app.post("/claims/{claim_id}/prepare", responses=CAN_REFUSE | {502: {"model": ErrorOut}})
+def prepare_claim(claim_id: str, db: Db, client: Annotated[anthropic.Anthropic, Depends(get_reader)]) -> ClaimOut:
+    """Read the documents with AI and run the rules engine. This costs money. A claim that was already read stays as it is."""
+    claim = load_claim(db, claim_id)
+    if claim.status != "received":
+        return to_response(db, claim)
+    with one_at_a_time:
+        if claim_id in reading:
+            raise RuleError(409, "being_read", "This claim is being read already.")
+        reading.add(claim_id)
+    try:
+        db.refresh(claim)  # another request may have finished reading it a moment ago
+        if claim.status != "received":
+            return to_response(db, claim)
+        result = reader.read_claim(client, folder(claim_id), reader.Spent())
+        bill = [(line.label, line.amount) for line in result.lines]
+        prepare.save_reading(db, claim, bill, result.fields, result.doubts, result.model)
+        db.commit()
+    except reader.ReadError as error:
+        raise RuleError(502, "not_read", f"The documents could not be read: {error}.") from error
+    except (anthropic.AnthropicError, TypeError) as error:
+        if message := reader.trouble(error):
+            raise RuleError(502, "ai_unavailable", message) from error
+        raise
+    finally:
+        reading.discard(claim_id)
+    return to_response(db, claim)
 
 
 @app.patch("/claims/{claim_id}/fields/{name}", responses=CAN_REFUSE)
@@ -160,7 +158,21 @@ def decide(claim_id: str, decision: DecisionIn, db: Db) -> ClaimOut:
     if decision.action == "reject":
         claim.decision_clause = decision.clause
         detail = f"Clause {decision.clause}: {detail}"
+    if decision.action in ("ask", "refer"):
+        add_message(db, claim_id, "asked" if decision.action == "ask" else "referred", detail)
     add_audit(db, claim_id, claim.status, detail)
+    db.commit()
+    return to_response(db, claim)
+
+
+@app.post("/claims/{claim_id}/reopen", responses=CAN_REFUSE)
+def reopen(claim_id: str, db: Db) -> ClaimOut:
+    """Look at a decision again, after the member questioned it."""
+    claim = load_claim(db, claim_id)
+    if not claim.questioned:
+        raise RuleError(409, "not_questioned", "Only a decision the member questioned can be opened again.")
+    back_to_assessor(claim)
+    add_audit(db, claim_id, "reopened", "The member questioned the decision")
     db.commit()
     return to_response(db, claim)
 

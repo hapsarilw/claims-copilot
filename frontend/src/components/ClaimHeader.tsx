@@ -2,6 +2,7 @@ import type { Claim } from "../api/client";
 import { Icon } from "./Icon";
 
 const STATUS: Record<Claim["status"], string> = {
+  received: "New",
   open: "Open",
   approved: "Approved",
   waiting_for_member: "Waiting for member",
@@ -10,7 +11,7 @@ const STATUS: Record<Claim["status"], string> = {
 };
 
 export function ClaimHeader({ claim }: { claim: Claim }) {
-  const member = claim.fields.find((field) => field.name === "member_name")?.value ?? "Unknown member";
+  const member = claim.fields.find((field) => field.name === "member_name")?.value ?? "Not read yet";
   const doubts = claim.open_doubts.length;
   const decided = claim.status !== "open";
   const hadDoubts = claim.fields.some((field) => field.doubt);
@@ -45,7 +46,8 @@ export function ClaimHeader({ claim }: { claim: Claim }) {
             </span>
             <span>{claim.plan} plan</span>
             <span>
-              {claim.provider}, {claim.city}
+              {claim.provider}
+              {claim.city && `, ${claim.city}`}
             </span>
           </p>
         </div>

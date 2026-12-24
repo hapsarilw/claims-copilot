@@ -17,8 +17,27 @@ def is_open_doubt(field: ClaimField) -> bool:
 
 
 def check_claim_is_open(claim: Claim) -> None:
+    if claim.status == "received":
+        raise RuleError(409, "not_read", "The documents of this claim have not been read yet.")
     if claim.status != "open":
         raise RuleError(409, "already_decided", f"This claim was already decided by {claim.decided_by}.")
+
+
+def clean_text(text: str, message: str = "Write something first.") -> str:
+    if not text.strip():
+        raise RuleError(422, "text_needed", message, ["text"])
+    return text.strip()
+
+
+def check_picture(name: str, picture: bytes, most: int) -> str:
+    """Return the file type, from the file itself. The name and type sent by the browser are not trusted."""
+    if len(picture) > most:
+        raise RuleError(422, "too_large", f"The {name} is larger than {most // 1_000_000} MB.", [name])
+    if picture.startswith(b"\x89PNG\r\n\x1a\n"):
+        return "png"
+    if picture.startswith(b"\xff\xd8\xff"):
+        return "jpg"
+    raise RuleError(422, "not_a_picture", f"The {name} must be a JPEG or PNG picture.", [name])
 
 
 def clean_value(field: ClaimField, value: str) -> str:

@@ -2,7 +2,7 @@
 
 import pytest
 
-from app import seed
+from app import prepare
 from app.rules import load_answer_keys
 from app.schemas import ReadField
 from app.scoring import CRITICAL, FIELDS, Reading, matches, score_claim, score_run
@@ -30,8 +30,8 @@ def one(key: dict, name: str, reading: Reading):
 
 def test_the_scorer_knows_the_same_fields_as_the_keys_and_the_app():
     assert all(set(key["fields"]) == set(FIELDS) for key in KEYS)
-    assert list(FIELDS) == [name for name, *_ in seed.FIELDS]
-    assert list(CRITICAL) == [name for name, _, _, critical, *_ in seed.FIELDS if critical]
+    assert list(FIELDS) == [name for name, *_ in prepare.LAYOUT]
+    assert list(CRITICAL) == [name for name, _, _, critical in prepare.LAYOUT if critical]
 
 
 def test_a_perfect_reader_passes():

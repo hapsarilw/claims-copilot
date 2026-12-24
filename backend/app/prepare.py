@@ -7,18 +7,47 @@ the screen.
 
 import json
 import re
-from datetime import date
+from datetime import date, timedelta
 from functools import cache
 
 from pydantic import BaseModel, TypeAdapter
 from sqlmodel import Session, select
 
 from . import guards
-from .models import Claim, ClaimField, PolicyCheck
-from .rules import DATA, Category, ClaimFacts, EarlierTest, Item, Line, assess, load_expected_tests
+from .models import AuditEvent, Claim, ClaimField, PolicyCheck, WatchedClinic, now_utc
+from .rules import DATA, Category, ClaimFacts, EarlierTest, Item, Line, assess, load_expected_tests, load_policy
+from .schemas import MedicalOut, ReadField
 from .scoring import normal
 
 LINES = TypeAdapter(list[Line])
+
+# name, label, kind, critical: the 14 fields in the order of the screen
+LAYOUT = [
+    ("member_name", "Member name", "text", True),
+    ("visit_date", "Visit date", "date", True),
+    ("diagnosis", "Diagnosis", "text", True),
+    ("total_billed", "Total billed", "money", True),
+    ("policy_number", "Policy number", "text", False),
+    ("provider", "Provider", "text", False),
+    ("receipt_number", "Receipt number", "text", False),
+    ("invoice_number", "Invoice number", "text", False),
+    ("billed_items", "Billed items", "text", False),
+    ("diagnosis_code", "Diagnosis code", "text", False),
+    ("tests_and_treatment", "Tests and treatment", "text", False),
+    ("medicines", "Medicines", "text", False),
+    ("doctor", "Doctor", "text", False),
+    ("doctor_signature", "Doctor's signature", "text", False),
+]
+
+# What the screen says about where the 14 fields came from. Answers that no AI
+# gave must never look as if it did.
+READ_BY = {
+    "by hand": "Typed in by hand",
+    "practice answers": "Practice answers, not read by AI",
+    "claude-haiku-5-5": "Read by Claude Haiku 5.5",
+    "claude-sonnet-5-6": "Read by Claude Sonnet 5.6",
+    "claude-opus-5-6": "Read by Claude Opus 5.6",
+}
 
 
 class ClaimRecord(BaseModel):
@@ -27,7 +56,7 @@ class ClaimRecord(BaseModel):
     plan: str
     policy_start: date
     policy_end: date
-    city: str
+    city: str = ""
     earlier_invoices: list[str] = []
     earlier_tests: list[EarlierTest] = []
 
@@ -66,7 +95,7 @@ def lines_of(claim: Claim) -> list[Line]:
     return LINES.validate_json(claim.lines)
 
 
-def facts(claim: Claim, fields: list[ClaimField]) -> ClaimFacts:
+def facts(claim: Claim, fields: list[ClaimField], watched: list[str]) -> ClaimFacts:
     record = ClaimRecord.model_validate_json(claim.record)
     value = {field.name: field.value for field in fields}
     doubts = [field for field in fields if guards.is_open_doubt(field)]
@@ -80,12 +109,35 @@ def facts(claim: Claim, fields: list[ClaimField]) -> ClaimFacts:
         tests=test_names(value["tests_and_treatment"]),
         unreadable=[field.name for field in doubts if not field.readable],
         to_check=[field.name for field in doubts if field.readable],
+        watched_clinic=next((name for name in watched if normal(name) == normal(value["provider"] or "")), None),
     )
+
+
+def medical(claim: Claim, fields: list[ClaimField]) -> list[MedicalOut]:
+    """The tests a medical adviser may be asked about, with the same test claimed earlier if there is one."""
+    if not fields:
+        return []
+    known, limit = facts(claim, fields, []), load_policy().repeat_test_days
+    usual = load_expected_tests().by_diagnosis_code.get(known.diagnosis_code, [])
+    rows = []
+    for test in known.tests:
+        days = [(known.visit_date - e.on).days for e in known.earlier_tests if e.name == test] if known.visit_date else []
+        near = min((d for d in days if 0 < d <= limit), default=None)
+        rows.append(
+            MedicalOut(
+                test=test,
+                on=known.visit_date.isoformat() if known.visit_date else None,
+                earlier_on=(known.visit_date - timedelta(days=near)).isoformat() if near else None,
+                days=near,
+                usual=test in usual,
+            )
+        )
+    return rows
 
 
 def work_out(db: Session, claim: Claim, fields: list[ClaimField]) -> int:
     """Run the rules engine on the claim as it stands now. Returns how many clauses were checked."""
-    result = assess(facts(claim, fields))
+    result = assess(facts(claim, fields, list(db.exec(select(WatchedClinic.name)))))
     claim.lane, claim.lane_reason = result.lane, result.lane_reason
     claim.lines = LINES.dump_json(result.lines).decode()
     for name, value in result.amount.model_dump().items():
@@ -97,3 +149,35 @@ def work_out(db: Session, claim: Claim, fields: list[ClaimField]) -> int:
     for check in result.checks:
         db.add(PolicyCheck(claim_id=claim.id, **check.model_dump()))
     return len(result.checks)
+
+
+def new_claim(claim_id: str, record: ClaimRecord, sent_by: str = "") -> Claim:
+    """A claim whose documents nobody has read yet."""
+    return Claim(
+        id=claim_id, status="received", plan=record.plan, city=record.city, read_by="", record=record.model_dump_json(),
+        lines="[]", sent_by=sent_by, lane="Check", lane_reason="the documents have not been read yet",
+        billed=0, not_covered=0, copay_percent=0, copay=0, payable=0,
+    )  # fmt: skip
+
+
+def save_reading(
+    db: Session, claim: Claim, bill: list[tuple[str, int]], fields: dict[str, ReadField], doubts: dict[str, str], read_by: str, at: str | None = None
+) -> None:
+    """Add what was read to a new claim, and open it for the assessor. `at` is only for sample claims from the past."""
+    claim.status = "open"
+    claim.read_by = READ_BY.get(read_by, f"Read by {read_by}")
+    # The engine fills in what is covered.
+    claim.lines = LINES.dump_json([Line(label=label, amount=amount, covered=0, clause=None, result="unclear") for label, amount in bill]).decode()
+    db.add(claim)
+    db.flush()  # the claim must exist before rows that point to it
+    rows = [
+        ClaimField(
+            claim_id=claim.id, name=name, position=position, label=label, kind=kind, critical=critical,
+            doubt=doubts.get(name), read_value=fields[name].value, **fields[name].model_dump(),
+        )
+        for position, (name, label, kind, critical) in enumerate(LAYOUT)
+    ]  # fmt: skip
+    db.add_all(rows)
+    checks = work_out(db, claim, rows)
+    doubtful = f"{len(doubts)} {'field' if len(doubts) == 1 else 'fields'} in doubt"
+    db.add(AuditEvent(claim_id=claim.id, at=at or now_utc(), actor="Copilot", action="prepared", detail=f"{claim.read_by}. 14 fields, {checks} policy checks, {doubtful}"))

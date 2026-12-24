@@ -6,11 +6,11 @@ its TypeScript types from that schema.
 
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 Page = Literal["receipt", "invoice", "summary"]
 Action = Literal["approve", "ask", "refer", "reject"]
-Status = Literal["open", "approved", "waiting_for_member", "referred", "rejected"]
+Status = Literal["received", "open", "approved", "waiting_for_member", "referred", "rejected"]
 
 
 class ReadField(BaseModel):
@@ -69,6 +69,23 @@ class DecisionOut(BaseModel):
     reason: str | None
 
 
+class MessageOut(BaseModel):
+    at: str
+    author: str
+    kind: Literal["asked", "replied", "referred", "advised", "questioned"]
+    text: str
+
+
+class MedicalOut(BaseModel):
+    """What a medical adviser needs to know about one test on this claim."""
+
+    test: str
+    on: str | None
+    earlier_on: str | None  # the same test, claimed before
+    days: int | None
+    usual: bool  # whether it usually goes with the diagnosis
+
+
 class ClaimOut(BaseModel):
     """Everything the review screen needs, in one response."""
 
@@ -86,16 +103,105 @@ class ClaimOut(BaseModel):
     checks: list[CheckOut]
     amount: AmountOut
     items: list[ItemOut]
+    received_at: str
+    questioned: bool
+    messages: list[MessageOut]
+    medical: list[MedicalOut]
     decision: DecisionOut | None
 
 
 class ClaimRow(BaseModel):
-    """One claim in the list."""
+    """One claim in the queue."""
 
     id: str
     member: str
     lane: Literal["Ready", "Check", "Refer"]
+    lane_reason: str
     status: Status
+    payable: int
+    received_at: str
+    questioned: bool
+
+
+class ReferralRow(BaseModel):
+    id: str
+    question: str
+    sent_by: str
+    sent_at: str
+
+
+class AdviceIn(BaseModel):
+    answer: Literal["necessary", "not_necessary", "more_information"]
+    reason: str = Field(max_length=2000)
+
+
+class MessageIn(BaseModel):
+    text: str = Field(max_length=2000)
+
+
+class Deduction(BaseModel):
+    label: str
+    amount: int
+
+
+class MemberClaim(BaseModel):
+    """What the member sees. It leaves out the lane, the doubts and the names of the policy checks."""
+
+    id: str
+    status: Literal["received", "checking", "needs_reply", "approved", "rejected"]
+    provider: str | None
+    received_at: str
+    decided_at: str | None
+    decided_by: str | None
+    billed: int
+    deductions: list[Deduction]
+    payable: int
+    notes: list[str]  # why something is not paid, in the words of the policy
+    question: str | None  # what the assessor needs from the member
+    reason: str | None  # why the claim was rejected
+    expected_on: str | None
+    account_ending: str
+    questioned: bool
+
+
+class Measure(BaseModel):
+    name: str
+    value: float | None  # None when the app does not measure it
+    goal: float
+    unit: Literal["days", "minutes", "%", ""]
+    met: bool | None
+
+
+class WeekOut(BaseModel):
+    label: str
+    days: float
+
+
+class ClinicOut(BaseModel):
+    name: str
+    claims: int
+    critical_right: float
+    lane_changed: float | None
+    watched: bool
+
+
+class QualityOut(BaseModel):
+    source: Literal["sample", "demo"]
+    claims: int
+    measures: list[Measure]
+    weeks: list[WeekOut]
+    clinics: list[ClinicOut]
+    attention: str | None  # the clinic that needs action first
+
+
+class WatchIn(BaseModel):
+    watched: bool
+
+
+class WatchOut(BaseModel):
+    name: str
+    watched: bool
+    claims_changed: int
 
 
 class FieldUpdate(BaseModel):

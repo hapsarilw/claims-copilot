@@ -1,8 +1,19 @@
 # Claims copilot
 
-A review screen for health insurance claims. The copilot prepares the claim, and a person makes every decision.
+A demo portal for health insurance claims. The copilot prepares each claim, and a person makes every decision.
 
-This is week 3 of 5. The screen, the service and the safety rules work for 21 sample claims, and a rules engine works out the amount and the lane from 12 policy clauses. The AI reader and the script that scores it are built, and the review screen shows its readings, but the reader has not run on a real model yet. Until then the screen shows practice answers, and says so. The insurer, the people and the documents are all invented.
+This is week 3 of 5. All six screens work, and a rules engine works out the amount and the lane from 12 policy clauses. The AI reader and the script that scores it are built, but the reader has not run on a real model yet. Until then the screens show practice answers, and say so. The insurer, the people and the documents are all invented.
+
+| Screen | Who uses it | Address |
+|---|---|---|
+| Send a claim | Ratna Wibowo, member | `/member/new` |
+| Follow a claim | Ratna Wibowo, member | `/member` |
+| My queue | Bima Prakoso, assessor | `/` |
+| Review a claim | Bima Prakoso, assessor | `/claims/CLM-24817` |
+| Medical advice | Dr. Lina Hartono, medical adviser | `/referrals` |
+| Quality | Maria Tanod, team lead | `/quality` |
+
+There is no login. Anyone who can open the app can use every screen, so run it on your own computer only.
 
 **Week 1 finish line:** the server refuses an approval while the visit date is in doubt.
 
@@ -48,12 +59,13 @@ The other commands below are written for macOS or Linux. On Windows, type `.venv
 
 ## Try it
 
-1. Look at the receipt, and zoom in on the date. It is smudged, so it could be 14 or 19 December.
+1. Open **CLM-24817** from the queue. Look at the receipt, and zoom in on the date. It is smudged, so it could be 14 or 19 December.
 2. Open **Medical summary** to see the date there.
 3. Select **Confirm date**, then **Approve and pay**.
 4. Read the **Record** at the bottom. It shows who did what, and when.
-
-5. Open another claim from the list at the top. SC-009 has two readings that differ, SC-045 has a date nobody can read, and SC-038 has a total that does not add up.
+5. Select **Ratna's claims** to see what the member sees, and question the decision. The claim comes back to the queue under **Questioned**.
+6. Open **Referrals** and answer the medical question. The assessor then decides.
+7. Open other claims. SC-009 has two readings that differ, SC-045 has a date nobody can read, and SC-038 has a total that does not add up.
 
 When you correct a value, the rules engine works the claim out again. Give SC-045 a visit date in 2027 and the payment drops to zero, because the policy had ended.
 
@@ -73,6 +85,18 @@ The Approve button is locked while the date is in doubt, but a locked button pro
 4. Enter `CLM-24817` as the claim and `{"action": "approve"}` as the body, then select **Execute**.
 
 The server answers with status 409 and "Confirm the visit date before you approve."
+
+## Send a claim as a member
+
+`/member/new` takes three photos. The browser checks each one before it is sent: it can tell that a photo is dark or blurry, but not what is written on it. It also makes the photo smaller and removes hidden details, such as where it was taken. If you have no photos, use the sample papers.
+
+The server accepts JPEG and PNG up to 5 MB and looks at the file itself, not at its name. Photos are kept in `backend/uploads`, which is not in git. Never send a real medical document.
+
+A new claim waits in the queue until the assessor selects **Read the documents with AI**. That needs a Claude API key and costs money. Reading a claim twice never pays twice.
+
+## The quality page
+
+**Sample pilot** shows invented numbers for 625 claims a week, so you can see the page in use. **This demo** counts the decisions you made. It leaves out what the app does not measure. **Send its claims to Check** puts every open claim from a clinic in the Check lane.
 
 ## Run the tests
 
@@ -138,7 +162,7 @@ The 20 claims on the screen start with practice answers from `data/practice`. No
 .venv/bin/python -m app.seed --readings data/readings/first-prompt
 ```
 
-This resets the demo, so every decision made so far is removed. The screen names the model that read each claim.
+This resets the demo, so every decision and every photo sent so far is removed. The screen names the model that read each claim.
 
 `app/prepare.py` joins the 14 fields with what the insurer already knows, such as the policy dates, and runs the rules engine. Until week 4, `data/item_words.json` matches each billed item to a kind of cover by its words. An item it does not know is left for a person.
 
@@ -182,7 +206,9 @@ Read the files in this order:
 | `backend/app/guards.py` | The safety rules, with no web or database code |
 | `backend/data/policy.json` | The 12 policy clauses |
 | `backend/app/rules.py` | The rules engine: the amount, the policy checks and the lane |
-| `backend/app/main.py` | The five endpoints |
+| `backend/app/main.py` | The assessor's endpoints |
+| `backend/app/member.py`, `adviser.py`, `team.py` | The endpoints of the other three people |
+| `backend/app/quality.py` | The numbers on the quality page |
 | `backend/app/models.py` | The database tables, and the lock on audit rows |
 | `backend/app/reader.py` | Reads the documents with AI. Every AI call is in this file |
 | `backend/app/prepare.py` | Turns a reading into a claim, and works it out again after a correction |
@@ -190,6 +216,7 @@ Read the files in this order:
 | `backend/tests/test_review.py` | What must always be true |
 | `backend/tests/test_rules.py` | The rules engine against the 50 answer keys |
 | `backend/tests/test_scoring.py` | The scorer, tested before it judges any AI |
+| `backend/tests/test_people.py` | The member, the adviser and the team lead |
 | `backend/tests/test_reader.py` | The AI reader against a pretend server, with no key and no cost |
 | `frontend/src/useClaim.ts` | Loads the claim and sends the assessor's actions |
 
@@ -224,8 +251,9 @@ Do these before week 3, so you can explain every part in an interview:
 
 ## Not built yet
 
-- Uploading documents. The sample documents are made by a script for now.
 - Running the AI reader on a real model (week 3).
 - Correcting the amount of a billed item on the screen.
-- Policy checks with AI, and choosing the lane (week 4).
-- Login. The server always uses the name Bima Prakoso.
+- Policy checks with AI (week 4).
+- The test page with the AI's score (week 5).
+- Login. The server names the four people itself.
+- Payments. The member page says when money is expected, but nothing is paid.

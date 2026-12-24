@@ -9,6 +9,9 @@ claims.db
 # The 150 sample documents, 16 MB. `python -m tools.make_documents` draws them again
 backend/documents/SC-*/
 
+# Photos sent on the member pages
+backend/uploads/
+
 # Node
 node_modules/
 dist/

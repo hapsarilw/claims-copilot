@@ -230,5 +230,5 @@ def test_the_key_is_read_from_the_env_file(tmp_path, monkeypatch):
     monkeypatch.setenv("ANTHROPIC_API_KEY", "")  # so pytest puts the old value back afterwards
     monkeypatch.delenv("ANTHROPIC_API_KEY")
     (tmp_path / ".env").write_text('# my key\nOTHER=1\nANTHROPIC_API_KEY="abc"\n')
-    command.load_env(tmp_path / ".env")
-    assert command.os.environ["ANTHROPIC_API_KEY"] == "abc"
+    reader.load_env(tmp_path / ".env")
+    assert reader.os.environ["ANTHROPIC_API_KEY"] == "abc"

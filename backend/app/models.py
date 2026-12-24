@@ -21,6 +21,9 @@ class Claim(SQLModel, table=True):
     read_by: str  # where the 14 fields came from, in words for the screen
     record: str  # JSON: what the insurer already knows, such as the policy dates
     lines: str  # JSON: the billed items, and what the policy covers of each
+    received_at: str = Field(default_factory=now_utc)
+    sent_by: str = ""  # the member who can follow this claim on the member pages
+    questioned: bool = False  # the member asked us to look at the decision again
     # Money is whole rupiah. Never use float for money.
     billed: int
     not_covered: int
@@ -46,6 +49,7 @@ class ClaimField(SQLModel, table=True):
     kind: str  # text, date or money
     critical: bool = False
     value: str | None
+    read_value: str | None = None  # what was read at first, kept when a person corrects the value
     quote: str
     page: str
     readable: bool = True
@@ -60,6 +64,25 @@ class PolicyCheck(SQLModel, table=True):
     result: str  # pass, fail or unclear
     summary: str
     clause_text: str
+
+
+class Message(SQLModel, table=True):
+    """What people wrote to each other about a claim."""
+
+    id: int | None = Field(default=None, primary_key=True)
+    claim_id: str = Field(foreign_key="claim.id", index=True)
+    at: str = Field(default_factory=now_utc)
+    author: str
+    kind: str  # asked, replied, referred, advised or questioned
+    text: str
+
+
+class WatchedClinic(SQLModel, table=True):
+    """Claims from this clinic always go to the Check lane."""
+
+    name: str = Field(primary_key=True)
+    since: str = Field(default_factory=now_utc)
+    by: str
 
 
 class AuditEvent(SQLModel, table=True):

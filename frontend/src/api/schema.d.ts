@@ -4,6 +4,141 @@
  */
 
 export interface paths {
+    "/member/claims": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My Claims */
+        get: operations["my_claims_member_claims_get"];
+        put?: never;
+        /**
+         * Send Claim
+         * @description Accept the three photos. They wait until an assessor has them read.
+         */
+        post: operations["send_claim_member_claims_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/member/claims/{claim_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My Claim */
+        get: operations["my_claim_member_claims__claim_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/member/claims/{claim_id}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Write
+         * @description Answer the assessor's question, or question a decision.
+         */
+        post: operations["write_member_claims__claim_id__messages_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/referrals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Referrals
+         * @description Return the questions that wait for an answer, the oldest first.
+         */
+        get: operations["referrals_referrals_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/claims/{claim_id}/advice": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Advise
+         * @description Answer the question and give the claim back to the assessor.
+         */
+        post: operations["advise_claims__claim_id__advice_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/quality": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Quality */
+        get: operations["get_quality_quality_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/clinics/{name}/watch": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Watch
+         * @description Send every open claim from a clinic to the Check lane, or stop doing so.
+         */
+        put: operations["watch_clinics__name__watch_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/claims": {
         parameters: {
             query?: never;
@@ -13,7 +148,7 @@ export interface paths {
         };
         /**
          * List Claims
-         * @description Return a short row for every claim, for the claim picker.
+         * @description Return every claim for the queue, the longest wait first.
          */
         get: operations["list_claims_claims_get"];
         put?: never;
@@ -38,6 +173,46 @@ export interface paths {
         get: operations["get_claim_claims__claim_id__get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/claims/{claim_id}/documents/{page}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Document
+         * @description Return the picture of one page.
+         */
+        get: operations["get_document_claims__claim_id__documents__page__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/claims/{claim_id}/prepare": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Prepare Claim
+         * @description Read the documents with AI and run the rules engine. This costs money. A claim that was already read stays as it is.
+         */
+        post: operations["prepare_claim_claims__claim_id__prepare_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -84,6 +259,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/claims/{claim_id}/reopen": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Reopen
+         * @description Look at a decision again, after the member questioned it.
+         */
+        post: operations["reopen_claims__claim_id__reopen_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/claims/{claim_id}/audit": {
         parameters: {
             query?: never;
@@ -108,6 +303,16 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AdviceIn */
+        AdviceIn: {
+            /**
+             * Answer
+             * @enum {string}
+             */
+            answer: "necessary" | "not_necessary" | "more_information";
+            /** Reason */
+            reason: string;
+        };
         /** AmountOut */
         AmountOut: {
             /** Billed */
@@ -136,6 +341,24 @@ export interface components {
             /** Detail */
             detail: string;
         };
+        /** Body_send_claim_member_claims_post */
+        Body_send_claim_member_claims_post: {
+            /**
+             * Receipt
+             * Format: binary
+             */
+            receipt: string;
+            /**
+             * Invoice
+             * Format: binary
+             */
+            invoice: string;
+            /**
+             * Summary
+             * Format: binary
+             */
+            summary: string;
+        };
         /** CheckOut */
         CheckOut: {
             /** Clause */
@@ -161,7 +384,7 @@ export interface components {
              * Status
              * @enum {string}
              */
-            status: "open" | "approved" | "waiting_for_member" | "referred" | "rejected";
+            status: "received" | "open" | "approved" | "waiting_for_member" | "referred" | "rejected";
             /**
              * Lane
              * @enum {string}
@@ -188,11 +411,19 @@ export interface components {
             amount: components["schemas"]["AmountOut"];
             /** Items */
             items: components["schemas"]["ItemOut"][];
+            /** Received At */
+            received_at: string;
+            /** Questioned */
+            questioned: boolean;
+            /** Messages */
+            messages: components["schemas"]["MessageOut"][];
+            /** Medical */
+            medical: components["schemas"]["MedicalOut"][];
             decision: components["schemas"]["DecisionOut"] | null;
         };
         /**
          * ClaimRow
-         * @description One claim in the list.
+         * @description One claim in the queue.
          */
         ClaimRow: {
             /** Id */
@@ -204,11 +435,32 @@ export interface components {
              * @enum {string}
              */
             lane: "Ready" | "Check" | "Refer";
+            /** Lane Reason */
+            lane_reason: string;
             /**
              * Status
              * @enum {string}
              */
-            status: "open" | "approved" | "waiting_for_member" | "referred" | "rejected";
+            status: "received" | "open" | "approved" | "waiting_for_member" | "referred" | "rejected";
+            /** Payable */
+            payable: number;
+            /** Received At */
+            received_at: string;
+            /** Questioned */
+            questioned: boolean;
+        };
+        /** ClinicOut */
+        ClinicOut: {
+            /** Name */
+            name: string;
+            /** Claims */
+            claims: number;
+            /** Critical Right */
+            critical_right: number;
+            /** Lane Changed */
+            lane_changed: number | null;
+            /** Watched */
+            watched: boolean;
         };
         /** DecisionIn */
         DecisionIn: {
@@ -232,6 +484,13 @@ export interface components {
             clause: string | null;
             /** Reason */
             reason: string | null;
+        };
+        /** Deduction */
+        Deduction: {
+            /** Label */
+            label: string;
+            /** Amount */
+            amount: number;
         };
         /** DocumentOut */
         DocumentOut: {
@@ -310,6 +569,146 @@ export interface components {
              */
             result: "pass" | "fail" | "unclear";
         };
+        /** Measure */
+        Measure: {
+            /** Name */
+            name: string;
+            /** Value */
+            value: number | null;
+            /** Goal */
+            goal: number;
+            /**
+             * Unit
+             * @enum {string}
+             */
+            unit: "days" | "minutes" | "%" | "";
+            /** Met */
+            met: boolean | null;
+        };
+        /**
+         * MedicalOut
+         * @description What a medical adviser needs to know about one test on this claim.
+         */
+        MedicalOut: {
+            /** Test */
+            test: string;
+            /** On */
+            on: string | null;
+            /** Earlier On */
+            earlier_on: string | null;
+            /** Days */
+            days: number | null;
+            /** Usual */
+            usual: boolean;
+        };
+        /**
+         * MemberClaim
+         * @description What the member sees. It leaves out the lane, the doubts and the names of the policy checks.
+         */
+        MemberClaim: {
+            /** Id */
+            id: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "received" | "checking" | "needs_reply" | "approved" | "rejected";
+            /** Provider */
+            provider: string | null;
+            /** Received At */
+            received_at: string;
+            /** Decided At */
+            decided_at: string | null;
+            /** Decided By */
+            decided_by: string | null;
+            /** Billed */
+            billed: number;
+            /** Deductions */
+            deductions: components["schemas"]["Deduction"][];
+            /** Payable */
+            payable: number;
+            /** Notes */
+            notes: string[];
+            /** Question */
+            question: string | null;
+            /** Reason */
+            reason: string | null;
+            /** Expected On */
+            expected_on: string | null;
+            /** Account Ending */
+            account_ending: string;
+            /** Questioned */
+            questioned: boolean;
+        };
+        /** MessageIn */
+        MessageIn: {
+            /** Text */
+            text: string;
+        };
+        /** MessageOut */
+        MessageOut: {
+            /** At */
+            at: string;
+            /** Author */
+            author: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "asked" | "replied" | "referred" | "advised" | "questioned";
+            /** Text */
+            text: string;
+        };
+        /** QualityOut */
+        QualityOut: {
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "sample" | "demo";
+            /** Claims */
+            claims: number;
+            /** Measures */
+            measures: components["schemas"]["Measure"][];
+            /** Weeks */
+            weeks: components["schemas"]["WeekOut"][];
+            /** Clinics */
+            clinics: components["schemas"]["ClinicOut"][];
+            /** Attention */
+            attention: string | null;
+        };
+        /** ReferralRow */
+        ReferralRow: {
+            /** Id */
+            id: string;
+            /** Question */
+            question: string;
+            /** Sent By */
+            sent_by: string;
+            /** Sent At */
+            sent_at: string;
+        };
+        /** WatchIn */
+        WatchIn: {
+            /** Watched */
+            watched: boolean;
+        };
+        /** WatchOut */
+        WatchOut: {
+            /** Name */
+            name: string;
+            /** Watched */
+            watched: boolean;
+            /** Claims Changed */
+            claims_changed: number;
+        };
+        /** WeekOut */
+        WeekOut: {
+            /** Label */
+            label: string;
+            /** Days */
+            days: number;
+        };
     };
     responses: never;
     parameters: never;
@@ -319,6 +718,318 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    my_claims_member_claims_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemberClaim"][];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    send_claim_member_claims_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_send_claim_member_claims_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemberClaim"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    my_claim_member_claims__claim_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                claim_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemberClaim"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    write_member_claims__claim_id__messages_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                claim_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MessageIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemberClaim"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    referrals_referrals_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReferralRow"][];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    advise_claims__claim_id__advice_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                claim_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdviceIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClaimOut"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    get_quality_quality_get: {
+        parameters: {
+            query?: {
+                source?: "sample" | "demo";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QualityOut"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    watch_clinics__name__watch_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WatchIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WatchOut"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
     list_claims_claims_get: {
         parameters: {
             query?: never;
@@ -379,6 +1090,103 @@ export interface operations {
             };
             /** @description Unprocessable Content */
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    get_document_claims__claim_id__documents__page__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                claim_id: string;
+                page: "receipt" | "invoice" | "summary";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    prepare_claim_claims__claim_id__prepare_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                claim_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClaimOut"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+            /** @description Bad Gateway */
+            502: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -456,6 +1264,55 @@ export interface operations {
                 "application/json": components["schemas"]["DecisionIn"];
             };
         };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClaimOut"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    reopen_claims__claim_id__reopen_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                claim_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
         responses: {
             /** @description Successful Response */
             200: {
